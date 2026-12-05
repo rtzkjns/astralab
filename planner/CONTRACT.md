@@ -7,7 +7,7 @@ A materials lab fills in a form: experiment context, materials and what the expe
 
 ## Layout and ownership
 ```
-~/orbit-assay-planner/
+planner/
   server.js                 backend agent   zero-dependency Node 24 HTTP server (static + JSON API)
   lib/env.js                backend agent   tiny .env loader (OPENAI_API_KEY, OPENAI_MODEL, PORT, OA_OFFLINE)
   lib/cache.js              backend agent   memory + disk cache in data/cache (TTL)
@@ -126,7 +126,7 @@ User-provided values are authoritative. The AI only fills gaps and must list eve
 - Sample (offline) data is always flagged.
 - No logos or branding of real companies. Public provider names may appear as text.
 
-## Design tokens (match the landing page in ~/orbit-assay-landing)
+## Design tokens (match the landing page in landing/)
 Fonts: Instrument Serif (display headings) and Instrument Sans (everything else), from Google Fonts; numbers use `font-variant-numeric: tabular-nums`. Colors: `--void #03050b`, `--ink #eef0f3`, `--ink-2 #d3d8df`, `--mute #959cab`, `--rule rgba(238,240,243,.14)`, `--flight #a4b8ff` (flight, primary actions), `--ground #d6b47c` (ground control, landing), `--heat #ff8a52` (thermal peaks, failures). Panels: `rgba(6,9,18,.6)`, 1px rule border, 12px radius, light backdrop blur; buttons 8px radius. Avoid: all-caps eyebrow labels, middle-dot meta strings, arrows appended to button text, generic SaaS card grids with identical shadows. Copy in sentence case, plain, from the user's side. Accessible: labels on every input, visible focus, keyboard reachable, `prefers-reduced-motion` respected, responsive to 375px.
 
 ## Trip render contract
