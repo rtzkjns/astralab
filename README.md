@@ -4,6 +4,8 @@ AstraLab matches labs that want to run an experiment in space with the providers
 
 Live: https://astralab-app.vercel.app
 
+Project overview (PDF, 3 pages): [AstraLab.pdf](AstraLab.pdf)
+
 ## How it works
 
 1. **Request.** `/` is a form: who you are, what you are testing, the sample (mass, volume, microgravity time, temperature range, whether it must come back), dates and budget. A voice input button is planned and does nothing yet.
