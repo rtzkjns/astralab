@@ -228,7 +228,7 @@
       '"/><circle cx="27.1" cy="10.3" r="1.9" fill="' + (o.moon || '#b23a1e') + '"/></svg>';
   };
   const NAV = [
-    ['rides', 'index.html', 'Rides'],
+    ['rides', 'rides.html', 'Rides'],
     ['labs', 'labs.html', 'Labs in orbit'],
     ['request', 'request.html', 'Request'],
     ['bookings', 'bookings.html', 'Bookings'],
@@ -256,13 +256,13 @@
       '</div></div>' +
       '<header class="site-header"><div class="wrap">' +
         '<div class="header-left">' +
-          '<a class="brand" href="index.html" aria-label="Orbit Assay, rides home">' + MARK() + '<span class="brand-word">Orbit Assay</span></a>' +
+          '<a class="brand" href="rides.html" aria-label="Orbit Assay, rides home">' + MARK() + '<span class="brand-word">Orbit Assay</span></a>' +
           '<nav class="site-nav" aria-label="Main">' + NAV.map((n) =>
             '<a href="' + n[1] + '"' + (n[0] === active ? ' class="is-active" aria-current="page"' : '') + '>' + esc(n[2]) + '</a>').join('') + '</nav>' +
         '</div>' +
         '<div class="header-right">' +
           '<div class="next-ride" id="oa-next" aria-live="polite"><div class="nr-info"><div class="nr-kicker">Next ride with open slots</div><div class="nr-loading">Ride schedule loading</div></div></div>' +
-          '<form class="site-search" role="search" action="index.html" method="get"><label class="sr-only" for="oa-q">Search rides</label>' +
+          '<form class="site-search" role="search" action="rides.html" method="get"><label class="sr-only" for="oa-q">Search rides</label>' +
             '<input id="oa-q" name="q" type="search" placeholder="Search rides, labs, providers" value="' + esc(q) + '" autocomplete="off">' +
             '<button type="submit" aria-label="Search">' + SEARCH_ICON + '</button></form>' +
         '</div>' +
@@ -274,7 +274,7 @@
   function footHTML() {
     const y = new Date().getFullYear();
     return '<footer class="site-footer" id="oa-about"><div class="wrap">' +
-      '<div><a class="brand" href="index.html">' + MARK({ ring: '#c9d3e0', core: '#a4b8ff', moon: '#d6b47c' }) + '<span class="brand-word">Orbit Assay</span></a>' +
+      '<div><a class="brand" href="rides.html">' + MARK({ ring: '#c9d3e0', core: '#a4b8ff', moon: '#d6b47c' }) + '<span class="brand-word">Orbit Assay</span></a>' +
         '<p>A marketplace for space experiments. Labs book a ride to orbit and a place to run the experiment; providers list the capacity on their launches and facilities.</p>' +
         '<p>' + esc(DEMO_TEXT) + '</p></div>' +
       '<div><h4>Marketplace</h4><ul>' + NAV.map((n) => '<li><a href="' + n[1] + '">' + esc(n[2]) + '</a></li>').join('') +

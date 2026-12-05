@@ -169,7 +169,7 @@
   const isDemo = params.get('demo') === '1' || params.get('demo') === 'true';
   (function setBackLinks() {
     // ?back=<same-site page> returns there (booking, ride, matches); otherwise back to the rides schedule.
-    let href = location.protocol === 'file:' ? 'index.html' : '/';
+    let href = 'rides.html';
     let label = 'Back to rides';
     const raw = params.get('back');
     if (raw && location.protocol !== 'file:') {
@@ -179,7 +179,7 @@
           href = u.pathname + u.search;
           const page = u.pathname.slice(1).toLowerCase();
           label = ({ 'booking.html': 'Back to booking', 'ride.html': 'Back to ride', 'request.html': 'Back to matches',
-            'report.html': 'Back to report', 'lab.html': 'Back to lab', 'index.html': 'Back to rides' })[page] || 'Back';
+            'report.html': 'Back to report', 'lab.html': 'Back to lab', 'rides.html': 'Back to rides', 'match.html': 'Back to matches', 'index.html': 'Back to the form' })[page] || 'Back';
         } else if (u.origin === location.origin && u.pathname === '/app/') {
           // the lab app (Trips tab) opens the trip with back=/app/
           href = '/app/' + u.search; label = 'Back to the lab app';
@@ -577,6 +577,17 @@
     const verb = KIND === 'drop' ? 'Drop at ' : KIND === 'parabolic' ? 'Flight from ' : (launch.vehicle ? launch.vehicle + ' from ' : 'Launch from ');
     $('tripSub').textContent = verb + where + (launch.mission ? ', on ' + launch.mission : '') + '. Window opens ' + utcText(t0ms) + est + '.' + (data.demo ? ' Demo option with sample values, not a computed plan.' : '');
     document.title = $('tripTitle').textContent + ', trip render';
+    // Title line for the matches flow: provider, vehicle and mission.
+    if (planId && !data.demo) {
+      fetch('/api/plan/' + encodeURIComponent(planId) + '/matches', { headers: { accept: 'application/json' } })
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null).then((mm) => {
+          const m = mm && (mm.matches || []).find((x) => x.option_id === opt.id);
+          const first = opt.platform && Array.isArray(opt.platform.providers) && opt.platform.providers[0];
+          const provider = (m && m.ride && m.ride.provider && m.ride.provider.name) || (first ? String(first).replace(/\s*\(.*\)\s*$/, '') : '');
+          const parts = [provider, launch.vehicle, launch.mission].filter(Boolean);
+          if (parts.length) { $('tripTitle').textContent = parts.join(', '); document.title = parts.join(', ') + ', trip'; }
+        });
+    }
     $('siteCity').textContent = launch.city || launch.site_name || 'Launch site';
     $('siteName').textContent = launch.city ? launch.site_name || '' : '';
     $('landTitle').textContent = KIND === 'parabolic' || landing.kind === 'airfield' ? 'Landing' : landing.kind === 'ocean' ? 'Splashdown' : 'Landing';

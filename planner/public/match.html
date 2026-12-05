@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Options, Orbit Assay</title>
+<meta name="description" content="Spacecraft providers that fit your experiment, with a match score, the trip and the conditions for each.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%230b2342%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="clean.css">
+<script src="clean.js" defer></script>
+<script src="match.js" defer></script>
+<script src="assets/textures.js" defer></script>
+</head>
+<body>
+<header class="hd" id="hd"></header>
+<main class="wrap">
+  <section class="panel ask" id="ask" aria-label="Your request" hidden></section>
+  <p class="progress" id="progress" aria-live="polite">Loading</p>
+  <div id="status"></div>
+  <section id="options" hidden aria-labelledby="opt-h">
+    <div class="bar-h"><h2 id="opt-h">Options</h2><span class="lbl" id="count"></span></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="hint" id="hint">Choose an option to see the trip and how its conditions compare with your requirements.</p>
+  </section>
+  <section class="big" id="big" hidden aria-live="polite"></section>
+</main>
+<footer class="ft" id="ft"></footer>
+</body>
+</html>

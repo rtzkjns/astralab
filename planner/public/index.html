@@ -1,124 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
+<title>Find a flight for your experiment, Orbit Assay</title>
+<meta name="description" content="Describe your experiment and see which spacecraft providers can fly it.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rides · Orbit Assay</title>
-<meta name="description" content="Real upcoming launches with room for experiments. Book a slot, or request a ride and get matched.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%230b2342%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="market.css">
-<link rel="stylesheet" href="schedule.css">
-<script src="market.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="clean.css">
+<script src="clean.js" defer></script>
 </head>
 <body>
-<div id="oa-top"></div>
-
-<div class="page" id="main">
-  <main class="main">
-    <section class="intro">
-      <h1 class="page-title">Rides to orbit</h1>
-      <p>Real upcoming launches with room for experiments. Book a slot, or request a ride and we'll match one.</p>
-    </section>
-    <div class="legend">
-      <span><b>NET</b> no earlier than</span>
-      <span><b>TBD</b> to be determined</span>
-      <span><b>Slots, prices</b> illustrative estimates</span>
-    </div>
-
-    <div class="controls">
-      <label class="pill-select">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <span class="ps-label">Times in <b id="tzName">your time zone</b></span>
-        <select id="tzSel" aria-label="Time zone"><option value="local">Local</option><option value="utc">UTC</option></select>
-      </label>
-      <label class="pill-select">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h11L9.3 8.2V13l-2.6-1.3V8.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <span class="ps-label">Destination</span>
-        <select id="destSel" aria-label="Destination"><option value="all">All</option><option value="iss">ISS</option><option value="orbit">Orbit</option><option value="suborbital">Suborbital</option></select>
-      </label>
-      <label class="pill-select">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5a5 5 0 0 0 9.6 1.6M13 6.5A5 5 0 0 0 3.4 4.9M3 2.5v2.6h2.6M13 13.5v-2.6h-2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="ps-label">Samples</span>
-        <select id="retSel" aria-label="Sample return"><option value="">Any</option><option value="1">Come back</option></select>
-      </label>
-    </div>
-
-    <div class="search-big"><label class="sr-only" for="q">Search rides</label><input id="q" type="search" placeholder="Search mission, provider, vehicle, site, destination" autocomplete="off"></div>
-
-    <div class="toolbar">
-      <div class="toggle" role="group" aria-label="Show">
-        <button class="toggle-btn is-active" type="button" data-all="0" aria-pressed="true">Bookable</button>
-        <button class="toggle-btn" type="button" data-all="1" aria-pressed="false">All launches</button>
-      </div>
-      <div class="toggle" role="group" aria-label="View">
-        <button class="toggle-btn is-active" type="button" data-view="list" aria-pressed="true">List</button>
-        <button class="toggle-btn" type="button" data-view="month" aria-pressed="false">Month</button>
-      </div>
-      <div class="count-rule" id="count">Loading rides</div>
-    </div>
-    <div class="updated-row">
-      <span class="updated" id="updated">Updating</span>
-      <button class="refresh" type="button" id="refresh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button>
-    </div>
-
-    <div class="ride-list" id="rides" aria-live="polite">
-      <div class="ride-row skeleton" aria-hidden="true"></div>
-      <div class="ride-row skeleton" aria-hidden="true"></div>
-      <div class="ride-row skeleton" aria-hidden="true"></div>
-    </div>
-    <p class="source sch-source" id="ridesSource"></p>
-  </main>
-
-  <aside class="side">
-    <section>
-      <h2 class="section-title">Request a ride</h2>
-      <form class="card sch-req" action="request.html" method="get" id="reqForm">
-        <p class="note sch-req-lead">Not sure which launch fits? Describe the experiment and we match a ride, a lab and a way back.</p>
-        <label class="sch-field"><span>What are you flying?</span><input name="what" type="text" placeholder="e.g. protein crystals" required maxlength="140"></label>
-        <div class="sch-field-row">
-          <label class="sch-field"><span>Mass (g)</span><input name="mass_g" type="number" min="1" max="500000" step="1" placeholder="200"></label>
-          <label class="sch-field"><span>Needed by</span><input name="by" type="date"></label>
-        </div>
-        <label class="sch-check"><input name="returns" type="checkbox" value="1" checked><span>Sample must come back</span></label>
-        <button class="btn btn-primary btn-block" type="submit">Find my ride</button>
-      </form>
-    </section>
-
-    <section>
-      <h2 class="section-title">Get the lab app</h2>
-      <div class="card sch-app">
-        <p class="note sch-req-lead">Request a ride, book it and follow your trip from your phone. It installs from the browser, no app store.</p>
-        <a class="btn btn-navy btn-block" href="/app/">Open the lab app</a>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">Labs in orbit</h2>
-      <div class="side-list" id="labs"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
-      <a class="sch-more" href="labs.html">All labs and platforms ›</a>
-    </section>
-
-    <section>
-      <h2 class="section-title">Space weather now</h2>
-      <div class="card sch-sw" id="sw"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
-    </section>
-
-    <section>
-      <h2 class="section-title">How it works</h2>
-      <ol class="sch-steps">
-        <li><b>Pick a ride or ask for one.</b> Book a slot on a real launch, or describe the experiment and get matched.</li>
-        <li><b>Choose where it stays.</b> An ISS module, a glovebox, a free-flyer capsule or a suborbital hop.</li>
-        <li><b>Hand over, then track.</b> One price and one timeline from handover to the sample back in your lab.</li>
-      </ol>
-    </section>
+<header class="hd" id="hd"></header>
+<main class="wrap">
+  <div class="form-wrap">
+  <aside class="panel form-side">
+    <h1>Find a flight for your experiment</h1>
+    <p>Describe the sample and what it needs. We match it with spacecraft providers and score each one.</p>
+    <button class="linkbtn" type="button" id="fill">Fill in an example</button>
+    <dl>
+      <div class="lv"><dt>Providers checked</dt><dd>Capsules, ISS cargo, rideshare, suborbital, sounding rockets, parabolic, drop towers</dd></div>
+      <div class="lv"><dt>Launch data</dt><dd>Real upcoming launches</dd></div>
+      <div class="lv"><dt>Time to results</dt><dd>Under a minute</dd></div>
+    </dl>
   </aside>
-</div>
 
-<div id="oa-foot"></div>
+  <form id="form" class="panel" novalidate>
+    <div class="sect">
+      <span class="lbl">Who you are</span>
+      <div class="row">
+        <div class="field"><label for="f_org">Organization</label><input type="text" id="f_org" autocomplete="organization"></div>
+        <div class="field"><label for="f_name">Your name</label><input type="text" id="f_name" autocomplete="name"></div>
+      </div>
+    </div>
 
-<script src="schedule.js"></script>
+    <div class="sect">
+      <span class="lbl">Experiment</span>
+      <div class="field"><label for="f_title">Experiment title</label><input type="text" id="f_title" required maxlength="160"></div>
+      <div class="field">
+        <label for="f_what">What you are testing</label>
+        <div class="ta">
+          <textarea id="f_what" required maxlength="4000" placeholder="The material, what you want to learn, and why it needs microgravity"></textarea>
+          <button class="voice" type="button" id="voice" aria-label="Voice input" title="Voice input (coming soon)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <span class="lbl">Sample</span>
+      <div class="row3">
+        <div class="field"><label for="f_mass">Sample mass</label><div class="with-suffix"><input type="number" id="f_mass" min="0" max="100000" step="any" inputmode="decimal"><span>g</span></div></div>
+        <div class="field"><label for="f_volume">Sample volume</label><div class="with-suffix"><input type="number" id="f_volume" min="0" max="1000000" step="any" inputmode="decimal"><span>cm³</span></div></div>
+        <div class="field">
+          <label for="f_mg">Microgravity time</label>
+          <div class="with-unit">
+            <input type="number" id="f_mg" min="0" step="any" inputmode="decimal">
+            <select id="f_mg_unit" aria-label="Unit"><option value="min">minutes</option><option value="h">hours</option><option value="d">days</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="f_tmin">Lowest temperature</label><div class="with-suffix"><input type="number" id="f_tmin" min="-273" max="1000" step="any"><span>°C</span></div></div>
+        <div class="field"><label for="f_tmax">Highest temperature</label><div class="with-suffix"><input type="number" id="f_tmax" min="-273" max="1000" step="any"><span>°C</span></div></div>
+        <fieldset class="field">
+          <legend>Sample must come back</legend>
+          <div class="seg">
+            <label><input type="radio" name="ret" value="yes" checked><span>Yes</span></label>
+            <label><input type="radio" name="ret" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="sect">
+      <span class="lbl">Dates and budget</span>
+      <div class="row3">
+        <div class="field"><label for="f_earliest">Earliest launch date</label><input type="date" id="f_earliest"></div>
+        <div class="field"><label for="f_deadline">Results needed by</label><input type="date" id="f_deadline"></div>
+        <div class="field"><label for="f_budget">Budget</label><div class="with-prefix"><span>$</span><input type="number" id="f_budget" min="0" step="any" inputmode="numeric"></div></div>
+      </div>
+    </div>
+
+    <p class="form-err" id="form-err" role="alert"></p>
+    <div class="actions"><button class="btn btn-primary" type="submit">Find providers</button></div>
+  </form>
+  </div>
+</main>
+<footer class="ft" id="ft"></footer>
 </body>
 </html>

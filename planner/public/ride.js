@@ -11,7 +11,7 @@
 
   OA.mountChrome({ active: 'rides' });
 
-  const BACK = '<a class="rd-back" href="index.html">‹ All rides</a>';
+  const BACK = '<a class="rd-back" href="rides.html">‹ All rides</a>';
   const DEST = { iss: ['b-iss', 'ISS'], orbit: ['b-orbit', 'Orbit'], suborbital: ['b-sub', 'Suborbital'] };
 
   function statusBadge(s) {
@@ -192,7 +192,7 @@
 
   function errorHTML(msg) {
     return BACK + '<div class="error" role="alert"><b>Ride not found</b>' + esc(msg) + ' It may have launched or left the schedule.' +
-      '<div class="sch-empty-cta"><a class="btn btn-navy btn-sm" href="index.html">See all rides</a></div></div>';
+      '<div class="sch-empty-cta"><a class="btn btn-navy btn-sm" href="rides.html">See all rides</a></div></div>';
   }
 
   async function load() {
