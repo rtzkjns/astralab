@@ -209,7 +209,7 @@ textarea { height: 112px; padding: 10px 52px 10px 12px; resize: vertical; line-h
   .row-3 { grid-template-columns: 1fr; }
   .ask .qlink { margin-left: 0; }
   .tbl th:nth-child(2), .tbl td:nth-child(2) { display: none; }
-  .tbl .need { display: block; font-size: 11px; color: var(--mute); font-weight: 400; }
+  .tbl .need { display: block; font-size: 11px; color: var(--mute); font-weight: 400; white-space: normal; }
   .fig svg, .fig figcaption { min-width: 0; }
   .fig figcaption .note { margin-left: 0; }
 }
@@ -218,3 +218,4 @@ textarea { height: 112px; padding: 10px 52px 10px 12px; resize: vertical; line-h
   .mark { font-size: 15px; gap: 7px; }
   .steps a, .steps span { padding: 5px 9px; }
 }
+.tbl .basis { display: block; font-size: 11px; color: var(--mute); font-weight: 400; }

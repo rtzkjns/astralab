@@ -91,11 +91,34 @@
     const extra = String(l.city || '').split(',').map((x) => x.trim()).filter((x) => x && !site.toLowerCase().includes(x.toLowerCase()));
     return [site].concat(extra).filter(Boolean).join(', ');
   }
+  // One price per option on screen: the marketplace fare (ride + stay + return + platform fee) when there is one,
+  // otherwise the engine's cost estimate. The Budget check is re-read against that same total.
+  function priceOf(o, m) {
+    if (m && m.fare && m.fare.total_usd != null) return m.fare.total_usd;
+    return o.cost && o.cost.estimate_usd != null ? o.cost.estimate_usd : null;
+  }
+  function userBudget() {
+    const r = S.result || {}; const nd = Object.assign({}, (r.spec && r.spec.needs) || {}, (r.input && r.input.needs) || {});
+    const b = nd.budget_usd != null ? nd.budget_usd : r.spec && r.spec.budget_usd;
+    return b != null && isFinite(b) ? Number(b) : null;
+  }
+  function checksOf(o, m) {
+    const fare = m && m.fare;
+    const budget = userBudget();
+    return (o.checks || []).map((c) => {
+      if (c.id !== 'budget' || !fare || fare.total_usd == null || budget == null) return c;
+      const total = fare.total_usd, low = fare.low_usd;
+      const status = total <= budget ? 'pass' : low != null && low <= budget ? 'warn' : 'fail';
+      const fee = fare.fee_rate != null ? Math.round(fare.fee_rate * 100) + '% platform fee' : 'platform fee';
+      const detail = status === 'pass' ? 'The estimated price fits your budget.'
+        : status === 'warn' ? 'Only the low end of the estimate (' + money(low) + ') fits your budget.'
+        : 'Even the low estimate (' + money(low) + ') is above your budget.';
+      return Object.assign({}, c, { status, value: money(total), limit: '≤ ' + money(budget), detail: detail + ' Estimate, includes the ' + fee + '.', basis: 'includes a ' + fee });
+    });
+  }
   function fit(o, m) {
-    const checks = o.checks || [];
-    const total = (m && m.fit && m.fit.total) || checks.length || 14;
-    const passed = m && m.fit && m.fit.passed != null ? m.fit.passed : checks.filter((c) => c.status === 'pass').length;
-    return { passed, total };
+    const checks = checksOf(o, m);
+    return { passed: checks.filter((c) => c.status === 'pass').length, total: checks.length || 14 };
   }
   const STATUS = { pass: ['ok', 'Meets'], warn: ['close', 'Close'], fail: ['no', 'Doesn’t meet'] };
   const stDot = (s) => '<span class="dot ' + (STATUS[s] || STATUS.warn)[0] + '" aria-hidden="true"></span>';
@@ -185,7 +208,7 @@
     const m = S.byId[o.id];
     const score = Math.round((o.score || 0) * 100);
     const f = fit(o, m);
-    const checks = o.checks || [];
+    const checks = checksOf(o, m);
     const fails = checks.filter((c) => c.status === 'fail');
     const budgetFail = fails.some((c) => c.id === 'budget');
     let st, dot;
@@ -270,7 +293,7 @@
     const lay = slots(o, m);
     const wx = o.conditions && o.conditions.launch_weather;
     const go = wx && wx.go_probability != null ? Math.round(wx.go_probability * 100) + '% go' : '–';
-    const price = m && m.fare ? m.fare.total_usd : o.cost && o.cost.estimate_usd;
+    const price = priceOf(o, m);
     const name = providerName(m, o);
     const callout = (lab, v, cls) => '<div class="callout' + (cls ? ' ' + cls : '') + '"><span class="l">' + lab + '</span><span class="v">' + esc(v) + '</span></div>';
     return '<div class="panel hero">' +
@@ -291,7 +314,7 @@
       '<div class="row-3">' +
         '<div class="panel card map"><div class="card-h"><h2>Route</h2></div>' + mapHTML(o, m) + '</div>' +
         '<div class="panel card"><div class="card-h"><h2>Trip timeline</h2></div>' + timelineHTML(o, m) + '</div>' +
-        '<div class="panel card card-tbl"><div class="card-h"><h2>Conditions vs your requirements</h2></div>' + condHTML(o) + '</div>' +
+        '<div class="panel card card-tbl"><div class="card-h"><h2>Conditions vs your requirements</h2></div>' + condHTML(o, m) + '</div>' +
       '</div>';
   }
 
@@ -473,7 +496,7 @@
     if (l.lat != null) pts.push({ lat: l.lat, lon: l.lon, t: 'Launch', d: clip(l.city || l.site_name) });
     if (gt) pts.push({ lat: gt.mid[1], lon: gt.mid[0], t: (m && m.ride && m.ride.destination && m.ride.destination.kind === 'iss') || o.platform.kind === 'iss' ? 'ISS orbit' : 'In orbit', d: Math.round(p.altitude_km) + ' km, ' + Math.round(p.inclination_deg) + '°' });
     else if (l.lat != null && land) pts.push({ lat: (l.lat + land.lat) / 2, lon: (l.lon + land.lon) / 2, t: 'Apogee', d: p.altitude_km ? Math.round(p.altitude_km) + ' km' : '' });
-    if (land) pts.push({ lat: land.lat, lon: land.lon, t: o.landing.kind === 'ocean' ? 'Splashdown' : 'Landing', d: clip(land.name) });
+    if (land) pts.push({ lat: land.lat, lon: land.lon, t: land.kind === 'ocean' ? 'Splashdown' : land.kind === 'runway' ? 'Runway landing' : 'Landing', d: clip(land.name).replace(/^Runway landing at /i, '') });
     let lines = '';
     if (gt) lines = gt.segs.map((s) => '<polyline points="' + s.join(' ') + '" fill="none" stroke="#3aa76d" stroke-width="0.8" stroke-opacity="0.75"/>').join('');
     else if (pts.length >= 2) lines = '<polyline points="' + pts.map((q) => X(q.lon).toFixed(1) + ',' + Y(q.lat).toFixed(1)).join(' ') + '" fill="none" stroke="#3aa76d" stroke-width="1"/>';
@@ -497,6 +520,12 @@
   }
 
   // ---------- timeline ----------
+  function landStop(land) {
+    const n = clip(land.name);
+    if (land.kind === 'ocean') return 'Splashdown, ' + n;
+    if (land.kind === 'runway') return /^runway landing/i.test(n) ? n : 'Runway landing, ' + n;
+    return 'Landing, ' + n;
+  }
   function timelineHTML(o, m) {
     const l = o.launch || {}; const tl = o.timeline || []; const eta = (m && m.eta) || {};
     const ws = Date.parse(l.window_start);
@@ -523,7 +552,7 @@
     const es = T('experiment-start'), ee = T('experiment-end');
     if (es != null) stops.push({ n: 'Experiment running', d: ee != null && ee - es > DAY ? span(at(es), at(ee)) : D(at(es)), s: ee != null ? dur(ee - es) + ' of microgravity' : '', vi: true });
     const ld = T('landing') != null ? T('landing') : T('splashdown');
-    if (o.landing && ld != null) stops.push({ n: (o.landing.kind === 'ocean' ? 'Splashdown, ' : 'Landing, ') + clip(o.landing.name), d: D(at(ld)), s: rel(ld) });
+    if (o.landing && ld != null) stops.push({ n: landStop(o.landing), d: D(at(ld)), s: rel(ld) });
     const lab = T('sample-to-lab');
     if (o.landing) stops.push({ n: 'Sample in your lab', d: lab != null ? D(at(lab)) : D(eta.back_in_lab), s: o.profile && o.profile.time_to_lab_h != null ? 'about ' + Math.round(o.profile.time_to_lab_h) + ' h after landing' : '' });
     else stops.push({ n: 'No return, data only', d: ee != null ? D(at(ee)) : '–' });
@@ -532,14 +561,16 @@
 
   // ---------- conditions ----------
   const ENV = ['quality', 'duration', 'temperature', 'radiation', 'loads', 'vibration', 'launch_weather', 'space_weather', 'time_to_lab'];
-  function condHTML(o) {
-    const checks = (o.checks || []).slice();
+  // Table text in the same units as the rest of the page: ISO dates as "15 Jan 2027", "33 d" as "33 days".
+  const tv = (x) => (x == null ? x : sci(x).replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (d) => fmtDate(d + 'T00:00:00Z')).replace(/^(\d+(?:\.\d+)?) d$/, '$1 days'));
+  function condHTML(o, m) {
+    const checks = checksOf(o, m);
     const rank = (c) => { const i = ENV.indexOf(c.id); return i < 0 ? 100 : i; };
     checks.sort((a, b) => rank(a) - rank(b));
     const rows = checks.map((c, i) => {
       const st = STATUS[c.status] || STATUS.warn;
       const extra = i >= ENV.length;
-      return '<tr' + (extra ? ' class="extra" hidden' : '') + ' title="' + esc(c.detail || '') + '"><td>' + esc(c.label) + '</td><td class="num">' + esc(sci(c.limit) || '–') + '</td><td class="num">' + esc(sci(c.value) || '–') + '<span class="need">need ' + esc(sci(c.limit) || '–') + '</span></td><td><span class="st">' + stDot(c.status) + st[1] + '</span></td></tr>';
+      return '<tr' + (extra ? ' class="extra" hidden' : '') + ' title="' + esc(c.detail || '') + '"><td>' + esc(c.label) + (c.basis ? '<small class="basis">' + esc(c.basis) + '</small>' : '') + '</td><td class="num">' + esc(tv(c.limit) || '–') + '</td><td class="num">' + esc(tv(c.value) || '–') + '<span class="need">need ' + esc(tv(c.limit) || '–') + '</span></td><td><span class="st">' + stDot(c.status) + st[1] + '</span></td></tr>';
     }).join('');
     const cond = o.conditions || {}; const oe = cond.orbital_env || {}; const sw = cond.space_weather || {}; const lw = cond.launch_weather || {};
     const p = o.profile || {};

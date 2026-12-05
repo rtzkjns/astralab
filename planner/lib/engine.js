@@ -35,6 +35,11 @@ function landingFor(p, site) {
   return { name: z.name, lat: z.lat, lon: z.lon, kind: z.kind };
 }
 
+// Dream Chaser (Sierra Space) is the one ISS cargo vehicle that comes home on a runway: it lands at the
+// Launch and Landing Facility at Kennedy Space Center instead of splashing down off California.
+const KSC_RUNWAY = { name: 'Runway landing at Kennedy Space Center (Launch and Landing Facility)', lat: 28.615, lon: -80.695, kind: 'runway' };
+const isDreamChaser = (c) => c.platform.kind === 'iss' && /dream\s*chaser/i.test(`${c.mission || ''} ${c.vehicle || ''}`);
+
 function buildCandidates(spec, { launches = [], now = Date.now(), warnings = [] } = {}) {
   const earliest = Date.parse(spec.schedule.earliest_date + 'T00:00:00Z');
   const deadline = Date.parse(spec.schedule.deadline_date + 'T23:59:59Z');
@@ -83,6 +88,7 @@ function buildCandidates(spec, { launches = [], now = Date.now(), warnings = [] 
       }
     }
   }
+  for (const c of out) if (isDreamChaser(c)) c.landing = { ...KSC_RUNWAY };
   if (out.some((c) => c.date_source === 'cadence-estimate')) warnings.push('Some windows are cadence estimates (no matching launch in Launch Library 2 for your dates); they are not booked flights.');
   return out;
 }
@@ -143,16 +149,19 @@ function buildTimeline(c, ttlH) {
   let mg = 0, total = 0;
   if (p.kind === 'iss') {
     const md = p.mission_days * DAY;
+    const dc = isDreamChaser(c), craft = dc ? 'Dream Chaser' : 'Dragon';
     add(-14 * DAY, 'integration', 'Cartridge sealed and handed to the cargo integrator');
     add(-1 * DAY, 'late-load', 'Late load into the cargo vehicle');
     add(0, 'liftoff', 'Liftoff'); add(72, 'max-q', 'Max-Q'); add(155, 'meco', 'Main engine cutoff and stage separation');
-    add(530, 'orbit-insertion', 'Second-stage cutoff, Dragon in orbit');
+    add(530, 'orbit-insertion', `Second-stage cutoff, ${craft} in orbit`);
     add(1.4 * DAY, 'docking', 'Docks with the ISS'); add(2 * DAY, 'experiment-start', 'Experiment installed and started');
-    add(md - 2 * DAY, 'experiment-end', 'Experiment complete, sample stowed'); add(md - 1 * DAY, 'undocking', 'Dragon undocks');
+    add(md - 2 * DAY, 'experiment-end', 'Experiment complete, sample stowed'); add(md - 1 * DAY, 'undocking', `${craft} undocks`);
     const splash = md - 1 * DAY + 20 * 3600;
     add(splash - 2700, 'deorbit', 'Deorbit burn'); add(splash - 720, 'entry-interface', 'Entry interface');
-    add(splash - 560, 'peak-heating', 'Peak heating'); add(splash - 300, 'parachutes', 'Parachutes deploy');
-    add(splash, 'landing', 'Splashdown off California'); lab(splash);
+    add(splash - 560, 'peak-heating', 'Peak heating');
+    if (dc) add(splash, 'landing', 'Runway landing at Kennedy Space Center');
+    else { add(splash - 300, 'parachutes', 'Parachutes deploy'); add(splash, 'landing', 'Splashdown off California'); }
+    lab(splash);
     mg = splash - 2700 - 530; total = mg;
   } else if (p.kind === 'orbital-return') {
     const md = p.mission_days * DAY;

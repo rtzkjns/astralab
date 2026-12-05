@@ -190,6 +190,36 @@ function fallbackSpec(request, now = new Date()) {
   return spec;
 }
 
+// Safety limits the AI may fill. A model asked for "conservative" values tends to pick the strictest
+// number it can think of (1 g, 0.02 grms), which no launch meets and which fails checks the user never set.
+// When the user gave no value, an AI value stricter than half the class default is reset to the class default.
+const LIMIT_GUARDS = [
+  { path: ['sample', 'max_g_load'], src: 'materials', key: 'max_g_load', def: 'g', label: 'Maximum g load', unit: ' g', text: /g[- ]?loads?|peak (load|acceleration)|\bshock\b/i, note: /g[- ]?load|\bload\b|acceleration|shock/i },
+  { path: ['sample', 'vibration_limit_grms'], src: 'needs', key: 'vibration_limit_grms', def: 'vib', label: 'Vibration limit', unit: ' grms', text: /vibrat|grms/i, note: /vibrat|grms/i },
+  { path: ['sample', 'radiation_limit_mgy'], src: 'materials', key: 'radiation_limit_mgy', def: 'rad', label: 'Radiation limit', unit: ' mGy', text: /radiation|\bdose\b|\bm?gy\b/i, note: /radiation|\bdose\b|mgy/i },
+];
+const FRAGILE = /fragile|delicate|(load|shock|vibration|radiation)[- ]sensitive|sensitive to (loads?|shock|vibration|radiation)/i;
+
+function guardLimits(out, request, filled) {
+  const D = DEFAULTS[out.material_class] || DEFAULTS.other;
+  const e = request.experiment || {}, m = request.materials || {}, n = request.needs || {};
+  const text = [e.title, e.context, e.process, e.measurement, m.description, n.notes].filter(Boolean).join(' ');
+  const done = [];
+  for (const g of LIMIT_GUARDS) {
+    const userVal = (g.src === 'materials' ? m : n)[g.key];
+    if (gave(userVal)) continue; // the user's number is never changed
+    if (FRAGILE.test(text) || g.text.test(text)) continue; // the user wrote about this limit in words; trust the AI reading
+    const [a, b] = g.path, def = D[g.def], cur = out[a][b];
+    if (typeof cur !== 'number' || !(cur < def / 2)) continue;
+    out[a][b] = def;
+    const i = filled.findIndex((f) => f.key === g.label);
+    const entry = { key: g.label, text: `${g.label}: ${def}${g.unit} (not given; typical for ${out.material_class} samples)` };
+    if (i >= 0) filled[i] = entry; else filled.push(entry);
+    done.push(g);
+  }
+  return done;
+}
+
 // Merge AI output into the rules-based spec. User values always win; every AI-filled value is listed.
 function mergeSpec(base, ai, request) {
   const m = request.materials || {}, n = request.needs || {}, e = request.experiment || {};
@@ -220,10 +250,12 @@ function mergeSpec(base, ai, request) {
   take(['needs', 'max_residual_g'], n.max_residual_g, N.max_residual_g, 'Maximum residual acceleration', ' g', (v) => pos(v) && v > 0 && v < 1);
   if (!gave(n.return_required) && typeof N.return_required === 'boolean' && N.return_required !== out.needs.return_required) { out.needs.return_required = N.return_required; filled.push({ key: 'Sample return', text: `Sample return: ${N.return_required ? 'required' : 'not required'} (inferred by the AI)` }); }
   if (out.sample.temp_min_c > out.sample.temp_max_c) { out.sample.temp_min_c = base.sample.temp_min_c; out.sample.temp_max_c = base.sample.temp_max_c; }
+  const guarded = guardLimits(out, request, filled);
   // Base assumptions for fields the AI did not override, then AI-filled values, then AI notes.
   const overridden = new Set(filled.map((f) => f.key));
   const baseKept = base.assumptions.filter((a) => !overridden.has(a.split(':')[0]) && !/^Material class/.test(a));
-  const extra = (Array.isArray(ai.assumptions) ? ai.assumptions : []).map(String).filter((s) => s && s.length < 300).slice(0, 6);
+  const extra = (Array.isArray(ai.assumptions) ? ai.assumptions : []).map(String).filter((s) => s && s.length < 300)
+    .filter((s) => !guarded.some((g) => g.note.test(s))).slice(0, 6);
   out.assumptions = [`Material class: ${out.material_class} (inferred from your description)`, ...baseKept, ...filled.map((f) => f.text), ...extra.map((s) => `AI note: ${s}`)];
   if (typeof ai.duration_rationale === 'string' && ai.duration_rationale.trim()) out.duration_rationale = ai.duration_rationale.trim();
   return out;
@@ -237,7 +269,7 @@ async function parseExperiment(request, opts = {}) {
     const { data, model } = await chat({
       name: 'experiment_spec', schema: SPEC_SCHEMA, maxTokens: 4000, opts,
       messages: [
-        { role: 'system', content: 'You turn a materials lab\'s microgravity experiment request into a structured spec. Rules: values the user gave are authoritative, copy them exactly. Only fill missing values, with conservative engineering defaults for the material and process, and list every value you filled in assumptions as a plain sentence. Use null where you cannot infer a value. duration_rationale: one sentence explaining the minimum microgravity duration from the process physics (for example growth rate times length, diffusion or settling time). Never invent prices, launch dates or vehicles.' },
+        { role: 'system', content: 'You turn a materials lab\'s microgravity experiment request into a structured spec. Rules: values the user gave are authoritative, copy them exactly. Only fill missing values, with typical engineering values for the material and process, and list every value you filled in assumptions as a plain sentence. Safety limits (max_g_load, vibration_limit_grms, radiation_limit_mgy) that the user left out get the TYPICAL tolerance of an encapsulated sample of that material class and process flown as soft-stowed cargo (for example about 8-15 g peak load, 6-10 grms vibration, and a radiation limit of tens to hundreds of mGy for non-living samples); a sealed sample in a padded cartridge tolerates normal launch and landing. Never make a missing limit stricter than real launch environments unless the user\'s text says the sample is fragile or sensitive to loads, vibration or radiation. Use null where you cannot infer a value. duration_rationale: one sentence explaining the minimum microgravity duration from the process physics (for example growth rate times length, diffusion or settling time). Never invent prices, launch dates or vehicles.' },
         { role: 'user', content: JSON.stringify({ today: new Date().toISOString().slice(0, 10), request }) },
       ],
     });

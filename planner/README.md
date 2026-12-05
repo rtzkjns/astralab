@@ -1,6 +1,6 @@
 # Orbit Assay Planner
 
-A materials lab describes an experiment (context, materials, what it needs). The server gathers real environment data, computes candidate flights deterministically (launch site, window, platform, orbit, launch weather, space weather, orbital environment, loads, durability, cost) and an OpenAI model turns the free text into a structured spec and explains the ranked options. The model never produces the numbers. The lab then picks an option and watches a 3D render of the trip (`trip.html`).
+A lab describes an experiment on a request form (context, materials, what it needs). The server gathers real environment data, computes candidate flights deterministically (launch site, window, platform, orbit, launch weather, space weather, orbital environment, loads, durability, cost, 14 requirement checks) and an OpenAI model turns the free text into a structured spec and explains the ranked options. The model never produces the numbers. The lab sees the options with a match score, opens one for its slot, route, timeline and conditions vs its requirements, then watches a 3D render of the trip (`trip.html`).
 
 How every number is obtained is written up in [DATA_SOURCES.md](DATA_SOURCES.md).
 
@@ -19,7 +19,9 @@ Then open (default port 8787):
 
 | URL | What it shows |
 | --- | --- |
-| `/` | Rides: real upcoming launches with experiment slots. `?q=`, `dest=iss\|orbit\|suborbital`, `returns=1`, `all=1`, `view=month`, `tz=utc` |
+| `/` | Request form (`index.html`): who you are, the experiment, the sample, dates and budget. Fill in an example fills it; the voice button is a placeholder. Submitting opens `match.html` |
+| `/match.html?plan=<plan_id>` | Options with a match score, best first. `&option=opt_1` opens one option: slot in the vehicle, route map, trip timeline, conditions vs your requirements, Full report and the 3D trip. Without `plan` it starts the request saved by the form |
+| `/rides.html` | Rides: real upcoming launches with experiment slots. `?q=`, `dest=iss\|orbit\|suborbital`, `returns=1`, `all=1`, `view=month`, `tz=utc`, `mock=1` |
 | `/ride.html?id=<ride id>` | one ride: slots, the stays it reaches, launch and space weather, trajectory |
 | `/labs.html` | Labs in orbit. `?kind=iss-module\|iss-facility\|free-flyer\|short` |
 | `/lab.html?id=kibo` | one listing: specs, house rules, rides that reach it, Request this lab |
@@ -30,10 +32,12 @@ Then open (default port 8787):
 | `/scout.html` | Scout: labs and providers found in public grants and papers, scores, AI drafts a person approves. `?tab=labs\|providers\|ride`, `ride=<ride id>` for one slot, `mock=1` for placeholder data |
 | `/app/` | the lab app, installable, phone first: sign up, request, matches, book, Trips, Account. `?invite=<lead id>` opens it filled in from a Scout lead |
 | `/report.html?plan=<plan_id>` | full fit report for one plan (the former planner page). `?demo=1` runs the example, `?mock=1` shows the saved result |
-| `/trip.html?plan=<plan_id>&option=opt_1&back=<page>` | 3D trip for one option. `back` is a same-site page such as `booking.html?id=..` or `/app/`; without it the link goes back to the rides |
+| `/trip.html?plan=<plan_id>&option=opt_1&back=<page>` | 3D trip for one option on a timeline. `back` is a same-site page such as `match.html?plan=..`, `booking.html?id=..` or `/app/`; without it the link goes back to `rides.html` |
 | `/trip.html?demo=1` | built-in demo trip, no server needed; add `&kind=suborbital`, `sounding`, `parabolic` or `drop` |
 
-Demo path (the growth loop): `/scout.html` (top lead, Approve, Copy invite link) → `/app/?invite=<lead id>` (confirm, request, matches, Book) → `/host.html` (Accept) → `/booking.html?id=<id>` (Advance to liftoff, Ops loop card, Watch your ride) → `/scout.html?tab=ride&ride=<ride id>` (who should fly on one ride). Without Scout: `/` → `/lab.html?id=kibo` → `/request.html?demo=1&lab=kibo` → `/host.html` → `/booking.html?id=<id>`. Bookings live in `data/cache/bookings/`, applications in `data/cache/applications/`, Scout outreach state in `data/cache/scout/state.json`; delete them to start fresh.
+Main demo path: `/` (Fill in an example, Find providers) → `/match.html?plan=<id>` (pick an option) → `/trip.html?plan=<id>&option=<id>`.
+
+Growth loop: `/scout.html` (top lead, Approve, Copy invite link) → `/app/?invite=<lead id>` (confirm, request, matches, Book) → `/host.html` (Accept) → `/booking.html?id=<id>` (Advance to liftoff, Ops loop card, Watch your ride) → `/scout.html?tab=ride&ride=<ride id>` (who should fly on one ride). Marketplace without Scout: `/rides.html` → `/lab.html?id=kibo` → `/request.html?demo=1&lab=kibo` → `/host.html` → `/booking.html?id=<id>`. Bookings live in `data/cache/bookings/`, applications in `data/cache/applications/`, Scout outreach state in `data/cache/scout/state.json`; delete them to start fresh.
 
 Trip extras: `&t=<seconds along the timeline>` or `&met=<mission seconds>` opens paused at that moment.
 
