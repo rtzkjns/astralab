@@ -4,7 +4,8 @@ import path from 'node:path';
 import { LOOPS, readText, stripFrontmatter } from './util.mjs';
 
 export const roleDoc = (role) => stripFrontmatter(readText(path.join(LOOPS, 'agents', `${role}.md`), `You are the ${role}.`));
-export const skillDoc = (name) => stripFrontmatter(readText(path.join(LOOPS, 'skills', name, 'SKILL.md'), ''));
+// loop skills first, then the repo's shared skills in .claude/skills (space, hardware, demand and review skills)
+export const skillDoc = (name) => stripFrontmatter(readText(path.join(LOOPS, 'skills', name, 'SKILL.md'), '') || readText(path.join(LOOPS, '..', '.claude', 'skills', name, 'SKILL.md'), ''));
 export const expandCmd = (cmd) => cmd.replaceAll('$LOOPS', LOOPS);
 
 const list = (items, fallback = '- none') => (items && items.length ? items.map((x) => `- ${x}`).join('\n') : fallback);

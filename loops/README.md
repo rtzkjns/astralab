@@ -92,6 +92,10 @@ The sample booking `bookings/OA-0418.json` is option `opt_3` from the planner's 
 - `checks/`: the verifiers; `hooks/`: the scope guard; `pane/`: the control pane
 - `runs/` (not in git): one folder per run with `board.json`, `inbox.json`, `ledger.jsonl`, `workspace/` (its own git repo, one merge per card) and `cards/<id>/` (prompts, transcripts, check output)
 
+## Shared skills
+
+A card's `skills` list can name any skill in `.claude/skills/` as well as those in `loops/skills/`. The space and hardware skills (`trajectory-check`, `flight-cost-model`, `cabin-environment`, `position-tracking`, `hardware-qualification`, `robotic-ops`), the demand scout and the review skills are there for the next loops. The booking loop does not use them yet.
+
 ## More loops on the same engine
 
 A new loop is a pipeline file, a few roles and the checks that define done. The next two:

@@ -16,7 +16,8 @@ Rules for every coding agent (Claude Code, Codex, Cursor and others) and for peo
 - `landing/`: scroll-driven landing page
 - `minimal/`: landing story with only wide shots after liftoff
 - `mission/`: client mission dashboard
-- `.claude/agents/`: one role agent per area, plus an integrator
+- `.claude/agents/`: one role agent per area, plus an integrator and `lab-scout` (finds labs that will need a flight and drafts outreach; drafts only)
+- `.claude/skills/`: skills any agent or loop card can load. Space and hardware: `trajectory-check`, `flight-cost-model`, `cabin-environment`, `position-tracking`, `hardware-qualification`, `robotic-ops`. Demand: `lab-demand-scout`. Reviews: `yc-office-hours`, `rfs-match`, `hackathon-judge`, `investor-diligence`, `improvement-plan`
 - `factory/`: the multi-agent script that built the planner
 - `loops/`: loop engineering for the marketplace. Every booking runs through a loop of agents with checks, evaluators and lab, provider and ops gates; see `loops/README.md`
 
