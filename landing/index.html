@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Assay</title>
+<meta name="description" content="Orbit Assay plans, flies and returns small materials experiments, with a side-by-side comparison against a matched ground control.">
+<meta name="theme-color" content="#03050b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+
+<div class="stage" aria-hidden="true">
+  <canvas id="globe"></canvas>
+  <canvas id="ground"></canvas>
+  <div class="shade"></div>
+  <div class="marker" id="siteMarker">
+    <span class="marker-dot"></span>
+    <span class="marker-label">Launch site<small>Space Coast, Florida</small></span>
+  </div>
+  <div class="marker marker-pad" id="padMarker">
+    <span class="marker-dot"></span>
+    <span class="marker-label">Launch complex<small>Cartridge OA-0417 integrated</small></span>
+  </div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Orbit Assay, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13.2" ry="5.6" fill="none" stroke="#eef0f3" stroke-width="1.4" transform="rotate(-28 16 16)"/><circle cx="16" cy="16" r="4.3" fill="#a4b8ff"/><circle cx="27.1" cy="10.3" r="1.9" fill="#d6b47c"/></svg>
+    <span>Orbit Assay</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#mission">Mission</a>
+    <a href="#results">Results</a>
+  </nav>
+  <a class="btn btn-primary btn-sm nav-cta" href="#request">Request a fit assessment</a>
+</header>
+
+<main id="story" class="captions">
+  <article class="cap" data-a="0" data-b="0.075">
+    <h1>Know what orbit does to your material before you fly.</h1>
+    <p class="lede">Orbit Assay plans, flies and returns small materials experiments. You get the sample back with its full flight record and a side-by-side comparison against a matched ground control.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#request">Request a fit assessment</a>
+      <a class="btn btn-quiet" href="#how">Follow sample OA-0417</a>
+    </div>
+    <p class="hint">Scroll to follow one sample from question to result.</p>
+  </article>
+
+  <article class="cap" data-a="0.085" data-b="0.16">
+    <h2>Gravity hides things.</h2>
+    <p>On Earth, buoyancy and settling shape how a melt mixes and solidifies. Most R&amp;D teams never find out whether sustained microgravity changes their process, because asking means a flight, a host, a recovery plan and months of coordination.</p>
+  </article>
+
+  <article class="cap" data-a="0.17" data-b="0.255">
+    <h2>Start with a question, not a rocket.</h2>
+    <p>Tell us the material, the conditions and the one measurement that would justify more work. Our analysis agents check every part of the experiment before anything is booked.</p>
+    <ul class="checks">
+      <li><b>Physics</b><span>Whether gravity actually drives the effect you care about.</span></li>
+      <li><b>Platform</b><span>Which flight fits your sample size, run time and return window.</span></li>
+      <li><b>Schedule</b><span>The next launch windows, and what each one costs.</span></li>
+      <li><b>Result</b><span>What counts as a real difference, and the ground control that proves it.</span></li>
+    </ul>
+  </article>
+
+  <article class="cap" data-a="0.265" data-b="0.345">
+    <h2>A decision in an hour, not a quarter.</h2>
+    <div class="report">
+      <div class="report-head"><h3>Fit assessment for sample OA-0417</h3><span>Ready for your approval</span></div>
+      <dl>
+        <dt>Material</dt><dd>Al–4.5Cu alloy, directional solidification</dd>
+        <dt>Gravity effect</dt><dd class="flight-ink">Strong. Convection drops about a millionfold in orbit.</dd>
+        <dt>Flight path</dt><dd>Parabolic screening run, then a 14-day free-flyer with capsule return</dd>
+        <dt>Window</dt><dd>March 2027, Space Coast</dd>
+        <dt>Budget</dt><dd>$20,000 ground qualification, $75,000 flight</dd>
+        <dt>Success</dt><dd>Porosity at least 1 point lower than the ground control</dd>
+      </dl>
+      <div class="report-actions">
+        <button class="btn btn-primary btn-sm" type="button" id="approveBtn">Approve and reserve</button>
+        <p class="report-note" id="approveNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="cap" data-a="0.36" data-b="0.445">
+    <h2>Same material, same day, two paths.</h2>
+    <p>Matched samples leave the same batch. One is sealed into a flight cartridge and integrated at the launch site. The other starts its ground run in the lab at the same minute.</p>
+  </article>
+
+  <article class="cap" data-a="0.46" data-b="0.545">
+    <h2>Liftoff.</h2>
+    <p>We record what your sample feels, not just what the rocket does: acceleration, vibration, temperature and pressure at the cartridge, ten times a second.</p>
+  </article>
+
+  <article class="cap" data-a="0.56" data-b="0.635">
+    <h2>Into orbit.</h2>
+    <p>Stage separation at T+2:45. Orbit insertion at T+8:50, 500 km up at 28.5° inclination.</p>
+  </article>
+
+  <article class="cap" data-a="0.645" data-b="0.745">
+    <h2>Fourteen days without weight.</h2>
+    <p>Residual acceleration stays below 10 micro-g. Sample temperature holds within ±0.3 °C. Radiation dose is logged every orbit, including passes through the South Atlantic Anomaly.</p>
+  </article>
+
+  <article class="cap" data-a="0.755" data-b="0.845">
+    <h2>Coming home is part of the experiment.</h2>
+    <p>Peak heating, deceleration and the hours before your sample reaches the lab can change a result. We record all of it, and agree with you in advance what still counts if recovery runs late.</p>
+  </article>
+
+  <article class="cap" data-a="0.855" data-b="0.915">
+    <h2>Splashdown at dawn.</h2>
+    <p>The capsule comes down under three parachutes in the Gulf of Mexico. Chain of custody starts at the hatch, and the sample reaches your lab within 48 hours.</p>
+  </article>
+
+  <article class="cap" data-a="0.925" data-b="0.962">
+    <h2>Flight against ground, side by side.</h2>
+    <div class="report compare">
+      <div class="report-head"><h3>Result for sample OA-0417</h3><span>Illustrative data</span></div>
+      <p class="legend"><span class="swatch swatch-flight"></span>Flight <span class="swatch swatch-ground"></span>Ground control</p>
+      <div class="metric">
+        <p class="metric-name">Porosity <span>4.7× lower in flight</span></p>
+        <div class="bar"><i class="bar-flight" style="--w:21%"></i><b>0.6 %</b></div>
+        <div class="bar"><i class="bar-ground" style="--w:100%"></i><b>2.8 %</b></div>
+      </div>
+      <div class="metric">
+        <p class="metric-name">Mean grain size <span>29% finer in flight</span></p>
+        <div class="bar"><i class="bar-flight" style="--w:71%"></i><b>290 µm</b></div>
+        <div class="bar"><i class="bar-ground" style="--w:100%"></i><b>410 µm</b></div>
+      </div>
+      <div class="metric">
+        <p class="metric-name">Copper segregation index <span>61% lower in flight</span></p>
+        <div class="bar"><i class="bar-flight" style="--w:39%"></i><b>0.12</b></div>
+        <div class="bar"><i class="bar-ground" style="--w:100%"></i><b>0.31</b></div>
+      </div>
+      <p class="report-foot">Next step: repeat the run with one variable changed.</p>
+    </div>
+  </article>
+
+  <article class="cap" data-a="0.968" data-b="1">
+    <h2>Ask your material a question.</h2>
+    <p>Ground qualification costs $20,000. A bundled flight, with design review, a standard slot, operations and the results package, starts at $75,000.</p>
+    <form class="request" id="requestForm" novalidate>
+      <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Material and process<input type="text" name="material" autocomplete="off" required></label>
+      <label>The measurement that would justify more work<input type="text" name="measure" autocomplete="off"></label>
+      <button class="btn btn-primary" type="submit">Request a fit assessment</button>
+      <p class="form-note" id="formNote" aria-live="polite">This demo page doesn't send requests yet.</p>
+    </form>
+    <p class="fineprint">The mission, telemetry and results on this page are simulated.</p>
+  </article>
+</main>
+
+<aside class="telemetry" aria-label="Simulated cartridge telemetry">
+  <div class="tel-head">
+    <div class="tel-line">
+      <p class="tel-title">Cartridge telemetry</p>
+      <p class="tel-sub">Simulated values</p>
+    </div>
+    <div class="tel-line">
+      <span id="telPhase">Defining the question</span>
+      <span id="telMet">L−92 d</span>
+    </div>
+  </div>
+  <div id="telBody"></div>
+  <p class="tel-orbit" id="telOrbit"></p>
+</aside>
+
+<footer class="mission" aria-label="Mission timeline from launch to landing">
+  <div class="mission-clock">
+    <span id="metBig">L−92 d</span>
+    <span id="phaseBig">Defining the question</span>
+  </div>
+  <div class="mission-track" id="track" role="slider" tabindex="0" aria-label="Mission timeline. Click, drag or use the arrow keys to move through the mission." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Defining the question">
+    <div class="track-ends"><span>Launch: Space Coast, Florida, 28.5° N 80.6° W</span><span>Splashdown: Gulf of Mexico, 27.4° N 85.6° W</span></div>
+    <span class="track-cursor" id="trackCursor" aria-hidden="true"></span>
+    <div class="track-tip" id="trackTip" aria-hidden="true"><b id="tipPhase"></b><span id="tipTime"></span></div>
+    <svg id="trackSvg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><clipPath id="flown"><rect id="flownRect" x="0" y="-10" width="0" height="120"/></clipPath></defs>
+      <line class="track-base" x1="0" y1="92" x2="1000" y2="92"/>
+      <g id="trackTicks"></g>
+      <path id="trackPlan" class="track-plan" d=""/>
+      <path id="trackFlown" class="track-flown" d="" clip-path="url(#flown)"/>
+    </svg>
+    <span class="track-head" id="trackHead"></span>
+    <div class="track-labels" id="trackLabels"></div>
+  </div>
+</footer>
+
+<div class="scroll" id="scroll">
+  <span class="anchor" id="top" data-p="0"></span>
+  <span class="anchor" id="how" data-p="0.175"></span>
+  <span class="anchor" id="mission" data-p="0.468"></span>
+  <span class="anchor" id="results" data-p="0.93"></span>
+  <span class="anchor" id="request" data-p="1"></span>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="assets/textures.js"></script>
+<script src="assets/models.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
