@@ -1,0 +1,54 @@
+# Working in this repo
+
+Rules for every coding agent (Claude Code, Codex, Cursor and others) and for people.
+
+## Layout
+
+- `planner/`: API, planner site and trip view. The spec is `planner/CONTRACT.md` (API, JSON shapes, file ownership, design tokens). Data sources are explained in `planner/DATA_SOURCES.md`.
+  - backend: `server.js`, `lib/`, `test/`, `DATA_SOURCES.md`
+  - planner site: `public/index.html`, `public/app.js`, `public/styles.css`, `public/mock/`
+  - trip view: `public/trip.html`, `public/trip.js`, `public/trip.css`, `public/models.js`
+- `landing/`: scroll-driven landing page
+- `minimal/`: landing story with only wide shots after liftoff
+- `mission/`: client mission dashboard
+- `.claude/agents/`: one role agent per area, plus an integrator
+- `factory/`: the multi-agent script that built the planner
+
+Work inside your area. If you need a change in someone else's area, keep it small and say so in the commit message.
+
+## Run and check
+
+```sh
+cd planner
+cp .env.example .env            # optional: OPENAI_API_KEY
+node server.js                  # http://localhost:8787
+OA_OFFLINE=1 node --test test/  # tests on saved samples
+```
+
+`landing/`, `minimal/` and `mission/` are static and open from file://. `landing/index.html?p=0.5` jumps to a scroll point.
+
+Check visual changes with headless Chrome screenshots, never a visible browser window. Stop any server you start by its PID.
+
+## Git
+
+- One shared branch, `main`. Run `git pull --rebase` before you start and before you push.
+- Stage only your own paths (`git add planner/`), never `git add -A` at the root: other agents may have work in progress here.
+- Small commits with short sentence-case messages that say what changed.
+- No force pushes to `main`.
+- CI runs the planner tests, a syntax check and a secret scan on every push. If it goes red, fix that first.
+
+## Never commit
+
+- `.env` or any API key. The OpenAI key lives only in `planner/.env`; the server reads it and it never reaches the browser.
+- `.vercel/` (local deploy links), `planner/data/cache/`, `node_modules/`.
+- Files over 50 MB.
+
+## Honesty
+
+- Planner numbers come from the data sources or the documented physics, never from the model. Estimates are labelled as estimates, and saved samples are flagged as samples.
+- Telemetry on the landing and mission pages is simulated and says so.
+- No real company logos or branding.
+
+## Deploys
+
+Each static page is its own Vercel project: `orbit-assay-landing`, `orbit-assay-minimal`, `orbit-assay-mission`. Deploy from the folder with `npx vercel@latest deploy --prod --yes`; the folder needs its local `.vercel` link, which git ignores.

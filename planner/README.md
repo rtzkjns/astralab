@@ -1,0 +1,79 @@
+# Orbit Assay Planner
+
+A materials lab describes an experiment (context, materials, what it needs). The server gathers real environment data, computes candidate flights deterministically (launch site, window, platform, orbit, launch weather, space weather, orbital environment, loads, durability, cost) and an OpenAI model turns the free text into a structured spec and explains the ranked options. The model never produces the numbers. The lab then picks an option and watches a 3D render of the trip (`trip.html`).
+
+How every number is obtained is written up in [DATA_SOURCES.md](DATA_SOURCES.md).
+
+## Run
+
+Requires Node 24. No npm install: there are no dependencies.
+
+```sh
+node server.js                 # http://localhost:8787
+OA_OFFLINE=1 node server.js    # no network: uses samples/ (flagged as sample data everywhere)
+PORT=9000 node server.js
+node --test test/              # unit, engine, AI-mock and API tests (offline)
+```
+
+Then open (default port 8787):
+
+| URL | What it shows |
+| --- | --- |
+| `/` | the planner form; results appear below it |
+| `/?demo=1` | fills the example experiment and runs a real plan on this server |
+| `/?mock=1` | the saved example result in `public/mock/`, no server calls (marked as mock data) |
+| `/?plan=<plan_id>` | reopens a finished plan |
+| `/trip.html?plan=<plan_id>&option=opt_1` | the 3D trip render for one option (the planner's Visualize trip button) |
+| `/trip.html?demo=1` | built-in demo trip, no server needed; add `&kind=suborbital`, `sounding`, `parabolic` or `drop` |
+
+Trip extras: `&t=<seconds along the timeline>` or `&met=<mission seconds>` opens paused at that moment.
+
+Optional `.env` in the project root (see `.env.example`; git-ignored):
+
+```
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-4.1-mini      # optional; GPT-5-family models also work
+```
+
+Without a key everything still works: the spec comes from a rules-based parser, explanations from templates, and results say `ai.enabled: false`. The key is read only on the server and is never sent to the browser or written to responses or logs.
+
+Live data is fetched on demand and cached in `data/cache/` (Open-Meteo forecast 30 min, archive 7 days, NOAA SWPC 10 min or 6 h, Launch Library 2 6 h, CelesTrak 2 h). When a live fetch fails the last cached live copy is used, then the matching file in `samples/`, and the result says so in `sources[]` and `warnings[]`.
+
+## API
+
+All JSON. Errors are `{ "error": "plain sentence" }` with a 4xx/5xx status.
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /api/health` | `{ ok, ai, model, offline }` |
+| `GET /api/conditions/now` | `SpaceWeatherNow` (Kp now, 24 h max and forecast, solar wind, Bz/Bt, GOES protons and X-ray class, F10.7 and 90-day mean, R/S/G scales, 27-day outlook, source ids) plus `source_details` and `warnings` |
+| `GET /api/catalog` | `{ sites, zones, platforms }` |
+| `POST /api/plan` | body `PlanRequest`; `202 { plan_id }`, or `400` with a plain message |
+| `GET /api/plan/:id` | `{ plan_id, status: running|done|error, steps, result, error }` |
+
+Steps run in this order: `parse`, `space-weather`, `launches`, `weather`, `physics`, `rank`, `explain`. Plans are kept in memory and in `data/cache/plans/<id>.json`, so they survive a page reload (a plan interrupted by a server restart is reported as an error).
+
+Shapes are defined in `CONTRACT.md`. Additions that are backward compatible: `option.score_parts`, `option.shown_despite_failures`, `option.launch.match_reason`, `option.profile.microgravity_total_s` / `residual_range` / `orbit_basis` / `subsolar_at_launch` / `parabolas` / `drops`, `orbital_env.eclipse_fraction_worst` / `beta_typical_deg` / `f107_used` / `ap_used`, `launch_weather.criteria` / `hours_evaluated` / `days_evaluated` / `sample` / `source_name` / `source_url` (the exact Open-Meteo request, since every weather request shares one source id), `cost.is_estimate`, `result.scoring`. For a no-return option `landing` is `{ name, lat: null, lon: null, kind: "none" }`.
+
+Timeline phases used: `integration`, `late-load`, `evacuation`, `liftoff`, `max-q`, `meco`, `separation`, `despin`, `orbit-insertion`, `docking`, `cruise`, `pull-up`, `pull-out`, `parabola-series`, `experiment-start`, `apex`, `apogee`, `experiment-end`, `undocking`, `deorbit`, `entry-interface`, `peak-heating`, `peak-deceleration`, `parachutes`, `landing`, `recovery`, `data-downlink`, `sample-to-lab`. `t_s` is seconds from liftoff (negative before launch).
+
+## Structure
+
+```
+server.js                    static files from public/ + JSON API (node:http, no dependencies)
+lib/env.js                   .env loader and config
+lib/cache.js                 memory + disk cache with TTL, in-flight de-duplication
+lib/source.js                fetch with 12 s timeout, cache, stale-cache and sample fallback, source records
+lib/sources/weather.js       Open-Meteo forecast and archive climatology, launch commit criteria
+lib/sources/spaceweather.js  NOAA SWPC feeds and parsers, space weather at a future date
+lib/sources/launches.js      Launch Library 2 upcoming launches and platform matching
+lib/sources/tle.js           CelesTrak GP elements for the ISS
+lib/catalog.js               launch sites, recovery zones, platforms (cited estimates)
+lib/physics.js               orbit, density, drag, lifetime, eclipse, thermal bounds, dose, sun position
+lib/engine.js                candidates, weather, environment, 14 checks, durability, cost, score, timeline
+lib/ai.js                    OpenAI structured outputs, rules-based parser and template fallbacks
+lib/plan.js                  request validation, step runner, plan store
+test/                        node --test suites (offline)
+samples/                     real API responses saved 2026-12-05 14:52 JST
+public/                      planner UI and trip render (separate owners)
+```

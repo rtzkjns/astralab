@@ -1,0 +1,405 @@
+{
+  "note": "Mock poll responses of GET /api/plan/:id, played in order every 700 ms. The final result is in plan-result.json.",
+  "frames": [
+    {
+      "plan_id": "pl_mock0417",
+      "status": "running",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "running",
+          "detail": null
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "pending",
+          "detail": null
+        }
+      ],
+      "result": null,
+      "error": null
+    },
+    {
+      "plan_id": "pl_mock0417",
+      "status": "running",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "done",
+          "detail": "Spec built, 5 values assumed"
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "running",
+          "detail": null
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "pending",
+          "detail": null
+        }
+      ],
+      "result": null,
+      "error": null
+    },
+    {
+      "plan_id": "pl_mock0417",
+      "status": "running",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "done",
+          "detail": "Spec built, 5 values assumed"
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "done",
+          "detail": "Kp 3.0 now, X-ray B6.4, F10.7 122"
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "running",
+          "detail": null
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "pending",
+          "detail": null
+        }
+      ],
+      "result": null,
+      "error": null
+    },
+    {
+      "plan_id": "pl_mock0417",
+      "status": "running",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "done",
+          "detail": "Spec built, 5 values assumed"
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "done",
+          "detail": "Kp 3.0 now, X-ray B6.4, F10.7 122"
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "done",
+          "detail": "470 upcoming launches read, 3 fit your dates (saved response)"
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "running",
+          "detail": null
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "pending",
+          "detail": null
+        }
+      ],
+      "result": null,
+      "error": null
+    },
+    {
+      "plan_id": "pl_mock0417",
+      "status": "running",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "done",
+          "detail": "Spec built, 5 values assumed"
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "done",
+          "detail": "Kp 3.0 now, X-ray B6.4, F10.7 122"
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "done",
+          "detail": "470 upcoming launches read, 3 fit your dates (saved response)"
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "done",
+          "detail": "4 sites, climatology: launches are beyond the 16-day forecast"
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "running",
+          "detail": null
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "pending",
+          "detail": null
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "pending",
+          "detail": null
+        }
+      ],
+      "result": null,
+      "error": null
+    },
+    {
+      "plan_id": "pl_mock0417",
+      "status": "running",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "done",
+          "detail": "Spec built, 5 values assumed"
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "done",
+          "detail": "Kp 3.0 now, X-ray B6.4, F10.7 122"
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "done",
+          "detail": "470 upcoming launches read, 3 fit your dates (saved response)"
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "done",
+          "detail": "4 sites, climatology: launches are beyond the 16-day forecast"
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "done",
+          "detail": "8 platforms, 4 meet the hard requirements"
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "running",
+          "detail": null
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "pending",
+          "detail": null
+        }
+      ],
+      "result": null,
+      "error": null
+    },
+    {
+      "plan_id": "pl_mock0417",
+      "status": "running",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "done",
+          "detail": "Spec built, 5 values assumed"
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "done",
+          "detail": "Kp 3.0 now, X-ray B6.4, F10.7 122"
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "done",
+          "detail": "470 upcoming launches read, 3 fit your dates (saved response)"
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "done",
+          "detail": "4 sites, climatology: launches are beyond the 16-day forecast"
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "done",
+          "detail": "8 platforms, 4 meet the hard requirements"
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "done",
+          "detail": "4 options ranked, 4 rejected"
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "running",
+          "detail": null
+        }
+      ],
+      "result": null,
+      "error": null
+    },
+    {
+      "plan_id": "pl_mock0417",
+      "status": "done",
+      "steps": [
+        {
+          "id": "parse",
+          "label": "Reading your experiment",
+          "status": "done",
+          "detail": "Spec built, 5 values assumed"
+        },
+        {
+          "id": "space-weather",
+          "label": "Reading space weather (NOAA SWPC)",
+          "status": "done",
+          "detail": "Kp 3.0 now, X-ray B6.4, F10.7 122"
+        },
+        {
+          "id": "launches",
+          "label": "Matching upcoming launches (Launch Library 2)",
+          "status": "done",
+          "detail": "470 upcoming launches read, 3 fit your dates (saved response)"
+        },
+        {
+          "id": "weather",
+          "label": "Checking launch weather at candidate sites (Open-Meteo)",
+          "status": "done",
+          "detail": "4 sites, climatology: launches are beyond the 16-day forecast"
+        },
+        {
+          "id": "physics",
+          "label": "Computing orbit, dose, loads and lifetime",
+          "status": "done",
+          "detail": "8 platforms, 4 meet the hard requirements"
+        },
+        {
+          "id": "rank",
+          "label": "Scoring compatibility, durability and cost",
+          "status": "done",
+          "detail": "4 options ranked, 4 rejected"
+        },
+        {
+          "id": "explain",
+          "label": "Writing the decision package",
+          "status": "done",
+          "detail": "Explanations written by gpt-4.1-mini"
+        }
+      ],
+      "result": null,
+      "error": null
+    }
+  ]
+}

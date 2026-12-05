@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+planner/data/cache/
+.DS_Store
+*.log

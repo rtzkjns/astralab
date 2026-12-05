@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Assay mission planner</title>
+<meta name="description" content="Describe a materials experiment and get ranked flight options computed from real weather, space weather and launch schedules.">
+<meta name="theme-color" content="#03050b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23a4b8ff' stroke-width='2' transform='rotate(-25 16 16)'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23eef0f3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the planner</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Orbit Assay mission planner, start over">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13.2" ry="5.6" fill="none" stroke="#eef0f3" stroke-width="1.4" transform="rotate(-28 16 16)"/><circle cx="16" cy="16" r="4.3" fill="#a4b8ff"/><circle cx="27.1" cy="10.3" r="1.9" fill="#d6b47c"/></svg>
+    <span>Orbit Assay</span>
+  </a>
+  <span class="top-sep" aria-hidden="true"></span>
+  <span class="top-title">Mission planner</span>
+  <p class="top-status" id="healthNote" aria-live="polite"></p>
+</header>
+
+<div class="mock-banner" id="mockBanner" hidden role="note">Mock data. These results come from a saved example file, not from a real plan run.</div>
+
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="introTitle">
+    <h1 id="introTitle">Find the right flight for your experiment.</h1>
+    <p class="lede">Describe your experiment and get ranked flight options computed from real weather, space weather and launch schedules. The numbers come from the planning engine; AI only explains them and fills gaps you leave, and lists every gap it filled.</p>
+  </section>
+
+  <form id="planForm" class="plan-form" novalidate aria-describedby="formHint">
+    <p class="form-hint" id="formHint">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required. Leave anything you don't know empty and the planner will state what it assumed.</p>
+
+    <fieldset class="group" id="grpExperiment">
+      <legend><span class="group-n">1</span>Experiment</legend>
+      <p class="group-help">What you want to learn, and how you will know it worked.</p>
+      <div class="fields">
+        <div class="field span-2">
+          <label for="f_title">Title <span class="req" aria-hidden="true">*</span></label>
+          <input id="f_title" name="experiment.title" type="text" required autocomplete="off" maxlength="200" aria-describedby="e_title">
+          <p class="err" id="e_title"></p>
+        </div>
+        <div class="field span-2">
+          <label for="f_context">Context <span class="req" aria-hidden="true">*</span></label>
+          <p class="help" id="h_context">Goal, hypothesis and background. Why might gravity matter here?</p>
+          <textarea id="f_context" name="experiment.context" rows="5" required maxlength="4000" aria-describedby="h_context e_context"></textarea>
+          <p class="err" id="e_context"></p>
+        </div>
+        <div class="field">
+          <label for="f_process">Process</label>
+          <p class="help" id="h_process">For example directional solidification or crystal growth.</p>
+          <input id="f_process" name="experiment.process" type="text" autocomplete="off" aria-describedby="h_process">
+        </div>
+        <div class="field">
+          <label for="f_measurement">Measurement</label>
+          <p class="help" id="h_measurement">The result that would justify more work.</p>
+          <input id="f_measurement" name="experiment.measurement" type="text" autocomplete="off" aria-describedby="h_measurement">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="group" id="grpMaterials">
+      <legend><span class="group-n">2</span>Materials</legend>
+      <p class="group-help">What flies, and what it can tolerate on the way up and back.</p>
+      <div class="fields">
+        <div class="field span-2">
+          <label for="f_mdesc">Materials used <span class="req" aria-hidden="true">*</span></label>
+          <p class="help" id="h_mdesc">Sample, container and anything else sealed in with it.</p>
+          <textarea id="f_mdesc" name="materials.description" rows="3" required maxlength="2000" aria-describedby="h_mdesc e_mdesc"></textarea>
+          <p class="err" id="e_mdesc"></p>
+        </div>
+        <div class="field">
+          <label for="f_mass">Mass <span class="unit">g</span></label>
+          <input id="f_mass" name="materials.mass_g" type="number" inputmode="decimal" min="0.01" step="any" aria-describedby="e_mass">
+          <p class="err" id="e_mass"></p>
+        </div>
+        <div class="field">
+          <label for="f_volume">Volume <span class="unit">cm³</span></label>
+          <input id="f_volume" name="materials.volume_cm3" type="number" inputmode="decimal" min="0.01" step="any" aria-describedby="e_volume">
+          <p class="err" id="e_volume"></p>
+        </div>
+        <div class="field">
+          <label for="f_dims">Dimensions <span class="unit">mm</span></label>
+          <input id="f_dims" name="materials.dimensions_mm" type="text" placeholder="40 x 40 x 80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f_hazard">Hazard</label>
+          <p class="help" id="h_hazard">Sets which safety reviews apply.</p>
+          <select id="f_hazard" name="materials.hazard" aria-describedby="h_hazard">
+            <option value="none">None: inert, safe to handle</option>
+            <option value="encapsulated">Encapsulated: sealed, hazardous if opened</option>
+            <option value="hazardous">Hazardous: toxic, flammable or pressurised</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_tmin">Lowest safe temperature <span class="unit">°C</span></label>
+          <input id="f_tmin" name="materials.temp_min_c" type="number" inputmode="decimal" step="any" aria-describedby="e_tmin">
+          <p class="err" id="e_tmin"></p>
+        </div>
+        <div class="field">
+          <label for="f_tmax">Highest safe temperature <span class="unit">°C</span></label>
+          <input id="f_tmax" name="materials.temp_max_c" type="number" inputmode="decimal" step="any" aria-describedby="e_tmax">
+          <p class="err" id="e_tmax"></p>
+        </div>
+        <div class="field">
+          <label for="f_rad">Radiation limit <span class="unit">mGy</span></label>
+          <p class="help" id="h_rad">Total dose before the result is compromised.</p>
+          <input id="f_rad" name="materials.radiation_limit_mgy" type="number" inputmode="decimal" min="0" step="any" aria-describedby="h_rad e_rad">
+          <p class="err" id="e_rad"></p>
+        </div>
+        <div class="field">
+          <label for="f_gload">Max g load <span class="unit">g</span></label>
+          <p class="help" id="h_gload">Peak acceleration during launch, reentry or landing.</p>
+          <input id="f_gload" name="materials.max_g_load" type="number" inputmode="decimal" min="1" step="any" aria-describedby="h_gload e_gload">
+          <p class="err" id="e_gload"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="group" id="grpNeeds">
+      <legend><span class="group-n">3</span>What the experiment needs</legend>
+      <p class="group-help">The conditions, timing and money that decide which flights qualify.</p>
+      <div class="fields">
+        <div class="field">
+          <label for="f_mg">Minimum microgravity time</label>
+          <div class="combo">
+            <input id="f_mg" type="number" inputmode="decimal" min="0" step="any" aria-describedby="h_mg e_mg">
+            <label class="sr" for="f_mgunit">Unit</label>
+            <select id="f_mgunit" aria-label="Unit for microgravity time">
+              <option value="1">seconds</option>
+              <option value="60" selected>minutes</option>
+              <option value="86400">days</option>
+            </select>
+          </div>
+          <p class="help" id="h_mg">Continuous quiet time one run needs. <span id="mgSeconds" class="num"></span></p>
+          <p class="err" id="e_mg"></p>
+        </div>
+        <div class="field">
+          <label for="f_resg">Max residual acceleration</label>
+          <select id="f_resg" name="needs.max_residual_g" aria-describedby="h_resg">
+            <option value="">Not sure, let the planner suggest</option>
+            <option value="0.01">1×10⁻² g, one hundredth of Earth gravity</option>
+            <option value="0.001">1×10⁻³ g, one thousandth</option>
+            <option value="0.0001">1×10⁻⁴ g, one ten-thousandth</option>
+            <option value="0.00001">1×10⁻⁵ g, ten millionths</option>
+            <option value="0.000001">1×10⁻⁶ g, one millionth</option>
+          </select>
+          <p class="help" id="h_resg"></p>
+        </div>
+        <div class="field span-2 toggle-field">
+          <label class="switch" for="f_return">
+            <input id="f_return" name="needs.return_required" type="checkbox" role="switch" checked aria-describedby="h_return">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span class="switch-text">The sample must come back to the lab</span>
+          </label>
+          <p class="help" id="h_return">Turn off if you only need data downlinked during the flight.</p>
+        </div>
+        <div class="field">
+          <label for="f_ttl">Max time back to the lab <span class="unit">h</span></label>
+          <p class="help" id="h_ttl">From landing to your bench.</p>
+          <input id="f_ttl" name="needs.max_time_to_lab_h" type="number" inputmode="decimal" min="0" step="any" aria-describedby="h_ttl e_ttl">
+          <p class="err" id="e_ttl"></p>
+        </div>
+        <div class="field">
+          <label for="f_vib">Vibration limit <span class="unit">grms</span></label>
+          <input id="f_vib" name="needs.vibration_limit_grms" type="number" inputmode="decimal" min="0" step="any" aria-describedby="e_vib">
+          <p class="err" id="e_vib"></p>
+        </div>
+        <div class="field">
+          <label for="f_power">Power <span class="unit">W</span></label>
+          <input id="f_power" name="needs.power_w" type="number" inputmode="decimal" min="0" step="any" aria-describedby="e_power">
+          <p class="err" id="e_power"></p>
+        </div>
+        <div class="field">
+          <label for="f_budget">Budget <span class="unit">USD</span></label>
+          <input id="f_budget" name="needs.budget_usd" type="number" inputmode="numeric" min="0" step="1000" aria-describedby="e_budget">
+          <p class="err" id="e_budget"></p>
+        </div>
+        <div class="field">
+          <label for="f_earliest">Earliest flight date</label>
+          <input id="f_earliest" name="needs.earliest_date" type="date" aria-describedby="e_earliest">
+          <p class="err" id="e_earliest"></p>
+        </div>
+        <div class="field">
+          <label for="f_deadline">Deadline</label>
+          <input id="f_deadline" name="needs.deadline_date" type="date" aria-describedby="e_deadline">
+          <p class="err" id="e_deadline"></p>
+        </div>
+        <div class="field">
+          <label for="f_region">Preferred launch region</label>
+          <select id="f_region" name="needs.preferred_region">
+            <option value="any">Any region</option>
+            <option value="north-america">North America</option>
+            <option value="europe">Europe</option>
+            <option value="asia-pacific">Asia and Pacific</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="f_notes">Notes</label>
+          <textarea id="f_notes" name="needs.notes" rows="2" maxlength="2000"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" id="submitBtn">Find flight options</button>
+      <button class="btn btn-quiet" type="button" id="exampleBtn">Fill with an example</button>
+      <button class="btn btn-text" type="button" id="clearBtn">Clear</button>
+      <p class="form-msg" id="formMsg" role="alert" aria-live="assertive"></p>
+    </div>
+  </form>
+
+  <section class="progress panel" id="progress" hidden aria-labelledby="progressTitle">
+    <div class="panel-head">
+      <h2 id="progressTitle">Planning your flight</h2>
+      <span class="num" id="progressClock">0.0 s</span>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="sr" id="liveStep" aria-live="polite"></p>
+    <div class="progress-error" id="progressError" hidden role="alert">
+      <p id="progressErrorText"></p>
+      <button class="btn btn-primary btn-sm" type="button" id="retryBtn">Try again</button>
+    </div>
+  </section>
+
+  <section class="results" id="results" hidden aria-labelledby="resultsTitle" tabindex="-1"></section>
+</main>
+
+<footer class="foot wrap">
+  <p>Launch dates come only from Launch Library 2 or are marked as estimates. Costs are estimates. Every source and its fetch time is listed with the results.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

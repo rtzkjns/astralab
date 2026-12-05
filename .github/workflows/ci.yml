@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Planner tests on saved samples
+        working-directory: planner
+        env:
+          OA_OFFLINE: '1'
+        run: node --test test/
+
+      - name: Syntax check
+        run: |
+          find . -name '*.js' \
+            -not -path './.git/*' -not -path './factory/*' \
+            -not -path '*/vendor/*' -not -path '*/assets/*' -not -path '*/node_modules/*' \
+            -print0 | xargs -0 -n1 node --check
+
+      - name: Secret scan
+        run: |
+          if git grep -nIE 'sk-(proj-)?[A-Za-z0-9_-]{32,}|ghp_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY'; then
+            echo "Possible secret in the repo"
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)\.env$|(^|/)\.vercel/'; then
+            echo "Local env or deploy files are tracked"
+            exit 1
+          fi

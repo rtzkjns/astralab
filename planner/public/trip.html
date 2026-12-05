@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip render, Orbit Assay Planner</title>
+<meta name="description" content="A 3D render of the chosen flight option: from orbit down to the launch site, liftoff, and the full trajectory.">
+<meta name="theme-color" content="#03050b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23a4b8ff' stroke-width='2' transform='rotate(-25 16 16)'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23eef0f3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="trip.css">
+</head>
+<body>
+<div class="stage" aria-hidden="true">
+  <canvas id="globe"></canvas>
+  <canvas id="ground"></canvas>
+  <div class="vignette"></div>
+  <div class="marker" id="siteMarker">
+    <span class="marker-dot"></span>
+    <span class="marker-label"><span id="siteCity">Launch site</span><small id="siteName"></small></span>
+  </div>
+  <div class="marker marker-land" id="landMarker">
+    <span class="marker-dot"></span>
+    <span class="marker-label"><span id="landTitle">Landing</span><small id="landName"></small></span>
+  </div>
+  <div class="tag" id="craftTag"></div>
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<header class="top">
+  <a class="back" id="backLink" href="/">Back to options</a>
+  <div class="title">
+    <h1 id="tripTitle">Trip render</h1>
+    <p id="tripSub">Loading the option</p>
+  </div>
+</header>
+
+<aside class="hud" id="hud" aria-label="Flight readout">
+  <dl class="hud-main">
+    <div class="hud-phase"><dt>Phase</dt><dd id="hPhase">–</dd></div>
+    <div><dt>Mission time</dt><dd id="hMet">–</dd></div>
+    <div><dt>Altitude</dt><dd id="hAlt">–</dd></div>
+    <div><dt>Velocity</dt><dd id="hVel">–</dd></div>
+  </dl>
+  <dl class="hud-cond">
+    <div><dt id="hWxLabel">Launch weather</dt><dd id="hWx">–</dd></div>
+    <div><dt>Worst factor</dt><dd id="hWorst">–</dd></div>
+    <div><dt>Kp expected</dt><dd id="hKp">–</dd></div>
+    <div><dt>Dose per day</dt><dd id="hDose">–</dd></div>
+  </dl>
+  <p class="hud-foot" id="hFoot">Altitude and velocity are modelled for the render.</p>
+</aside>
+
+<p class="counter" id="counter" aria-live="off"></p>
+
+<figure class="inset" id="inset" hidden>
+  <canvas id="insetChart"></canvas>
+  <figcaption id="insetCap"></figcaption>
+</figure>
+<div class="craft-frame" id="craftFrame" hidden><span id="craftCap">Spacecraft, not to scale</span></div>
+
+<p class="note" id="note"></p>
+
+<section class="timeline" aria-label="Trip timeline">
+  <div class="controls">
+    <button class="btn" id="playBtn" type="button" aria-label="Pause">Pause</button>
+    <div class="speed" role="group" aria-label="Playback speed">
+      <button type="button" data-speed="1" aria-pressed="true">1x</button>
+      <button type="button" data-speed="2" aria-pressed="false">2x</button>
+      <button type="button" data-speed="4" aria-pressed="false">4x</button>
+    </div>
+  </div>
+  <div class="track" id="track" role="slider" tabindex="0" aria-label="Trip time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="track-rail"></div>
+    <div class="track-segs" id="segs"></div>
+    <div class="track-fill" id="fill"></div>
+    <div class="track-ticks" id="ticks"></div>
+    <div class="track-head" id="head"></div>
+    <div class="track-tip" id="tip" role="presentation"><b id="tipPhase"></b><span id="tipMet"></span></div>
+  </div>
+  <output class="clock" id="clock" aria-live="off"></output>
+</section>
+
+<div class="msg" id="msg" hidden>
+  <h2 id="msgTitle">This trip could not load</h2>
+  <p id="msgText"></p>
+  <p class="msg-actions"><a class="btn btn-primary" href="/" id="msgBack">Back to options</a> <a class="btn" href="trip.html?demo=1">Watch the demo trip</a></p>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="assets/textures.js"></script>
+<script src="models.js"></script>
+<script src="trip.js"></script>
+</body>
+</html>

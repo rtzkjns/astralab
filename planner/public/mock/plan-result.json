@@ -1,0 +1,1769 @@
+{
+  "plan_id": "pl_mock0417",
+  "created_at": "2026-12-05T05:52:44Z",
+  "input": {
+    "experiment": {
+      "title": "Al-4.5Cu directional solidification in sustained microgravity",
+      "context": "We cast Al-4.5Cu turbine bracket blanks. On the ground, buoyancy-driven convection in the mushy zone causes copper macrosegregation and porosity. We want to know whether solidifying the same alloy without convection gives a measurably finer, more uniform microstructure, to decide whether a process change on the ground (magnetic stirring suppression) is worth funding.",
+      "process": "Directional solidification in a sealed gradient furnace cartridge",
+      "measurement": "Porosity at least 1 percentage point lower and copper segregation index at least 30 percent lower than a matched ground control"
+    },
+    "materials": {
+      "description": "Al-4.5Cu alloy rod, 8 mm diameter, in a boron nitride crucible inside a sealed stainless steel cartridge",
+      "mass_g": 250,
+      "volume_cm3": 120,
+      "dimensions_mm": "40 x 40 x 80",
+      "hazard": "encapsulated",
+      "temp_min_c": -20,
+      "temp_max_c": 40,
+      "radiation_limit_mgy": 50,
+      "max_g_load": 15
+    },
+    "needs": {
+      "microgravity_min_s": 600,
+      "max_residual_g": 0.0001,
+      "return_required": true,
+      "max_time_to_lab_h": 72,
+      "vibration_limit_grms": 8,
+      "power_w": 10,
+      "budget_usd": 150000,
+      "earliest_date": "2027-01-15",
+      "deadline_date": "2027-06-30",
+      "preferred_region": "any",
+      "notes": ""
+    }
+  },
+  "spec": {
+    "title": "Al-4.5Cu directional solidification in sustained microgravity",
+    "process": "Directional solidification in a sealed gradient furnace cartridge",
+    "material_class": "metal-alloy",
+    "sample": {
+      "mass_g": 250,
+      "volume_cm3": 120,
+      "dimensions_mm": "40 x 40 x 80",
+      "hazard": "encapsulated",
+      "temp_min_c": -20,
+      "temp_max_c": 40,
+      "radiation_limit_mgy": 50,
+      "max_g_load": 15,
+      "max_time_to_lab_h": 72,
+      "vibration_limit_grms": 8
+    },
+    "needs": {
+      "microgravity_min_s": 600,
+      "max_residual_g": 0.0001,
+      "return_required": true,
+      "power_w": 10
+    },
+    "schedule": {
+      "earliest_date": "2027-01-15",
+      "deadline_date": "2027-06-30"
+    },
+    "budget_usd": 150000,
+    "preferred_region": "any",
+    "measurement": "Porosity at least 1 percentage point lower and copper segregation index at least 30 percent lower than a matched ground control",
+    "duration_rationale": "An 8 mm rod solidifying at about 1 mm per minute needs roughly 10 minutes of quiet conditions to grow a section long enough to section and compare.",
+    "assumptions": [
+      "The furnace in the cartridge is assumed to draw its 10 W from the host; no battery was described.",
+      "Storage before flight is assumed to stay within your -20 to 40 C range; launch site holds can last several days.",
+      "Thermal limits are assumed to apply to the sealed cartridge as a whole, not to the melt during the run.",
+      "Solidification is assumed to happen once, so only one 10 minute quiet period is needed per flight.",
+      "The sample is assumed to tolerate the cartridge being opened in a standard lab, with no inert glovebox."
+    ]
+  },
+  "space_weather_now": {
+    "fetched_at": "2026-12-05T05:52:14Z",
+    "sample": false,
+    "kp_now": 3,
+    "kp_max_24h": 3.33,
+    "kp_forecast": [
+      {
+        "time_tag": "2026-12-05T03:00:00Z",
+        "kp": 3.67,
+        "observed": "estimated"
+      },
+      {
+        "time_tag": "2026-12-05T06:00:00Z",
+        "kp": 4.67,
+        "observed": "estimated"
+      },
+      {
+        "time_tag": "2026-12-05T09:00:00Z",
+        "kp": 3.67,
+        "observed": "estimated"
+      },
+      {
+        "time_tag": "2026-12-05T12:00:00Z",
+        "kp": 2.67,
+        "observed": "estimated"
+      },
+      {
+        "time_tag": "2026-12-05T15:00:00Z",
+        "kp": 2.33,
+        "observed": "estimated"
+      },
+      {
+        "time_tag": "2026-12-05T18:00:00Z",
+        "kp": 2.33,
+        "observed": "estimated"
+      },
+      {
+        "time_tag": "2026-12-05T21:00:00Z",
+        "kp": 2.33,
+        "observed": "estimated"
+      },
+      {
+        "time_tag": "2026-12-06T00:00:00Z",
+        "kp": 3.67,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-06T03:00:00Z",
+        "kp": 3.67,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-06T06:00:00Z",
+        "kp": 3,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-06T09:00:00Z",
+        "kp": 2.67,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-06T12:00:00Z",
+        "kp": 2.67,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-06T15:00:00Z",
+        "kp": 2,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-06T18:00:00Z",
+        "kp": 2.67,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-06T21:00:00Z",
+        "kp": 3,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T00:00:00Z",
+        "kp": 2.67,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T03:00:00Z",
+        "kp": 2.67,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T06:00:00Z",
+        "kp": 2.33,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T09:00:00Z",
+        "kp": 2.33,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T12:00:00Z",
+        "kp": 2,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T15:00:00Z",
+        "kp": 2.33,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T18:00:00Z",
+        "kp": 2.33,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-07T21:00:00Z",
+        "kp": 2.33,
+        "observed": "predicted"
+      },
+      {
+        "time_tag": "2026-12-08T00:00:00Z",
+        "kp": 2,
+        "observed": "predicted"
+      }
+    ],
+    "solar_wind_kms": 476,
+    "bz_nt": -3,
+    "bt_nt": 6,
+    "proton_10mev_pfu": 0.22,
+    "xray_flux_wm2": 6.4e-7,
+    "xray_class": "B6.4",
+    "f107_now": 122,
+    "f107_90d_mean": 111,
+    "scales": {
+      "R": 0,
+      "S": 0,
+      "G": 0
+    },
+    "outlook27": [
+      {
+        "date": "2026-11-30",
+        "f107": 105,
+        "ap": 8,
+        "kp_max": 3
+      },
+      {
+        "date": "2026-12-01",
+        "f107": 110,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-02",
+        "f107": 110,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-03",
+        "f107": 105,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-04",
+        "f107": 105,
+        "ap": 25,
+        "kp_max": 5
+      },
+      {
+        "date": "2026-12-05",
+        "f107": 110,
+        "ap": 20,
+        "kp_max": 4
+      },
+      {
+        "date": "2026-12-06",
+        "f107": 110,
+        "ap": 15,
+        "kp_max": 4
+      },
+      {
+        "date": "2026-12-07",
+        "f107": 110,
+        "ap": 10,
+        "kp_max": 3
+      },
+      {
+        "date": "2026-12-08",
+        "f107": 110,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-09",
+        "f107": 105,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-10",
+        "f107": 110,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-11",
+        "f107": 120,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-12",
+        "f107": 115,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-13",
+        "f107": 110,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-14",
+        "f107": 105,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-15",
+        "f107": 100,
+        "ap": 10,
+        "kp_max": 3
+      },
+      {
+        "date": "2026-12-16",
+        "f107": 105,
+        "ap": 15,
+        "kp_max": 4
+      },
+      {
+        "date": "2026-12-17",
+        "f107": 100,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-18",
+        "f107": 95,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-19",
+        "f107": 95,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-20",
+        "f107": 95,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-21",
+        "f107": 95,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-22",
+        "f107": 95,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-23",
+        "f107": 100,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-24",
+        "f107": 100,
+        "ap": 5,
+        "kp_max": 2
+      },
+      {
+        "date": "2026-12-25",
+        "f107": 105,
+        "ap": 20,
+        "kp_max": 4
+      },
+      {
+        "date": "2026-12-26",
+        "f107": 105,
+        "ap": 15,
+        "kp_max": 4
+      }
+    ],
+    "sources": [
+      "swpc-kp",
+      "swpc-kp-forecast",
+      "swpc-solar-wind",
+      "swpc-goes-protons",
+      "swpc-goes-xray",
+      "swpc-f107",
+      "swpc-scales",
+      "swpc-27day"
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "rank": 1,
+      "score": 0.81,
+      "platform": {
+        "id": "iss-internal",
+        "name": "Space station internal locker",
+        "kind": "iss",
+        "providers": [
+          "Voyager Space (Nanoracks)",
+          "Redwire",
+          "Space Tango"
+        ]
+      },
+      "launch": {
+        "site_id": "ccsfs-slc40",
+        "site_name": "Space Launch Complex 40, Cape Canaveral",
+        "city": "Cape Canaveral, Florida",
+        "country": "US",
+        "lat": 28.5618,
+        "lon": -80.5772,
+        "vehicle": "Falcon 9 Block 5",
+        "mission": "Crew-14",
+        "window_start": "2027-03-31T00:00:00Z",
+        "window_end": null,
+        "date_source": "launch-library-2",
+        "net_precision": "Month"
+      },
+      "landing": {
+        "name": "Splashdown off the Florida coast",
+        "lat": 29.6,
+        "lon": -84.1,
+        "kind": "ocean"
+      },
+      "profile": {
+        "kind": "orbit",
+        "altitude_km": 418,
+        "inclination_deg": 51.63,
+        "period_min": 92.9,
+        "microgravity_s": 2592000,
+        "residual_g": 0.00001,
+        "mission_duration_s": 15552000,
+        "time_to_lab_h": 60
+      },
+      "timeline": [
+        {
+          "t_s": -1814400,
+          "phase": "integration",
+          "label": "Cartridge handed to the payload integrator"
+        },
+        {
+          "t_s": 0,
+          "phase": "liftoff",
+          "label": "Liftoff"
+        },
+        {
+          "t_s": 162,
+          "phase": "ascent",
+          "label": "Stage separation"
+        },
+        {
+          "t_s": 560,
+          "phase": "orbit",
+          "label": "Orbit insertion"
+        },
+        {
+          "t_s": 93600,
+          "phase": "docking",
+          "label": "Docking with the station"
+        },
+        {
+          "t_s": 604800,
+          "phase": "experiment",
+          "label": "Furnace run by crew"
+        },
+        {
+          "t_s": 777600,
+          "phase": "experiment",
+          "label": "Sample stowed"
+        },
+        {
+          "t_s": 15552000,
+          "phase": "reentry",
+          "label": "Return vehicle undocks and reenters"
+        },
+        {
+          "t_s": 15554400,
+          "phase": "landing",
+          "label": "Splashdown"
+        }
+      ],
+      "conditions": {
+        "launch_weather": {
+          "mode": "climatology",
+          "go_probability": 0.71,
+          "worst_factor": "upper-level wind",
+          "values": {
+            "wind_gust_kt": 17,
+            "wind_speed_kt": 10,
+            "upper_wind_kt": 82,
+            "cape_jkg": 210,
+            "precip_prob_pct": 18,
+            "cloud_low_pct": 27,
+            "temp_c": 21
+          },
+          "window_hours": 6,
+          "fetched_at": "2026-12-05T05:52:40Z",
+          "source_id": "open-meteo-archive"
+        },
+        "space_weather": {
+          "mode": "27-day-outlook",
+          "kp_expected": 2.7,
+          "ap_expected": 9,
+          "f107": 128,
+          "risk": "low",
+          "note": "Launch is beyond the 27-day outlook, so values come from the NOAA solar cycle forecast for March 2027."
+        },
+        "orbital_env": {
+          "density_kg_m3": 3.1e-12,
+          "drag_residual_g": 1.6e-7,
+          "eclipse_fraction": 0.38,
+          "sunlit_min_per_orbit": 57.6,
+          "thermal_min_c": 18,
+          "thermal_max_c": 27,
+          "dose_mgy_per_day": 0.26,
+          "saa_crossings_per_day": 6,
+          "orbits_per_day": 15.5
+        }
+      },
+      "metrics": {
+        "dose_total_mgy": 46.8,
+        "peak_launch_g": 4.5,
+        "peak_reentry_g": 4.3,
+        "vibration_grms": 6.1,
+        "orbital_lifetime_days": null,
+        "thermal_cycles": 0
+      },
+      "checks": [
+        {
+          "id": "duration",
+          "label": "Microgravity duration",
+          "status": "pass",
+          "value": "30 d",
+          "limit": "≥ 10 min",
+          "detail": "Microgravity is continuous for the whole stay; your run needs only 10 minutes of it."
+        },
+        {
+          "id": "quality",
+          "label": "Microgravity quality",
+          "status": "pass",
+          "value": "1×10⁻⁵ g",
+          "limit": "≤ 1×10⁻⁴ g",
+          "detail": "Quiet periods on the station are 10 times better than you need, except during crew exercise and dockings."
+        },
+        {
+          "id": "return",
+          "label": "Sample return",
+          "status": "pass",
+          "value": "Yes",
+          "limit": "Required",
+          "detail": "The cartridge comes back in the crew or cargo return vehicle."
+        },
+        {
+          "id": "time_to_lab",
+          "label": "Time back to your lab",
+          "status": "pass",
+          "value": "60 h",
+          "limit": "≤ 72 h",
+          "detail": "Splashdown recovery plus a courier flight reaches your lab in about 60 hours."
+        },
+        {
+          "id": "mass_volume",
+          "label": "Mass and volume",
+          "status": "pass",
+          "value": "250 g, 120 cm³",
+          "limit": "≤ 2 kg, 1 000 cm³",
+          "detail": "Fits a single locker insert slot."
+        },
+        {
+          "id": "hazard",
+          "label": "Hazard class",
+          "status": "pass",
+          "value": "Encapsulated",
+          "limit": "Two-fault tolerant",
+          "detail": "Sealed molten metal needs a station safety review, which the integrator runs."
+        },
+        {
+          "id": "temperature",
+          "label": "Temperature range",
+          "status": "pass",
+          "value": "18 to 27 °C",
+          "limit": "-20 to 40 °C",
+          "detail": "The pressurised cabin stays at room temperature."
+        },
+        {
+          "id": "radiation",
+          "label": "Radiation dose",
+          "status": "warn",
+          "value": "46.8 mGy",
+          "limit": "≤ 50 mGy",
+          "detail": "A six-month stay uses most of your dose budget. An early return slot keeps margin."
+        },
+        {
+          "id": "loads",
+          "label": "Peak g load",
+          "status": "pass",
+          "value": "4.5 g",
+          "limit": "≤ 15 g",
+          "detail": "Peak loads are well under your limit."
+        },
+        {
+          "id": "vibration",
+          "label": "Launch vibration",
+          "status": "pass",
+          "value": "6.1 grms",
+          "limit": "≤ 8 grms",
+          "detail": "Soft-stowed cargo sees low random vibration."
+        },
+        {
+          "id": "schedule",
+          "label": "Schedule fit",
+          "status": "pass",
+          "value": "31 Mar 2027",
+          "limit": "15 Jan to 30 Jun 2027",
+          "detail": "The launch date is month-level only, so it may slip; it still leaves three months of margin."
+        },
+        {
+          "id": "budget",
+          "label": "Budget",
+          "status": "warn",
+          "value": "$80k to $250k",
+          "limit": "≤ $150k",
+          "detail": "The central estimate fits, the high end does not."
+        },
+        {
+          "id": "launch_weather",
+          "label": "Launch weather",
+          "status": "pass",
+          "value": "71 % go",
+          "limit": "≥ 60 %",
+          "detail": "March climatology at the Cape; upper-level wind is the most common cause of a scrub."
+        },
+        {
+          "id": "space_weather",
+          "label": "Space weather",
+          "status": "pass",
+          "value": "Kp 2.7",
+          "limit": "< 5",
+          "detail": "No storm expected; station shielding handles normal conditions."
+        }
+      ],
+      "compatibility": {
+        "score": 0.88,
+        "summary": "Meets every hard requirement with wide margins on duration and quality."
+      },
+      "durability": {
+        "score": 0.74,
+        "summary": "Six months in orbit uses most of the dose budget; everything else has large margin.",
+        "items": [
+          {
+            "label": "Total dose",
+            "value": "46.8 mGy",
+            "limit": "50 mGy",
+            "status": "warn"
+          },
+          {
+            "label": "Peak launch load",
+            "value": "4.5 g",
+            "limit": "15 g",
+            "status": "pass"
+          },
+          {
+            "label": "Peak reentry load",
+            "value": "4.3 g",
+            "limit": "15 g",
+            "status": "pass"
+          },
+          {
+            "label": "Random vibration",
+            "value": "6.1 grms",
+            "limit": "8 grms",
+            "status": "pass"
+          },
+          {
+            "label": "Storage temperature",
+            "value": "18 to 27 °C",
+            "limit": "-20 to 40 °C",
+            "status": "pass"
+          },
+          {
+            "label": "Time on station",
+            "value": "180 d",
+            "limit": "None given",
+            "status": "pass"
+          }
+        ]
+      },
+      "cost": {
+        "estimate_usd": 120000,
+        "low_usd": 80000,
+        "high_usd": 250000,
+        "basis": "Estimate from published per-kilogram and per-locker prices for commercial station payloads, plus integration and return handling.",
+        "per_microgravity_minute_usd": 2.78
+      },
+      "ai": {
+        "headline": "The most microgravity per dollar, if a six-month stay is acceptable.",
+        "why": "Your run needs ten minutes of quiet; the station gives you weeks of it at ten times better quality than you asked for, for about the same price as a single sounding rocket flight.",
+        "risks": [
+          "Return is tied to the station cargo schedule, so the sample may stay up longer than planned.",
+          "Crew time for the furnace run must be booked through the integrator."
+        ],
+        "verify": [
+          "Confirm the cartridge passes the station safety review for sealed molten metal.",
+          "Confirm a return slot that keeps total dose under 50 mGy."
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "rank": 2,
+      "score": 0.69,
+      "platform": {
+        "id": "sounding-long",
+        "name": "Long-duration sounding rocket",
+        "kind": "sounding-rocket",
+        "providers": [
+          "SSC (MAXUS, TEXUS)",
+          "Airbus Defence and Space"
+        ]
+      },
+      "launch": {
+        "site_id": "esrange",
+        "site_name": "Esrange Space Center",
+        "city": "Kiruna, Sweden",
+        "country": "SE",
+        "lat": 67.8933,
+        "lon": 21.1069,
+        "vehicle": "Sounding rocket, 2 stages",
+        "mission": null,
+        "window_start": "2027-04-21T06:00:00Z",
+        "window_end": "2027-04-30T18:00:00Z",
+        "date_source": "cadence-estimate",
+        "net_precision": null
+      },
+      "landing": {
+        "name": "Esrange impact area, Lapland",
+        "lat": 68.4,
+        "lon": 20.6,
+        "kind": "land"
+      },
+      "profile": {
+        "kind": "suborbital",
+        "altitude_km": 705,
+        "inclination_deg": null,
+        "period_min": null,
+        "microgravity_s": 750,
+        "residual_g": 0.00001,
+        "mission_duration_s": 1080,
+        "time_to_lab_h": 8
+      },
+      "timeline": [
+        {
+          "t_s": -259200,
+          "phase": "integration",
+          "label": "Cartridge integrated into the payload module"
+        },
+        {
+          "t_s": 0,
+          "phase": "liftoff",
+          "label": "Liftoff"
+        },
+        {
+          "t_s": 63,
+          "phase": "ascent",
+          "label": "Motor burnout"
+        },
+        {
+          "t_s": 90,
+          "phase": "experiment",
+          "label": "Microgravity begins, furnace run starts"
+        },
+        {
+          "t_s": 425,
+          "phase": "apogee",
+          "label": "Apogee, 705 km"
+        },
+        {
+          "t_s": 840,
+          "phase": "experiment",
+          "label": "Microgravity ends"
+        },
+        {
+          "t_s": 900,
+          "phase": "reentry",
+          "label": "Parachute deploys"
+        },
+        {
+          "t_s": 1080,
+          "phase": "landing",
+          "label": "Landing"
+        },
+        {
+          "t_s": 10800,
+          "phase": "recovery",
+          "label": "Helicopter recovery"
+        }
+      ],
+      "conditions": {
+        "launch_weather": {
+          "mode": "climatology",
+          "go_probability": 0.64,
+          "worst_factor": "surface wind",
+          "values": {
+            "wind_gust_kt": 21,
+            "wind_speed_kt": 12,
+            "upper_wind_kt": 64,
+            "cape_jkg": 0,
+            "precip_prob_pct": 31,
+            "cloud_low_pct": 48,
+            "temp_c": -4
+          },
+          "window_hours": 10,
+          "fetched_at": "2026-12-05T05:52:41Z",
+          "source_id": "open-meteo-archive"
+        },
+        "space_weather": {
+          "mode": "solar-cycle-forecast",
+          "kp_expected": 2.5,
+          "ap_expected": 8,
+          "f107": 126,
+          "risk": "low",
+          "note": "A short flight; space weather mainly affects tracking and radio links."
+        },
+        "orbital_env": null
+      },
+      "metrics": {
+        "dose_total_mgy": 0.01,
+        "peak_launch_g": 13.2,
+        "peak_reentry_g": 14.1,
+        "vibration_grms": 9.4,
+        "orbital_lifetime_days": null,
+        "thermal_cycles": 1
+      },
+      "checks": [
+        {
+          "id": "duration",
+          "label": "Microgravity duration",
+          "status": "pass",
+          "value": "12.5 min",
+          "limit": "≥ 10 min",
+          "detail": "The flight gives 12.5 minutes of microgravity, 25 percent more than you need."
+        },
+        {
+          "id": "quality",
+          "label": "Microgravity quality",
+          "status": "pass",
+          "value": "1×10⁻⁵ g",
+          "limit": "≤ 1×10⁻⁴ g",
+          "detail": "Spin-down and a rate control system keep residual acceleration low."
+        },
+        {
+          "id": "return",
+          "label": "Sample return",
+          "status": "pass",
+          "value": "Yes",
+          "limit": "Required",
+          "detail": "The payload lands under a parachute and is recovered by helicopter."
+        },
+        {
+          "id": "time_to_lab",
+          "label": "Time back to your lab",
+          "status": "pass",
+          "value": "8 h",
+          "limit": "≤ 72 h",
+          "detail": "Recovered within hours; the cartridge can be at a lab the same day."
+        },
+        {
+          "id": "mass_volume",
+          "label": "Mass and volume",
+          "status": "pass",
+          "value": "250 g, 120 cm³",
+          "limit": "≤ 20 kg module",
+          "detail": "Fits with room to spare in a shared experiment module."
+        },
+        {
+          "id": "hazard",
+          "label": "Hazard class",
+          "status": "pass",
+          "value": "Encapsulated",
+          "limit": "Range safety review",
+          "detail": "A sealed cartridge is routine for this range."
+        },
+        {
+          "id": "temperature",
+          "label": "Temperature range",
+          "status": "pass",
+          "value": "-4 to 25 °C",
+          "limit": "-20 to 40 °C",
+          "detail": "The payload module is heated on the pad."
+        },
+        {
+          "id": "radiation",
+          "label": "Radiation dose",
+          "status": "pass",
+          "value": "0.01 mGy",
+          "limit": "≤ 50 mGy",
+          "detail": "The flight is too short to add meaningful dose."
+        },
+        {
+          "id": "loads",
+          "label": "Peak g load",
+          "status": "warn",
+          "value": "14.1 g",
+          "limit": "≤ 15 g",
+          "detail": "Landing shock comes within 1 g of your limit. Add a crush pad or confirm the margin."
+        },
+        {
+          "id": "vibration",
+          "label": "Launch vibration",
+          "status": "warn",
+          "value": "9.4 grms",
+          "limit": "≤ 8 grms",
+          "detail": "Solid motor burn is above your vibration limit. Isolation mounts would bring it under."
+        },
+        {
+          "id": "schedule",
+          "label": "Schedule fit",
+          "status": "pass",
+          "value": "Late April 2027",
+          "limit": "15 Jan to 30 Jun 2027",
+          "detail": "Estimated from the usual spring campaign; no launch is published yet."
+        },
+        {
+          "id": "budget",
+          "label": "Budget",
+          "status": "warn",
+          "value": "$150k to $400k",
+          "limit": "≤ $150k",
+          "detail": "Even the low end uses your whole budget. Sharing the module with another team lowers it."
+        },
+        {
+          "id": "launch_weather",
+          "label": "Launch weather",
+          "status": "pass",
+          "value": "64 % go",
+          "limit": "≥ 60 %",
+          "detail": "April climatology at Kiruna; surface wind and low cloud cause most holds."
+        },
+        {
+          "id": "space_weather",
+          "label": "Space weather",
+          "status": "pass",
+          "value": "Kp 2.5",
+          "limit": "< 5",
+          "detail": "Not a constraint for a 12-minute flight."
+        }
+      ],
+      "compatibility": {
+        "score": 0.76,
+        "summary": "Meets duration and quality; loads and vibration need small design changes."
+      },
+      "durability": {
+        "score": 0.61,
+        "summary": "Short and gentle on dose, but the launch is harsh on vibration and landing shock.",
+        "items": [
+          {
+            "label": "Total dose",
+            "value": "0.01 mGy",
+            "limit": "50 mGy",
+            "status": "pass"
+          },
+          {
+            "label": "Peak launch load",
+            "value": "13.2 g",
+            "limit": "15 g",
+            "status": "pass"
+          },
+          {
+            "label": "Landing shock",
+            "value": "14.1 g",
+            "limit": "15 g",
+            "status": "warn"
+          },
+          {
+            "label": "Random vibration",
+            "value": "9.4 grms",
+            "limit": "8 grms",
+            "status": "warn"
+          },
+          {
+            "label": "Pad temperature",
+            "value": "-4 °C",
+            "limit": "-20 °C",
+            "status": "pass"
+          }
+        ]
+      },
+      "cost": {
+        "estimate_usd": 220000,
+        "low_usd": 150000,
+        "high_usd": 400000,
+        "basis": "Estimate: a share of a full campaign cost scaled by module volume. Agencies do not publish per-experiment prices.",
+        "per_microgravity_minute_usd": 17600
+      },
+      "ai": {
+        "headline": "Your sample back the same day, with just enough quiet time.",
+        "why": "This is the only option that returns the sample within hours, which matters if the microstructure keeps changing at room temperature. Twelve and a half minutes covers your ten-minute run with a little margin.",
+        "risks": [
+          "Vibration during the motor burn is above your stated limit.",
+          "The spring campaign date is an estimate, not a published launch."
+        ],
+        "verify": [
+          "Confirm isolation mounts bring vibration under 8 grms.",
+          "Ask the range for the campaign dates and module sharing price."
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "rank": 3,
+      "score": 0.63,
+      "platform": {
+        "id": "orbital-return",
+        "name": "Free-flyer with return capsule",
+        "kind": "orbital-return",
+        "providers": [
+          "Varda Space Industries",
+          "The Exploration Company",
+          "ATMOS Space Cargo"
+        ]
+      },
+      "launch": {
+        "site_id": "vsfb-slc4e",
+        "site_name": "Space Launch Complex 4E, Vandenberg",
+        "city": "Lompoc, California",
+        "country": "US",
+        "lat": 34.632,
+        "lon": -120.611,
+        "vehicle": "Falcon 9 Block 5",
+        "mission": "Transporter 19 (Dedicated SSO Rideshare)",
+        "window_start": "2027-02-28T00:00:00Z",
+        "window_end": null,
+        "date_source": "launch-library-2",
+        "net_precision": "Month"
+      },
+      "landing": {
+        "name": "Utah Test and Training Range",
+        "lat": 40.5,
+        "lon": -113.3,
+        "kind": "land"
+      },
+      "profile": {
+        "kind": "orbit",
+        "altitude_km": 520,
+        "inclination_deg": 97.5,
+        "period_min": 95.1,
+        "microgravity_s": 1209600,
+        "residual_g": 0.000001,
+        "mission_duration_s": 1296000,
+        "time_to_lab_h": 48
+      },
+      "timeline": [
+        {
+          "t_s": -864000,
+          "phase": "integration",
+          "label": "Cartridge sealed and handed over"
+        },
+        {
+          "t_s": -86400,
+          "phase": "integration",
+          "label": "Late load into the vehicle"
+        },
+        {
+          "t_s": 0,
+          "phase": "liftoff",
+          "label": "Liftoff"
+        },
+        {
+          "t_s": 162,
+          "phase": "ascent",
+          "label": "Stage separation"
+        },
+        {
+          "t_s": 530,
+          "phase": "orbit",
+          "label": "Orbit insertion"
+        },
+        {
+          "t_s": 259200,
+          "phase": "experiment",
+          "label": "Furnace run starts"
+        },
+        {
+          "t_s": 264600,
+          "phase": "experiment",
+          "label": "Solidification complete"
+        },
+        {
+          "t_s": 1296000,
+          "phase": "reentry",
+          "label": "Deorbit and reentry"
+        },
+        {
+          "t_s": 1296900,
+          "phase": "landing",
+          "label": "Splashdown"
+        }
+      ],
+      "conditions": {
+        "launch_weather": {
+          "mode": "climatology",
+          "go_probability": 0.78,
+          "worst_factor": "low cloud",
+          "values": {
+            "wind_gust_kt": 18,
+            "wind_speed_kt": 11,
+            "upper_wind_kt": 74,
+            "cape_jkg": 20,
+            "precip_prob_pct": 22,
+            "cloud_low_pct": 41,
+            "temp_c": 13
+          },
+          "window_hours": 6,
+          "fetched_at": "2026-12-05T05:52:41Z",
+          "source_id": "open-meteo-archive"
+        },
+        "space_weather": {
+          "mode": "solar-cycle-forecast",
+          "kp_expected": 2.8,
+          "ap_expected": 10,
+          "f107": 131,
+          "risk": "moderate",
+          "note": "Polar orbit crosses the auroral zones, so a storm would add dose and drag."
+        },
+        "orbital_env": {
+          "density_kg_m3": 6.1e-13,
+          "drag_residual_g": 2.1e-8,
+          "eclipse_fraction": 0.35,
+          "sunlit_min_per_orbit": 61.8,
+          "thermal_min_c": -12,
+          "thermal_max_c": 31,
+          "dose_mgy_per_day": 0.42,
+          "saa_crossings_per_day": 5,
+          "orbits_per_day": 15.1
+        }
+      },
+      "metrics": {
+        "dose_total_mgy": 6.3,
+        "peak_launch_g": 6,
+        "peak_reentry_g": 12,
+        "vibration_grms": 7,
+        "orbital_lifetime_days": 2100,
+        "thermal_cycles": 211
+      },
+      "checks": [
+        {
+          "id": "duration",
+          "label": "Microgravity duration",
+          "status": "pass",
+          "value": "14 d",
+          "limit": "≥ 10 min",
+          "detail": "Two weeks of continuous free fall."
+        },
+        {
+          "id": "quality",
+          "label": "Microgravity quality",
+          "status": "pass",
+          "value": "1×10⁻⁶ g",
+          "limit": "≤ 1×10⁻⁴ g",
+          "detail": "No crew or pumps on board, so residual acceleration is the lowest of all options."
+        },
+        {
+          "id": "return",
+          "label": "Sample return",
+          "status": "pass",
+          "value": "Yes",
+          "limit": "Required",
+          "detail": "The capsule reenters and lands on a test range."
+        },
+        {
+          "id": "time_to_lab",
+          "label": "Time back to your lab",
+          "status": "pass",
+          "value": "48 h",
+          "limit": "≤ 72 h",
+          "detail": "Land recovery is faster than an ocean splashdown."
+        },
+        {
+          "id": "mass_volume",
+          "label": "Mass and volume",
+          "status": "pass",
+          "value": "250 g, 120 cm³",
+          "limit": "≤ 5 kg",
+          "detail": "Fits as a secondary payload in the capsule."
+        },
+        {
+          "id": "hazard",
+          "label": "Hazard class",
+          "status": "pass",
+          "value": "Encapsulated",
+          "limit": "Provider review",
+          "detail": "Sealed cartridges are accepted."
+        },
+        {
+          "id": "temperature",
+          "label": "Temperature range",
+          "status": "pass",
+          "value": "-12 to 31 °C",
+          "limit": "-20 to 40 °C",
+          "detail": "The capsule interior swings with each orbit but stays in your range."
+        },
+        {
+          "id": "radiation",
+          "label": "Radiation dose",
+          "status": "pass",
+          "value": "6.3 mGy",
+          "limit": "≤ 50 mGy",
+          "detail": "Two weeks adds a small dose."
+        },
+        {
+          "id": "loads",
+          "label": "Peak g load",
+          "status": "pass",
+          "value": "12 g",
+          "limit": "≤ 15 g",
+          "detail": "Reentry deceleration peaks at about 12 g."
+        },
+        {
+          "id": "vibration",
+          "label": "Launch vibration",
+          "status": "pass",
+          "value": "7 grms",
+          "limit": "≤ 8 grms",
+          "detail": "Inside your limit with a small margin."
+        },
+        {
+          "id": "schedule",
+          "label": "Schedule fit",
+          "status": "pass",
+          "value": "28 Feb 2027",
+          "limit": "15 Jan to 30 Jun 2027",
+          "detail": "A published rideshare in your window, with month-level precision."
+        },
+        {
+          "id": "budget",
+          "label": "Budget",
+          "status": "fail",
+          "value": "$300k to $900k",
+          "limit": "≤ $150k",
+          "detail": "Even the low estimate is twice your budget."
+        },
+        {
+          "id": "launch_weather",
+          "label": "Launch weather",
+          "status": "pass",
+          "value": "78 % go",
+          "limit": "≥ 60 %",
+          "detail": "February climatology at Vandenberg; low cloud is common but rarely a constraint."
+        },
+        {
+          "id": "space_weather",
+          "label": "Space weather",
+          "status": "warn",
+          "value": "Kp 2.8",
+          "limit": "< 5",
+          "detail": "A storm during the 14 days would add dose over the poles."
+        }
+      ],
+      "compatibility": {
+        "score": 0.71,
+        "summary": "The best microgravity of any option, but well over budget."
+      },
+      "durability": {
+        "score": 0.82,
+        "summary": "Comfortable margins on every load and on dose.",
+        "items": [
+          {
+            "label": "Total dose",
+            "value": "6.3 mGy",
+            "limit": "50 mGy",
+            "status": "pass"
+          },
+          {
+            "label": "Peak launch load",
+            "value": "6 g",
+            "limit": "15 g",
+            "status": "pass"
+          },
+          {
+            "label": "Peak reentry load",
+            "value": "12 g",
+            "limit": "15 g",
+            "status": "pass"
+          },
+          {
+            "label": "Random vibration",
+            "value": "7 grms",
+            "limit": "8 grms",
+            "status": "pass"
+          },
+          {
+            "label": "Thermal cycles",
+            "value": "211",
+            "limit": "None given",
+            "status": "pass"
+          }
+        ]
+      },
+      "cost": {
+        "estimate_usd": 450000,
+        "low_usd": 300000,
+        "high_usd": 900000,
+        "basis": "Estimate from public statements on capsule payload pricing; no list price is published.",
+        "per_microgravity_minute_usd": 22.3
+      },
+      "ai": {
+        "headline": "The cleanest microgravity, at three times your budget.",
+        "why": "With no crew on board, residual acceleration is a hundred times better than you need, and land recovery is fast. The price is the problem.",
+        "risks": [
+          "Budget: the low estimate is double what you have.",
+          "Rideshare dates slip often."
+        ],
+        "verify": [
+          "Ask providers for a shared-capsule price for a 250 g cartridge."
+        ]
+      }
+    },
+    {
+      "id": "opt_4",
+      "rank": 4,
+      "score": 0.58,
+      "platform": {
+        "id": "iss-internal",
+        "name": "Space station internal locker",
+        "kind": "iss",
+        "providers": [
+          "Voyager Space (Nanoracks)",
+          "Redwire",
+          "Space Tango"
+        ]
+      },
+      "launch": {
+        "site_id": "ccsfs-slc40",
+        "site_name": "Space Launch Complex 40, Cape Canaveral",
+        "city": "Cape Canaveral, Florida",
+        "country": "US",
+        "lat": 28.5618,
+        "lon": -80.5772,
+        "vehicle": "Falcon 9 Block 5",
+        "mission": "Axiom Space Mission 5",
+        "window_start": "2027-01-31T00:00:00Z",
+        "window_end": null,
+        "date_source": "launch-library-2",
+        "net_precision": "Month"
+      },
+      "landing": {
+        "name": "Splashdown off the Florida coast",
+        "lat": 29.6,
+        "lon": -84.1,
+        "kind": "ocean"
+      },
+      "profile": {
+        "kind": "orbit",
+        "altitude_km": 418,
+        "inclination_deg": 51.63,
+        "period_min": 92.9,
+        "microgravity_s": 1209600,
+        "residual_g": 0.00001,
+        "mission_duration_s": 1296000,
+        "time_to_lab_h": 54
+      },
+      "timeline": [
+        {
+          "t_s": -1814400,
+          "phase": "integration",
+          "label": "Cartridge handed to the payload integrator"
+        },
+        {
+          "t_s": 0,
+          "phase": "liftoff",
+          "label": "Liftoff"
+        },
+        {
+          "t_s": 162,
+          "phase": "ascent",
+          "label": "Stage separation"
+        },
+        {
+          "t_s": 560,
+          "phase": "orbit",
+          "label": "Orbit insertion"
+        },
+        {
+          "t_s": 93600,
+          "phase": "docking",
+          "label": "Docking with the station"
+        },
+        {
+          "t_s": 604800,
+          "phase": "experiment",
+          "label": "Furnace run by crew"
+        },
+        {
+          "t_s": 777600,
+          "phase": "experiment",
+          "label": "Sample stowed"
+        },
+        {
+          "t_s": 1209600,
+          "phase": "reentry",
+          "label": "Return vehicle undocks and reenters"
+        },
+        {
+          "t_s": 1212000,
+          "phase": "landing",
+          "label": "Splashdown"
+        }
+      ],
+      "conditions": {
+        "launch_weather": {
+          "mode": "climatology",
+          "go_probability": 0.66,
+          "worst_factor": "upper-level wind",
+          "values": {
+            "wind_gust_kt": 17,
+            "wind_speed_kt": 10,
+            "upper_wind_kt": 96,
+            "cape_jkg": 210,
+            "precip_prob_pct": 18,
+            "cloud_low_pct": 27,
+            "temp_c": 17
+          },
+          "window_hours": 6,
+          "fetched_at": "2026-12-05T05:52:40Z",
+          "source_id": "open-meteo-archive"
+        },
+        "space_weather": {
+          "mode": "27-day-outlook",
+          "kp_expected": 2.7,
+          "ap_expected": 9,
+          "f107": 128,
+          "risk": "low",
+          "note": "Launch is beyond the 27-day outlook, so values come from the NOAA solar cycle forecast for March 2027."
+        },
+        "orbital_env": {
+          "density_kg_m3": 3.1e-12,
+          "drag_residual_g": 1.6e-7,
+          "eclipse_fraction": 0.38,
+          "sunlit_min_per_orbit": 57.6,
+          "thermal_min_c": 18,
+          "thermal_max_c": 27,
+          "dose_mgy_per_day": 0.26,
+          "saa_crossings_per_day": 6,
+          "orbits_per_day": 15.5
+        }
+      },
+      "metrics": {
+        "dose_total_mgy": 3.9,
+        "peak_launch_g": 4.5,
+        "peak_reentry_g": 4.3,
+        "vibration_grms": 6.1,
+        "orbital_lifetime_days": null,
+        "thermal_cycles": 0
+      },
+      "checks": [
+        {
+          "id": "duration",
+          "label": "Microgravity duration",
+          "status": "pass",
+          "value": "30 d",
+          "limit": "≥ 10 min",
+          "detail": "Microgravity is continuous for the whole stay; your run needs only 10 minutes of it."
+        },
+        {
+          "id": "quality",
+          "label": "Microgravity quality",
+          "status": "pass",
+          "value": "1×10⁻⁵ g",
+          "limit": "≤ 1×10⁻⁴ g",
+          "detail": "Quiet periods on the station are 10 times better than you need, except during crew exercise and dockings."
+        },
+        {
+          "id": "return",
+          "label": "Sample return",
+          "status": "pass",
+          "value": "Yes",
+          "limit": "Required",
+          "detail": "The cartridge comes back in the crew or cargo return vehicle."
+        },
+        {
+          "id": "time_to_lab",
+          "label": "Time back to your lab",
+          "status": "pass",
+          "value": "60 h",
+          "limit": "≤ 72 h",
+          "detail": "Splashdown recovery plus a courier flight reaches your lab in about 60 hours."
+        },
+        {
+          "id": "mass_volume",
+          "label": "Mass and volume",
+          "status": "pass",
+          "value": "250 g, 120 cm³",
+          "limit": "≤ 2 kg, 1 000 cm³",
+          "detail": "Fits a single locker insert slot."
+        },
+        {
+          "id": "hazard",
+          "label": "Hazard class",
+          "status": "pass",
+          "value": "Encapsulated",
+          "limit": "Two-fault tolerant",
+          "detail": "Sealed molten metal needs a station safety review, which the integrator runs."
+        },
+        {
+          "id": "temperature",
+          "label": "Temperature range",
+          "status": "pass",
+          "value": "18 to 27 °C",
+          "limit": "-20 to 40 °C",
+          "detail": "The pressurised cabin stays at room temperature."
+        },
+        {
+          "id": "radiation",
+          "label": "Radiation dose",
+          "status": "pass",
+          "value": "3.9 mGy",
+          "limit": "≤ 50 mGy",
+          "detail": "A two-week private mission adds little dose."
+        },
+        {
+          "id": "loads",
+          "label": "Peak g load",
+          "status": "pass",
+          "value": "4.5 g",
+          "limit": "≤ 15 g",
+          "detail": "Peak loads are well under your limit."
+        },
+        {
+          "id": "vibration",
+          "label": "Launch vibration",
+          "status": "pass",
+          "value": "6.1 grms",
+          "limit": "≤ 8 grms",
+          "detail": "Soft-stowed cargo sees low random vibration."
+        },
+        {
+          "id": "schedule",
+          "label": "Schedule fit",
+          "status": "warn",
+          "value": "31 Jan 2027",
+          "limit": "15 Jan to 30 Jun 2027",
+          "detail": "Only 57 days from today, shorter than the usual 90-day integration lead time."
+        },
+        {
+          "id": "budget",
+          "label": "Budget",
+          "status": "fail",
+          "value": "$180k to $400k",
+          "limit": "≤ $150k",
+          "detail": "Private mission payload space costs more than a cargo locker."
+        },
+        {
+          "id": "launch_weather",
+          "label": "Launch weather",
+          "status": "pass",
+          "value": "66 % go",
+          "limit": "≥ 60 %",
+          "detail": "January climatology at the Cape; jet stream winds aloft are strongest in winter."
+        },
+        {
+          "id": "space_weather",
+          "label": "Space weather",
+          "status": "pass",
+          "value": "Kp 2.7",
+          "limit": "< 5",
+          "detail": "No storm expected; station shielding handles normal conditions."
+        }
+      ],
+      "compatibility": {
+        "score": 0.88,
+        "summary": "Meets every hard requirement with wide margins on duration and quality."
+      },
+      "durability": {
+        "score": 0.86,
+        "summary": "A short stay keeps dose low; loads match the cargo route.",
+        "items": [
+          {
+            "label": "Total dose",
+            "value": "3.9 mGy",
+            "limit": "50 mGy",
+            "status": "pass"
+          },
+          {
+            "label": "Peak launch load",
+            "value": "4.5 g",
+            "limit": "15 g",
+            "status": "pass"
+          },
+          {
+            "label": "Peak reentry load",
+            "value": "4.3 g",
+            "limit": "15 g",
+            "status": "pass"
+          },
+          {
+            "label": "Random vibration",
+            "value": "6.1 grms",
+            "limit": "8 grms",
+            "status": "pass"
+          },
+          {
+            "label": "Storage temperature",
+            "value": "18 to 27 °C",
+            "limit": "-20 to 40 °C",
+            "status": "pass"
+          },
+          {
+            "label": "Time on station",
+            "value": "14 d",
+            "limit": "None given",
+            "status": "pass"
+          }
+        ]
+      },
+      "cost": {
+        "estimate_usd": 260000,
+        "low_usd": 180000,
+        "high_usd": 400000,
+        "basis": "Estimate from public per-kilogram figures for private astronaut mission payloads.",
+        "per_microgravity_minute_usd": 12.9
+      },
+      "ai": {
+        "headline": "A quick, short station stay, if integration can move fast.",
+        "why": "The two-week mission keeps dose low and returns the sample sooner than the cargo route, but the launch is only eight weeks away.",
+        "risks": [
+          "Integration lead time is tight.",
+          "Over budget at every estimate."
+        ],
+        "verify": [
+          "Confirm the mission still accepts payloads."
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "platform_id": "suborbital",
+      "platform_name": "Suborbital crewed or uncrewed capsule",
+      "reason": "About 3 minutes of microgravity, less than the 10 minutes you need."
+    },
+    {
+      "platform_id": "parabolic",
+      "platform_name": "Parabolic flight",
+      "reason": "Each parabola gives about 22 seconds at 1×10⁻² g, short and too noisy for your run."
+    },
+    {
+      "platform_id": "drop-tower",
+      "platform_name": "Drop tower (catapult mode)",
+      "reason": "About 9 seconds of microgravity; far below your 10 minute need."
+    },
+    {
+      "platform_id": "orbital-no-return",
+      "platform_name": "Hosted payload, no return",
+      "reason": "You need the sample back for sectioning, and this platform does not return it."
+    }
+  ],
+  "recommendation": {
+    "option_id": "opt_1",
+    "summary": "Fly in a space station internal locker on the Crew-14 launch in March 2027. It gives weeks of microgravity ten times quieter than you need, for an estimated $120k. Ask the integrator for an early return slot to keep the radiation dose under your 50 mGy limit."
+  },
+  "ai": {
+    "enabled": true,
+    "model": "gpt-4.1-mini",
+    "error": null
+  },
+  "sources": [
+    {
+      "id": "swpc-kp",
+      "name": "NOAA SWPC planetary K-index",
+      "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "swpc-kp-forecast",
+      "name": "NOAA SWPC 3-day Kp forecast",
+      "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "swpc-solar-wind",
+      "name": "NOAA SWPC solar wind summary (speed and magnetic field)",
+      "url": "https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "swpc-goes-protons",
+      "name": "GOES integral proton flux",
+      "url": "https://services.swpc.noaa.gov/json/goes/primary/integral-protons-6-hour.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "swpc-goes-xray",
+      "name": "GOES X-ray flux",
+      "url": "https://services.swpc.noaa.gov/json/goes/primary/xrays-6-hour.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "swpc-f107",
+      "name": "NOAA SWPC 10.7 cm radio flux",
+      "url": "https://services.swpc.noaa.gov/json/f107_cm_flux.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "swpc-scales",
+      "name": "NOAA space weather scales",
+      "url": "https://services.swpc.noaa.gov/products/noaa-scales.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "swpc-27day",
+      "name": "NOAA 27-day space weather outlook",
+      "url": "https://services.swpc.noaa.gov/text/27-day-outlook.txt",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": "Issued 2026-11-30"
+    },
+    {
+      "id": "swpc-solar-cycle",
+      "name": "NOAA predicted solar cycle",
+      "url": "https://services.swpc.noaa.gov/json/solar-cycle/predicted-solar-cycle.json",
+      "fetched_at": "2026-12-05T05:52:14Z",
+      "sample": false,
+      "note": ""
+    },
+    {
+      "id": "ll2-upcoming",
+      "name": "Launch Library 2 upcoming launches",
+      "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/",
+      "fetched_at": "2026-12-05T05:52:20Z",
+      "sample": true,
+      "note": "Saved response used because the live request was rate limited."
+    },
+    {
+      "id": "open-meteo-archive",
+      "name": "Open-Meteo historical weather (10-year climatology)",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "fetched_at": "2026-12-05T05:52:41Z",
+      "sample": false,
+      "note": "Launch dates are beyond the 16-day forecast range."
+    },
+    {
+      "id": "celestrak-iss",
+      "name": "CelesTrak GP elements for the ISS",
+      "url": "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=json",
+      "fetched_at": "2026-12-05T05:52:22Z",
+      "sample": false,
+      "note": ""
+    }
+  ],
+  "warnings": [
+    "This is mock data for screenshots and UI development. It is not a real plan.",
+    "Launch Library 2 data comes from a saved response (2026-12-05 14:52 JST), not a live request.",
+    "All launches are more than 16 days out, so launch weather is climatology, not a forecast.",
+    "Cost figures are estimates; providers do not publish list prices for these platforms."
+  ]
+}
