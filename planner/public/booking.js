@@ -220,6 +220,9 @@
       '<section class="card demo-box"><h3>Demo controls</h3><p class="note">For the demo only: move this booking along its milestones, or start over.</p>' +
         '<div class="demo-btns"><button class="btn btn-navy btn-sm" type="button" data-act="advance"' + (s === 'delivered' || s === 'declined' || s === 'cancelled' ? ' disabled' : '') + '>Advance</button>' +
         '<button class="btn btn-ghost btn-sm" type="button" data-act="reset">Reset</button></div><p class="demo-msg" role="status" aria-live="polite"></p></section>' +
+      '<section class="card ops-loop"><h3>Ops loop</h3><p class="note">Once the provider accepts, this booking\u2019s ops run through <code>loops/</code>: agents write the spec, flight analysis, cargo manifest and lab brief; checks recompute the numbers, an independent evaluator judges, and the lab, provider and ops approve at the gates.</p>' +
+        '<p class="caps ops-k">Run from the repo root</p><pre class="ops-cmd"><code>' + ['node', 'loops/bin/loops.mjs', 'start', '--booking', b.id, '--serve'].map((t) => '<span>' + esc(t) + '</span>').join(' ') + '</code></pre>' +
+        '<p class="note">Add <code>--mock</code> for scripted agents (no tokens). Control pane: <code>http://127.0.0.1:4317</code>. Shown as text; nothing runs from this page.</p></section>' +
       '<h2 class="section-title">Live conditions</h2>' +
       '<section class="card"><h3>Pad weather</h3><div id="bk-pad"><div class="skeleton-line"></div></div></section>' +
       '<section class="card"><h3>Space weather now</h3><div id="bk-sw"><div class="skeleton-line"></div></div></section>' +

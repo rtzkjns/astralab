@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scout · Orbit Assay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="scout.css">
+<script src="market.js"></script>
+</head>
+<body>
+<div id="oa-top"></div>
+
+<div class="wrap sc-top">
+  <section class="intro sc-intro">
+    <h1 class="page-title">Scout</h1>
+    <p>Our growth console. Scout reads public research and launch data, finds the labs that already need a flight and the providers that fly them, matches each lab to a real ride and drafts an offer for a person to approve.</p>
+  </section>
+  <p class="sc-ethics" role="note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l5.4 2v4.1c0 3.3-2.3 5.6-5.4 6.7-3.1-1.1-5.4-3.4-5.4-6.7V3.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.6 8l1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Public professional information only.</b> Drafts are written by AI; a person approves and sends every message.</span></p>
+  <div id="mockNote" class="sc-mock" role="status" hidden></div>
+  <div class="sc-kpis" id="kpis" aria-live="polite">
+    <div class="sc-kpi skeleton"></div><div class="sc-kpi skeleton"></div><div class="sc-kpi skeleton"></div><div class="sc-kpi sc-kpi-wide skeleton"></div>
+  </div>
+</div>
+
+<div class="page sc-page" id="main">
+  <main class="main">
+    <div class="toolbar sc-tabs">
+      <div class="toggle" role="tablist" aria-label="Scout view">
+        <button class="toggle-btn" type="button" role="tab" data-tab="labs" aria-selected="true">Labs</button>
+        <button class="toggle-btn" type="button" role="tab" data-tab="providers" aria-selected="false">Providers</button>
+        <button class="toggle-btn" type="button" role="tab" data-tab="ride" aria-selected="false">For a ride</button>
+      </div>
+    </div>
+
+    <div class="controls sc-filters" id="filters">
+      <label class="pill-select" data-for="labs ride">
+        <span class="ps-label">Class</span>
+        <select id="fClass" aria-label="Experiment class"><option value="">All</option></select>
+      </label>
+      <label class="pill-select" data-for="labs ride">
+        <span class="ps-label">Platform</span>
+        <select id="fPlatform" aria-label="Platform"><option value="">All</option></select>
+      </label>
+      <label class="pill-select" data-for="providers">
+        <span class="ps-label">Type</span>
+        <select id="fType" aria-label="Provider type"><option value="">All</option></select>
+      </label>
+      <label class="pill-select" data-for="labs providers ride">
+        <span class="ps-label">Min score</span>
+        <select id="fScore" aria-label="Minimum score"><option value="0">Any</option><option value="50">50+</option><option value="60">60+</option><option value="70">70+</option><option value="80">80+</option></select>
+      </label>
+    </div>
+
+    <div class="sc-ride-pick" id="ridePick" hidden>
+      <label class="pill-select sc-ride-select">
+        <span class="ps-label">Ride</span>
+        <select id="fRide" aria-label="Upcoming ride with open slots"><option value="">Loading rides…</option></select>
+      </label>
+    </div>
+
+    <div class="search-big"><label class="sr-only" for="q">Search leads</label><input id="q" type="search" placeholder="Search name, institution, topic, provider"></div>
+
+    <div class="toolbar"><div class="count-rule" id="count">Loading</div></div>
+    <div class="updated-row">
+      <span class="updated" id="updated">Loading sources</span>
+      <button class="refresh" type="button" id="refresh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button>
+    </div>
+
+    <div id="rideHead"></div>
+    <div class="sc-list" id="list" aria-live="polite">
+      <div class="sc-row skeleton" aria-hidden="true"></div>
+      <div class="sc-row skeleton" aria-hidden="true"></div>
+      <div class="sc-row skeleton" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <aside class="side">
+    <section>
+      <h2 class="section-title">Outreach pipeline</h2>
+      <div class="card sc-side-card" id="sidePipeline"><div class="skeleton-line"></div></div>
+    </section>
+    <section>
+      <h2 class="section-title">Labs by class</h2>
+      <div class="card sc-side-card" id="sideClass"><div class="skeleton-line"></div></div>
+    </section>
+    <section>
+      <h2 class="section-title">How scores work</h2>
+      <div class="card sc-side-card">
+        <dl class="sc-parts-key">
+          <dt>Intent</dt><dd>up to 35: simulated microgravity, a spaceflight mention, or an earlier ISS or NSF–CASIS award</dd>
+          <dt>Funding</dt><dd>up to 25: active grant amount, log scale</dd>
+          <dt>Recency</dt><dd>up to 15: how recent the work is</dd>
+          <dt>Fit</dt><dd>up to 25: a platform with a real ride before the likely deadline</dd>
+        </dl>
+        <p class="note">Scores are deterministic. Prices and dates come from the engine and the rides schedule, never from the model.</p>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Sources</h2>
+      <div class="card sc-side-card" id="sideSources"><div class="skeleton-line"></div></div>
+    </section>
+  </aside>
+</div>
+
+<div class="sc-toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="oa-foot"></div>
+
+<script>OA.mountChrome({ active: 'scout' });</script>
+<script src="scout.js"></script>
+</body>
+</html>

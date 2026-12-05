@@ -1,0 +1,558 @@
+{
+  "updated_at": "2026-12-05T08:20:00.000Z",
+  "sources": [
+    {
+      "id": "openalex",
+      "name": "OpenAlex works (mock)",
+      "url": "https://api.openalex.org/works",
+      "fetched_at": "2026-12-05T08:20:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "nih",
+      "name": "NIH RePORTER v2 (mock)",
+      "url": "https://api.reporter.nih.gov/",
+      "fetched_at": "2026-12-05T08:20:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "nsf",
+      "name": "NSF awards (mock)",
+      "url": "https://api.nsf.gov/services/v1/awards.json",
+      "fetched_at": "2026-12-05T08:20:00.000Z",
+      "sample": true
+    }
+  ],
+  "total": 6,
+  "leads": [
+    {
+      "id": "lab_mock1",
+      "kind": "lab",
+      "name": "Lab A (mock)",
+      "institution": "Example Medical Center",
+      "country": "US",
+      "experiment_class": "tissue-chips",
+      "summary": "Heart organ chips to model tissue ageing under simulated microgravity",
+      "evidence": [
+        {
+          "type": "grant",
+          "source": "NIH RePORTER",
+          "title": "Organ chips in microgravity (mock grant)",
+          "date": "2026-07-01",
+          "amount_usd": 1184098,
+          "url": "https://reporter.nih.gov/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": true,
+        "flew_before": false,
+        "funding_usd": 1184098,
+        "latest": "2026-07-01",
+        "papers": 2,
+        "grants": 1
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "37 °C incubation",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "iss",
+        "stay_id": "kibo",
+        "ride": {
+          "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+          "mission": "Starliner-1",
+          "vehicle": "Atlas V N22",
+          "provider": {
+            "name": "United Launch Alliance",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 41",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.58341025,
+            "lon": -80.58303644
+          },
+          "net": "2027-01-14T00:00:00Z",
+          "net_precision": "Day",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 3,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "crew"
+          ]
+        },
+        "est_total_usd": 310000,
+        "why": [
+          "Mock reason: the abstract mentions simulated microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 87,
+      "score_parts": {
+        "intent": 30,
+        "funding": 20,
+        "recency": 15,
+        "fit": 22
+      },
+      "outreach": {
+        "subject": "A flight for your tissue chips work (mock)",
+        "body": "Hello Lab A (mock),\n\nThis is a mock AI draft. We read your public work on heart organ chips to model tissue ageing under simulated microgravity and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock1"
+      },
+      "status": "new"
+    },
+    {
+      "id": "lab_mock2",
+      "kind": "lab",
+      "name": "Lab B (mock)",
+      "institution": "Example Institute of Technology",
+      "country": "US",
+      "experiment_class": "crystallization",
+      "summary": "Protein crystal growth for structure determination",
+      "evidence": [
+        {
+          "type": "award",
+          "source": "NSF awards",
+          "title": "ISS: Protein crystal growth (mock award)",
+          "date": "2025-09-01",
+          "amount_usd": 420000,
+          "url": "https://www.nsf.gov/awardsearch/"
+        },
+        {
+          "type": "paper",
+          "source": "OpenAlex",
+          "title": "Crystal quality in microgravity (mock paper)",
+          "date": "2026-03-12",
+          "amount_usd": null,
+          "url": "https://openalex.org/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": false,
+        "flew_before": true,
+        "funding_usd": 420000,
+        "latest": "2026-03-12",
+        "papers": 1,
+        "grants": 1
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "ambient",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "iss",
+        "stay_id": "destiny",
+        "ride": {
+          "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+          "mission": "Starliner-1",
+          "vehicle": "Atlas V N22",
+          "provider": {
+            "name": "United Launch Alliance",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 41",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.58341025,
+            "lon": -80.58303644
+          },
+          "net": "2027-01-14T00:00:00Z",
+          "net_precision": "Day",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 3,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "crew"
+          ]
+        },
+        "est_total_usd": 260000,
+        "why": [
+          "Mock reason: the abstract mentions microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 82,
+      "score_parts": {
+        "intent": 35,
+        "funding": 16,
+        "recency": 12,
+        "fit": 19
+      },
+      "outreach": {
+        "subject": "A flight for your crystallization work (mock)",
+        "body": "Hello Lab B (mock),\n\nThis is a mock AI draft. We read your public work on protein crystal growth for structure determination and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock2"
+      },
+      "status": "approved"
+    },
+    {
+      "id": "lab_mock3",
+      "kind": "lab",
+      "name": "Lab C (mock)",
+      "institution": "Example University",
+      "country": "JP",
+      "experiment_class": "cell-biology",
+      "summary": "Bone cells on a random positioning machine",
+      "evidence": [
+        {
+          "type": "paper",
+          "source": "OpenAlex",
+          "title": "Osteoblasts on a random positioning machine (mock paper)",
+          "date": "2026-05-20",
+          "amount_usd": null,
+          "url": "https://openalex.org/"
+        },
+        {
+          "type": "paper",
+          "source": "OpenAlex",
+          "title": "Clinostat study of bone loss (mock paper)",
+          "date": "2026-01-08",
+          "amount_usd": null,
+          "url": "https://openalex.org/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": true,
+        "flew_before": false,
+        "funding_usd": 0,
+        "latest": "2026-05-20",
+        "papers": 2,
+        "grants": 0
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "37 °C incubation",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "orbital-return",
+        "stay_id": "free-flyer",
+        "ride": {
+          "id": "ll2-22023c17-c196-4b56-bfd4-7fc5e9db84c0",
+          "mission": "Transporter 19 (Dedicated SSO Rideshare)",
+          "vehicle": "Falcon 9",
+          "provider": {
+            "name": "SpaceX",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 4E",
+            "site": "Vandenberg SFB",
+            "city": "Lompoc, California",
+            "country": "US",
+            "lat": 34.632,
+            "lon": -120.611
+          },
+          "net": "2027-02-28T00:00:00Z",
+          "net_precision": "Month",
+          "destination": {
+            "kind": "orbit",
+            "label": "Sun-Synchronous Orbit",
+            "orbit": "SSO"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 9,
+          "from_price_usd": 14000,
+          "tags": [
+            "returns",
+            "orbit"
+          ]
+        },
+        "est_total_usd": 180000,
+        "why": [
+          "Mock reason: the abstract mentions simulated microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 71,
+      "score_parts": {
+        "intent": 28,
+        "funding": 0,
+        "recency": 15,
+        "fit": 28
+      },
+      "outreach": {
+        "subject": "A flight for your cell biology work (mock)",
+        "body": "Hello Lab C (mock),\n\nThis is a mock AI draft. We read your public work on bone cells on a random positioning machine and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock3"
+      },
+      "status": "new"
+    },
+    {
+      "id": "lab_mock4",
+      "kind": "lab",
+      "name": "Lab D (mock)",
+      "institution": "Example Polytechnic",
+      "country": "DE",
+      "experiment_class": "fluids",
+      "summary": "Two-phase flow boiling in reduced gravity",
+      "evidence": [
+        {
+          "type": "grant",
+          "source": "NSF awards",
+          "title": "Boiling heat transfer (mock award)",
+          "date": "2025-06-15",
+          "amount_usd": 350000,
+          "url": "https://www.nsf.gov/awardsearch/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": false,
+        "flew_before": false,
+        "funding_usd": 350000,
+        "latest": "2025-06-15",
+        "papers": 0,
+        "grants": 1
+      },
+      "needs": {
+        "microgravity": "seconds",
+        "return_required": false,
+        "temperature": "ambient",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "parabolic",
+        "stay_id": "parabolic",
+        "ride": null,
+        "est_total_usd": 45000,
+        "why": [
+          "Mock reason: the abstract mentions microgravity.",
+          "Mock reason: seconds of free fall are enough, so a parabolic flight fits."
+        ]
+      },
+      "score": 58,
+      "score_parts": {
+        "intent": 15,
+        "funding": 16,
+        "recency": 10,
+        "fit": 17
+      },
+      "outreach": {
+        "subject": "A flight for your fluids work (mock)",
+        "body": "Hello Lab D (mock),\n\nThis is a mock AI draft. We read your public work on two-phase flow boiling in reduced gravity and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock4"
+      },
+      "status": "sent"
+    },
+    {
+      "id": "lab_mock5",
+      "kind": "lab",
+      "name": "Lab E (mock)",
+      "institution": "Example School of Medicine",
+      "country": "US",
+      "experiment_class": "cell-biology",
+      "summary": "Immune cell signalling in spaceflight",
+      "evidence": [
+        {
+          "type": "grant",
+          "source": "NIH RePORTER",
+          "title": "T-cell activation in spaceflight (mock grant)",
+          "date": "2026-04-01",
+          "amount_usd": 640000,
+          "url": "https://reporter.nih.gov/"
+        },
+        {
+          "type": "paper",
+          "source": "OpenAlex",
+          "title": "Simulated microgravity and T cells (mock paper)",
+          "date": "2026-02-02",
+          "amount_usd": null,
+          "url": "https://openalex.org/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": true,
+        "flew_before": false,
+        "funding_usd": 640000,
+        "latest": "2026-04-01",
+        "papers": 1,
+        "grants": 1
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "37 °C incubation",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "iss",
+        "stay_id": "lsg",
+        "ride": {
+          "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+          "mission": "Starliner-1",
+          "vehicle": "Atlas V N22",
+          "provider": {
+            "name": "United Launch Alliance",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 41",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.58341025,
+            "lon": -80.58303644
+          },
+          "net": "2027-01-14T00:00:00Z",
+          "net_precision": "Day",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 3,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "crew"
+          ]
+        },
+        "est_total_usd": 295000,
+        "why": [
+          "Mock reason: the abstract mentions simulated microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 79,
+      "score_parts": {
+        "intent": 30,
+        "funding": 18,
+        "recency": 13,
+        "fit": 18
+      },
+      "outreach": {
+        "subject": "A flight for your cell biology work (mock)",
+        "body": "Hello Lab E (mock),\n\nThis is a mock AI draft. We read your public work on immune cell signalling in spaceflight and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock5"
+      },
+      "status": "replied"
+    },
+    {
+      "id": "lab_mock6",
+      "kind": "lab",
+      "name": "Lab F (mock)",
+      "institution": "Example Materials Institute",
+      "country": "GB",
+      "experiment_class": "materials",
+      "summary": "Alloy solidification without convection",
+      "evidence": [
+        {
+          "type": "paper",
+          "source": "OpenAlex",
+          "title": "Directional solidification in microgravity (mock paper)",
+          "date": "2025-11-30",
+          "amount_usd": null,
+          "url": "https://openalex.org/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": false,
+        "flew_before": false,
+        "funding_usd": 0,
+        "latest": "2025-11-30",
+        "papers": 1,
+        "grants": 0
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "ambient",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "orbital-return",
+        "stay_id": "free-flyer",
+        "ride": {
+          "id": "ll2-22023c17-c196-4b56-bfd4-7fc5e9db84c0",
+          "mission": "Transporter 19 (Dedicated SSO Rideshare)",
+          "vehicle": "Falcon 9",
+          "provider": {
+            "name": "SpaceX",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 4E",
+            "site": "Vandenberg SFB",
+            "city": "Lompoc, California",
+            "country": "US",
+            "lat": 34.632,
+            "lon": -120.611
+          },
+          "net": "2027-02-28T00:00:00Z",
+          "net_precision": "Month",
+          "destination": {
+            "kind": "orbit",
+            "label": "Sun-Synchronous Orbit",
+            "orbit": "SSO"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 9,
+          "from_price_usd": 14000,
+          "tags": [
+            "returns",
+            "orbit"
+          ]
+        },
+        "est_total_usd": 175000,
+        "why": [
+          "Mock reason: the abstract mentions microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 49,
+      "score_parts": {
+        "intent": 12,
+        "funding": 0,
+        "recency": 12,
+        "fit": 25
+      },
+      "outreach": {
+        "subject": "A flight for your materials work (mock)",
+        "body": "Hello Lab F (mock),\n\nThis is a mock AI draft. We read your public work on alloy solidification without convection and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock6"
+      },
+      "status": "rejected"
+    }
+  ]
+}

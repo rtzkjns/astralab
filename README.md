@@ -12,6 +12,11 @@ Made at c0mpiled-15 in Tokyo on 5 December 2026, for the YC request "Startups in
 - **Booking.** One booking is one trip. The provider accepts it, then the timeline runs from handover through liftoff to the sample back in the lab, with pad weather, space weather and a 3D view of the trip.
 - **Providers.** A launch provider sees its rides, how full they are, incoming requests and earnings, and accepts or declines.
 
+- **Scout.** Reverse marketing on real data. Scout reads public NIH RePORTER grants, NSF awards and OpenAlex papers, finds the labs whose work already needs microgravity, matches each one to a real ride with open slots, scores it (intent, funding, recency, fit, all documented) and drafts an offer labelled "AI draft". A person approves every draft and sends it from their own mail. It ranks launch providers and hosts the same way, with the demand already found for each. Leads hold only public professional information and no email addresses.
+- **Lab app.** The client side: an installable phone web app at `/app/`. A lab signs up, describes the experiment, gets matched, books and follows its trip.
+
+**The growth loop.** Scout finds a lab and a person approves the offer. The lab opens the invite link in the app, already filled in from its own research, requests a ride and books it. The provider accepts, the booking runs to liftoff, and its ops run through `loops/`. For an unsold slot Scout works backwards: open the ride and see who should fly on it.
+
 Launches, launch weather (Open-Meteo), space weather (NOAA SWPC) and the ISS orbit (CelesTrak) are real and show their source. Slots, prices, availability and bookings are illustrative and labelled as such, and the providers shown are not partners. There are no ratings or reviews.
 
 ## Run it
@@ -23,25 +28,29 @@ OA_OFFLINE=1 node server.js     # saved samples instead of live APIs
 OA_OFFLINE=1 node --test test/  # tests
 ```
 
-Node 24, no dependencies. Optional: `cp .env.example .env` and add `OPENAI_API_KEY` for model-written explanations. Without a key the numbers stay the same and the text comes from templates.
+Node 24, no dependencies. Optional: `cp .env.example .env` and add `OPENAI_API_KEY` for model-written explanations, and for Scout's experiment classes and draft polish when online. Without a key the numbers stay the same and the text comes from templates and rules.
 
 The landing, minimal and mission pages are static: open their `index.html`.
 
 ## Demo path
 
-1. `/`: the rides schedule and the next-ride countdown.
-2. `/lab.html?id=kibo`: a listing. Press Request this lab.
-3. `/request.html?demo=1&lab=kibo`: fills the example, runs matching and shows ranked trips. Press Book this trip.
-4. `/host.html`: the provider accepts the request.
-5. `/booking.html?id=<id>`: the timeline shows the booking confirmed. Advance moves it to liftoff. Watch your ride opens the 3D trip.
+The growth loop, in order:
 
-Bookings are saved in `planner/data/cache/bookings/`. Delete the files there to start the demo fresh.
+1. `/scout.html`: the labs Scout found, best first. Open the top lead, read why it fits and its AI draft, press Approve, then Copy invite link.
+2. `/app/?invite=<lead id>` (best at phone width): the lab's view. Confirm the details, the request arrives filled in from its research, find a ride, pick a match and book.
+3. `/host.html`: the provider accepts the request.
+4. `/booking.html?id=<booking id>`: Advance moves it to liftoff. The Ops loop card shows the `loops/` command for this booking. Watch your ride opens the 3D trip.
+5. `/scout.html?tab=ride&ride=<ride id>`: who should fly on one ride. Every ride page with open slots links here.
+
+The marketplace on its own: `/` (rides) → `/lab.html?id=kibo` → `/request.html?demo=1&lab=kibo` (Book this trip) → `/host.html` → `/booking.html?id=<id>`.
+
+Bookings are saved in `planner/data/cache/bookings/`, lab applications in `planner/data/cache/applications/` and the Scout outreach state in `planner/data/cache/scout/state.json`. Delete them to start the demo fresh.
 
 ## What's in the repo
 
 | Folder | What it is |
 | --- | --- |
-| `planner/` | The marketplace: a Node API on live public data, the planning engine that matches requests, the marketplace pages, the full fit report and a 3D view of each trip |
+| `planner/` | The marketplace: a Node API on live public data, the planning engine that matches requests, the marketplace pages, Scout, the lab app, the full fit report and a 3D view of each trip |
 | `landing/` | Scroll-driven landing page |
 | `minimal/` | The same story with only wide shots after liftoff |
 | `mission/` | The page a client sees after ordering: mission clock, telemetry and three camera feeds |

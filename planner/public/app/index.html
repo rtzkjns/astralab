@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbit Assay for labs</title>
+<meta name="description" content="Book a ride to orbit for your experiment.">
+<meta name="theme-color" content="#0b2342">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Orbit Assay">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<div class="stage">
+  <aside class="stage-note" aria-hidden="true">
+    <div class="sn-brand"><span class="sn-mark"></span>Orbit Assay</div>
+    <p class="sn-title">The lab app</p>
+    <p>Request a ride to orbit, get matched to a real launch, book and follow your sample.</p>
+    <p class="sn-small">Open <b>/app/</b> on a phone and add it to the home screen.</p>
+  </aside>
+  <div class="phone" id="phone">
+    <header class="appbar" id="appbar"></header>
+    <main class="view" id="view" tabindex="-1" aria-live="polite"></main>
+    <nav class="tabbar" id="tabbar" aria-label="App"></nav>
+    <div class="sheet-wrap" id="sheet" hidden></div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+</div>
+<script src="/app/main.js"></script>
+</body>
+</html>

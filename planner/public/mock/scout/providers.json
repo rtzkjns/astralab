@@ -1,0 +1,200 @@
+{
+  "updated_at": "2026-12-05T08:20:00.000Z",
+  "leads": [
+    {
+      "kind": "provider",
+      "id": "prov_spacex",
+      "name": "SpaceX",
+      "type": "launch",
+      "website": "https://www.spacex.com",
+      "evidence": [
+        {
+          "type": "catalog",
+          "source": "Launch Library 2 (mock)",
+          "title": "3 bookable rides in the schedule",
+          "date": "2026-12-05",
+          "url": "https://thespacedevs.com/llapi"
+        }
+      ],
+      "capacity": {
+        "rides_next_6_months": 3,
+        "next_ride": {
+          "id": "ll2-de3d5d91-f115-4a86-b923-203a91a08735",
+          "mission": "Axiom Space Mission 5",
+          "vehicle": "Falcon 9",
+          "provider": {
+            "name": "SpaceX",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 40",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.56194122,
+            "lon": -80.57735736
+          },
+          "net": "2027-01-31T00:00:00Z",
+          "net_precision": "Month",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 5,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "cold",
+            "crew"
+          ]
+        }
+      },
+      "demand": {
+        "matching_labs": 4,
+        "est_value_usd": 980000
+      },
+      "score": 80,
+      "outreach": {
+        "subject": "Labs waiting for capacity (mock)",
+        "body": "Hello SpaceX team,\n\nThis is a mock AI draft. We hold 4 lab requests that match your flights.\n",
+        "label": "AI draft",
+        "invite_url": null
+      },
+      "status": "new"
+    },
+    {
+      "kind": "provider",
+      "id": "prov_ula",
+      "name": "United Launch Alliance",
+      "type": "launch",
+      "website": "https://www.ulalaunch.com",
+      "evidence": [
+        {
+          "type": "catalog",
+          "source": "Launch Library 2 (mock)",
+          "title": "1 bookable rides in the schedule",
+          "date": "2026-12-05",
+          "url": "https://thespacedevs.com/llapi"
+        }
+      ],
+      "capacity": {
+        "rides_next_6_months": 1,
+        "next_ride": {
+          "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+          "mission": "Starliner-1",
+          "vehicle": "Atlas V N22",
+          "provider": {
+            "name": "United Launch Alliance",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 41",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.58341025,
+            "lon": -80.58303644
+          },
+          "net": "2027-01-14T00:00:00Z",
+          "net_precision": "Day",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 3,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "crew"
+          ]
+        }
+      },
+      "demand": {
+        "matching_labs": 2,
+        "est_value_usd": 560000
+      },
+      "score": 68,
+      "outreach": {
+        "subject": "Labs waiting for capacity (mock)",
+        "body": "Hello United Launch Alliance team,\n\nThis is a mock AI draft. We hold 2 lab requests that match your flights.\n",
+        "label": "AI draft",
+        "invite_url": null
+      },
+      "status": "approved"
+    },
+    {
+      "kind": "provider",
+      "id": "prov_free-flyer",
+      "name": "Free-flyer capsule operator (mock)",
+      "type": "capsule",
+      "website": "https://example.com",
+      "evidence": [
+        {
+          "type": "catalog",
+          "source": "Curated host catalog (mock)",
+          "title": "Listed in the host catalog",
+          "date": "2026-12-05",
+          "url": "https://example.com"
+        }
+      ],
+      "capacity": {
+        "rides_next_6_months": 0,
+        "next_ride": null
+      },
+      "demand": {
+        "matching_labs": 2,
+        "est_value_usd": 355000
+      },
+      "score": 56,
+      "outreach": {
+        "subject": "Labs waiting for capacity (mock)",
+        "body": "Hello Free-flyer capsule operator (mock) team,\n\nThis is a mock AI draft. We hold 2 lab requests that match your flights.\n",
+        "label": "AI draft",
+        "invite_url": null
+      },
+      "status": "new"
+    },
+    {
+      "kind": "provider",
+      "id": "prov_parabolic",
+      "name": "Parabolic flight operator (mock)",
+      "type": "parabolic",
+      "website": "https://example.com",
+      "evidence": [
+        {
+          "type": "catalog",
+          "source": "Curated host catalog (mock)",
+          "title": "Listed in the host catalog",
+          "date": "2026-12-05",
+          "url": "https://example.com"
+        }
+      ],
+      "capacity": {
+        "rides_next_6_months": 0,
+        "next_ride": null
+      },
+      "demand": {
+        "matching_labs": 1,
+        "est_value_usd": 45000
+      },
+      "score": 44,
+      "outreach": {
+        "subject": "Labs waiting for capacity (mock)",
+        "body": "Hello Parabolic flight operator (mock) team,\n\nThis is a mock AI draft. We hold 1 lab requests that match your flights.\n",
+        "label": "AI draft",
+        "invite_url": null
+      },
+      "status": "new"
+    }
+  ]
+}

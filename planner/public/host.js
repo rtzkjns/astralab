@@ -91,6 +91,9 @@
       sel.innerHTML = (d.providers || []).map((p) => '<option' + (p === d.provider ? ' selected' : '') + '>' + esc(p) + '</option>').join('');
       if (d.note) $('host-note').innerHTML = '<p class="note">' + esc(d.note) + '</p><p class="note">Launches are real (Launch Library 2). Providers shown are not partners.</p>';
       kpis(d); requests(d); manifest(d);
+      const open = (d.rides || []).find((r) => (r.units || []).some((x) => (x.available || 0) > 0)) || (d.rides || [])[0];
+      const sc = $('host-scout');
+      if (sc) sc.href = 'scout.html?tab=ride' + (open && open.id ? '&ride=' + encodeURIComponent(open.id) : '');
       const u = new URL(location.href); u.searchParams.set('provider', d.provider || ''); history.replaceState(null, '', u);
     } catch (e) {
       $('kpis').innerHTML = '';

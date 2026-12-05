@@ -180,6 +180,9 @@
           const page = u.pathname.slice(1).toLowerCase();
           label = ({ 'booking.html': 'Back to booking', 'ride.html': 'Back to ride', 'request.html': 'Back to matches',
             'report.html': 'Back to report', 'lab.html': 'Back to lab', 'index.html': 'Back to rides' })[page] || 'Back';
+        } else if (u.origin === location.origin && u.pathname === '/app/') {
+          // the lab app (Trips tab) opens the trip with back=/app/
+          href = '/app/' + u.search; label = 'Back to the lab app';
         }
       } catch (e) { /* malformed back: keep the default */ }
     }

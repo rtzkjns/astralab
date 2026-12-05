@@ -26,12 +26,14 @@ Then open (default port 8787):
 | `/request.html` | Request a ride. `?demo=1` fills and runs the example; `lab`, `ride`, `unit`, `units`, `what`, `mass_g`, `returns`, `by` prefill it |
 | `/bookings.html` | My bookings |
 | `/booking.html?id=<booking id>` | one trip: timeline, fare and payments, live conditions, demo Advance and Reset |
-| `/host.html?provider=<name>` | For providers: capacity, incoming requests, accept or decline |
+| `/host.html?provider=<name>` | For providers: capacity, incoming requests, accept or decline, Find labs for your open slots |
+| `/scout.html` | Scout: labs and providers found in public grants and papers, scores, AI drafts a person approves. `?tab=labs\|providers\|ride`, `ride=<ride id>` for one slot, `mock=1` for placeholder data |
+| `/app/` | the lab app, installable, phone first: sign up, request, matches, book, Trips, Account. `?invite=<lead id>` opens it filled in from a Scout lead |
 | `/report.html?plan=<plan_id>` | full fit report for one plan (the former planner page). `?demo=1` runs the example, `?mock=1` shows the saved result |
-| `/trip.html?plan=<plan_id>&option=opt_1&back=<page>` | 3D trip for one option. `back` is a same-site page such as `booking.html?id=..`; without it the link goes back to the rides |
+| `/trip.html?plan=<plan_id>&option=opt_1&back=<page>` | 3D trip for one option. `back` is a same-site page such as `booking.html?id=..` or `/app/`; without it the link goes back to the rides |
 | `/trip.html?demo=1` | built-in demo trip, no server needed; add `&kind=suborbital`, `sounding`, `parabolic` or `drop` |
 
-Demo path: `/` → `/lab.html?id=kibo` → `/request.html?demo=1&lab=kibo` (Book this trip) → `/host.html` (Accept) → `/booking.html?id=<id>` (Advance to liftoff, Watch your ride). Bookings live in `data/cache/bookings/`; delete them to start fresh.
+Demo path (the growth loop): `/scout.html` (top lead, Approve, Copy invite link) → `/app/?invite=<lead id>` (confirm, request, matches, Book) → `/host.html` (Accept) → `/booking.html?id=<id>` (Advance to liftoff, Ops loop card, Watch your ride) → `/scout.html?tab=ride&ride=<ride id>` (who should fly on one ride). Without Scout: `/` → `/lab.html?id=kibo` → `/request.html?demo=1&lab=kibo` → `/host.html` → `/booking.html?id=<id>`. Bookings live in `data/cache/bookings/`, applications in `data/cache/applications/`, Scout outreach state in `data/cache/scout/state.json`; delete them to start fresh.
 
 Trip extras: `&t=<seconds along the timeline>` or `&met=<mission seconds>` opens paused at that moment.
 
@@ -60,7 +62,7 @@ All JSON. Errors are `{ "error": "plain sentence" }` with a 4xx/5xx status.
 
 Steps run in this order: `parse`, `space-weather`, `launches`, `weather`, `physics`, `rank`, `explain`. Plans are kept in memory and in `data/cache/plans/<id>.json`, so they survive a page reload (a plan interrupted by a server restart is reported as an error).
 
-Marketplace routes (`/api/rides`, `/api/rides/:id`, `/api/labs`, `/api/labs/:id`, `/api/plan/:id/matches`, `/api/bookings`, `/api/bookings/:id/action`, `/api/host`) are specified in `MARKET.md`. Shapes are defined in `CONTRACT.md`. Additions that are backward compatible: `option.score_parts`, `option.shown_despite_failures`, `option.launch.match_reason`, `option.profile.microgravity_total_s` / `residual_range` / `orbit_basis` / `subsolar_at_launch` / `parabolas` / `drops`, `orbital_env.eclipse_fraction_worst` / `beta_typical_deg` / `f107_used` / `ap_used`, `launch_weather.criteria` / `hours_evaluated` / `days_evaluated` / `sample` / `source_name` / `source_url` (the exact Open-Meteo request, since every weather request shares one source id), `cost.is_estimate`, `result.scoring`. For a no-return option `landing` is `{ name, lat: null, lon: null, kind: "none" }`.
+Marketplace routes (`/api/rides`, `/api/rides/:id`, `/api/labs`, `/api/labs/:id`, `/api/plan/:id/matches`, `/api/bookings`, `/api/bookings/:id/action`, `/api/host`) are specified in `MARKET.md`. Scout and application routes (`/api/scout/summary`, `/api/scout/labs`, `/api/scout/labs/:id`, `/api/scout/for-ride/:rideId`, `/api/scout/providers`, `/api/scout/leads/:id/action`, `/api/applications`) are specified in `SCOUT.md`. Shapes are defined in `CONTRACT.md`. Additions that are backward compatible: `option.score_parts`, `option.shown_despite_failures`, `option.launch.match_reason`, `option.profile.microgravity_total_s` / `residual_range` / `orbit_basis` / `subsolar_at_launch` / `parabolas` / `drops`, `orbital_env.eclipse_fraction_worst` / `beta_typical_deg` / `f107_used` / `ap_used`, `launch_weather.criteria` / `hours_evaluated` / `days_evaluated` / `sample` / `source_name` / `source_url` (the exact Open-Meteo request, since every weather request shares one source id), `cost.is_estimate`, `result.scoring`. For a no-return option `landing` is `{ name, lat: null, lon: null, kind: "none" }`.
 
 Timeline phases used: `integration`, `late-load`, `evacuation`, `liftoff`, `max-q`, `meco`, `separation`, `despin`, `orbit-insertion`, `docking`, `cruise`, `pull-up`, `pull-out`, `parabola-series`, `experiment-start`, `apex`, `apogee`, `experiment-end`, `undocking`, `deorbit`, `entry-interface`, `peak-heating`, `peak-deceleration`, `parachutes`, `landing`, `recovery`, `data-downlink`, `sample-to-lab`. `t_s` is seconds from liftoff (negative before launch).
 
@@ -80,6 +82,9 @@ lib/physics.js               orbit, density, drag, lifetime, eclipse, thermal bo
 lib/engine.js                candidates, weather, environment, 14 checks, durability, cost, score, timeline
 lib/ai.js                    OpenAI structured outputs, rules-based parser and template fallbacks
 lib/plan.js                  request validation, step runner, plan store
+lib/market/                  marketplace routes: rides, labs, matches, bookings, host (MARKET.md)
+lib/scout/                   Scout: OpenAlex, NIH RePORTER and NSF sources, classes, leads, scores, drafts, outreach state (SCOUT.md)
+lib/clients/applications.js  lab applications from the app and invites
 test/                        node --test suites (offline)
 samples/                     real API responses saved 2026-12-05 14:52 JST
 public/                      planner UI and trip render (separate owners)

@@ -228,3 +228,12 @@
 .more[open] > summary::before, .fare-more[open] > summary::before, .warn-box[open] > summary::before { content: "−"; }
 .pref-miss { margin: 0 0 14px; font-size: 13px; }
 .rq-meta { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+
+/* booking: ops loop card (text only, nothing runs from the page) */
+.ops-loop code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--navy-soft); color: var(--navy); padding: 1px 5px; border-radius: 4px; }
+.ops-loop .ops-k { margin: 12px 0 6px; }
+.ops-loop .ops-cmd { margin: 0 0 10px; padding: 10px 12px; background: var(--navy); border-radius: var(--radius-sm); white-space: normal; }
+.ops-loop .ops-cmd span { white-space: nowrap; }
+.ops-loop .ops-cmd code { background: none; color: #fff; padding: 0; font-size: 12px; line-height: 1.55; }
+/* host: Scout card */
+.host-scout .btn { margin-top: 2px; }

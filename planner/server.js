@@ -8,6 +8,7 @@ const { publicCatalog } = require('./lib/catalog');
 const { getSpaceWeather } = require('./lib/sources/spaceweather');
 const plan = require('./lib/plan');
 const market = require('./lib/market');
+const scout = require('./lib/scout/routes');
 
 loadEnv();
 const PUBLIC = path.join(__dirname, 'public');
@@ -16,7 +17,7 @@ const MIME = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.map': 'application/json',
-  '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.mp4': 'video/mp4', '.webm': 'video/webm',
+  '.webmanifest': 'application/manifest+json', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.mp4': 'video/mp4', '.webm': 'video/webm',
 };
 
 function sendJson(res, status, obj, req) {
@@ -102,6 +103,8 @@ async function handleApi(req, res, pathname, url) {
   }
   // marketplace routes (rides, labs, matches, bookings, host): see MARKET.md
   if (await market.handle(req, res, url || new URL(pathname, 'http://localhost'), { sendJson, fail, readBody })) return;
+  // Scout (reverse marketing) and lab applications: see SCOUT.md
+  if (await scout.handle(req, res, url || new URL(pathname, 'http://localhost'))) return;
   return fail(res, 404, 'Unknown API route.', req);
 }
 

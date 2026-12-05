@@ -310,3 +310,63 @@ Bookings are stored as `data/cache/bookings/<id>.json` (git-ignored). The lab na
 
 - **Real, with source:** launches, providers as operators of those launches, pads and dates (Launch Library 2); launch weather (Open-Meteo); space weather (NOAA SWPC); ISS orbit (CelesTrak); facts about modules and facilities; "Flown here" entries (only well-documented past experiments).
 - **Illustrative:** slots, capacity, availability, prices, fares, the platform fee, host acceptance, provider fill and earnings, and all bookings. Lab hosts are generic labels, and providers shown are not partners. There are no ratings or reviews.
+
+## Scout
+
+Scout is reverse marketing: it reads public research and launch data, finds labs that already need a flight, matches each one to a real upcoming ride, explains why and drafts an offer that a person approves. Code: `lib/scout/` (sources, classification, leads, providers, outreach state, routes) and `lib/clients/applications.js`. Spec: `SCOUT.md`.
+
+### Sources and endpoints
+
+| Source | Request | What Scout uses |
+| --- | --- | --- |
+| OpenAlex works (free, no key) | `GET https://api.openalex.org/works?search=<q>&filter=from_publication_date:2025-01-01&per-page=25&select=id,doi,title,publication_date,authorships,cited_by_count,abstract_inverted_index,primary_location,topics` for 8 searches: simulated microgravity, clinostat, random positioning machine, and microgravity with crystallization, two-phase flow, organoid, bone loss and solidification | the corresponding author (or the last author) as the lab head with the institution from that authorship; title, date, DOI link, venue; the abstract rebuilt from `abstract_inverted_index` |
+| NIH RePORTER v2 | `POST https://api.reporter.nih.gov/v2/projects/search`, advanced text search "microgravity", "spaceflight" or "simulated microgravity", fiscal years 2025 and 2026 | contact PI, organisation, award amount, project title and abstract, start and end dates; link `https://reporter.nih.gov/project-details/<appl_id>` |
+| NSF Award Search | `GET https://api.nsf.gov/services/v1/awards.json?keyword=microgravity&dateStart=01/01/2024&printFields=...` | PI name, awardee, obligated amount, start and end dates, title and abstract; titles starting "ISS:" mark NSF–CASIS station awards; link `https://www.nsf.gov/awardsearch/showAward?AWD_ID=<id>` |
+| Rides | `lib/market/rides.js` `loadRides()` (the shared Launch Library 2 cache) | the next real ride per platform and the launch providers |
+| Host catalog | curated in `lib/scout/providers.js` | names and public website URLs only (ISS implementation partners, return-capsule, suborbital, parabolic, sounding-rocket and drop-tower operators); none is a partner |
+
+**Caching and limits:** each request is cached on disk under `data/cache/scout/` for 12 h (trimmed to the fields above). Timeout 15 s, User-Agent `orbit-assay-scout (hackathon demo)`, at most 2 OpenAlex requests in parallel, one polite retry on HTTP 429 or 502-504, then a 10-minute back-off that serves the last cached copy or the saved sample. OpenAlex gets a `mailto` only if `OA_SCOUT_MAILTO` holds a generic team address. With `OA_OFFLINE=1`, or when a fetch fails without a cached copy, Scout uses `samples/scout_openalex.json`, `samples/scout_nih.json` and `samples/scout_nsf.json` (real responses saved 2026-12-05 17:08 JST, trimmed) and flags the source as a sample.
+
+**Contact details are never kept:** the NSF API returns PI and program officer emails and phone numbers even when not requested; Scout drops those fields before caching, and every title and abstract is scrubbed of anything that looks like an email address. Leads hold only the published name, institution and the titles, dates, amounts and links of papers and grants.
+
+### Leads and dedupe
+
+Records from the three sources are merged into one lab when the last name plus first initial and the first two significant words of the institution match. The same paper found by two searches counts once. A record must mention microgravity or a related term (spaceflight, clinostat, random positioning, parabolic flight, drop tower and similar) to count.
+
+### Classification and needs (rules; OpenAI optional)
+
+Weighted keyword rules on the titles (counted double) and abstracts pick one class: tissue-chips (organ chips, organoids, microphysiological systems), crystallization, combustion, fluids (two-phase flow, boiling, capillarity), materials (solidification, alloys, glass), physics (cold atoms, plasma, granular), cell-biology (cells, tissues, bone, muscle, microbes, plants, animals), otherwise other. When `OPENAI_API_KEY` is set and Scout is online, a background call with a strict JSON schema may pick the class from the same fixed list; the result is cached in `data/cache/scout/ai_classes.json` and the lead says `class_basis`.
+
+| Class | Microgravity | Return | Platform and stay |
+| --- | --- | --- | --- |
+| crystallization | weeks | yes | ISS, Kibo |
+| materials | weeks | yes | free-flyer with return capsule |
+| tissue-chips | weeks, 37 °C | yes | ISS, ISS National Lab |
+| cell-biology | days to weeks, 37 °C | yes | ISS, Life Sciences Glovebox |
+| fluids | seconds to minutes (hours to weeks when the work mentions the station or long duration) | no | parabolic flight (or ISS, Microgravity Science Glovebox) |
+| combustion | seconds | no | drop tower |
+| physics | weeks for cold atoms, otherwise minutes | no | Cold Atom Lab, or a sounding rocket |
+| other | days to weeks | yes | ISS, ISS National Lab |
+
+**Next ride:** the first bookable ride with the right destination, a return when needed, open slots and a handover date still ahead, preferring one before the lead's likely deadline (the end of its active grant, or about 18 months after its latest publication; none when that is less than 30 days away). Parabolic flights, drop towers and sounding rockets run as campaigns, so they have no ride.
+
+**Estimated total:** the marketplace fare rules with the engine's catalog constants: the ride's unit price (cold stowage for cell biology, a powered locker for tissue chips, a 1U box for crystals, otherwise a locker), the stay's listing price, return downmass at $40,000/kg for the unit's mass when needed, and the 12% platform fee. It is an estimate, not a quote.
+
+### Scoring (deterministic, 0-100, `score_parts`)
+
+- **intent, up to 35:** 15 for simulated microgravity (clinostat, random positioning machine, rotating wall vessel, hindlimb unloading), 10 for a flight context beyond the word microgravity (spaceflight, ISS, astronauts, parabolic flight and similar), 10 for flying before or an NSF–CASIS "ISS:" award.
+- **funding, up to 25:** the sum of active NIH and NSF awards on a log scale, 0 at $25k and 25 at $5M or more.
+- **recency, up to 15:** 15 when the latest evidence is under 6 months old, falling linearly to 0 at 36 months.
+- **fit, up to 25:** 25 with a real ride before the likely deadline, 12 with a ride after it, 6 with no ride, 18 for on-demand campaigns; 6 less for the class "other".
+
+Ties sort by the latest evidence date, then the id. `GET /api/scout/for-ride/:id` re-fits every lead whose platform reaches that ride (destination, return, dates) and re-scores fit for that one slot. Provider leads score demand (3 points per matching lab, up to 50), demand value (log scale, up to 30) and capacity (5 per ride in the next 6 months, up to 20; 10 for on-demand hosts).
+
+### Endpoints
+
+`GET /api/scout/summary`, `GET /api/scout/labs?class=&platform=&min_score=&status=&q=&limit=`, `GET /api/scout/labs/:id` (lead plus a prefilled PlanRequest that passes `/api/plan` validation), `GET /api/scout/for-ride/:rideId`, `GET /api/scout/providers`, `POST /api/scout/leads/:id/action` and `POST`/`GET /api/applications`. Shapes are in `SCOUT.md`.
+
+### Outreach and ethics
+
+- Drafts are templates that cite the lab's own evidence, the matched ride and the estimate, with the invite link `/app/?invite=<lead id>`, and are labelled "AI draft". With an OpenAI key the wording may be polished; the polished text is used only if every number, amount, year and link of the template survives, otherwise the template stays.
+- Nothing is sent automatically. The state machine in `data/cache/scout/state.json` is new → approved → sent → replied, with new or approved → rejected and reset → new. A person approves (optionally editing the subject and body), sends from their own mail and marks it sent. Rejected leads stay rejected until someone resets them.
+- Applications from the lab app are stored in `data/cache/applications/` with required name and institution, length limits, plain-text sanitising and an optional email checked for shape; the list endpoint masks email addresses.

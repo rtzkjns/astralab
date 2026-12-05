@@ -1,0 +1,48 @@
+{
+  "updated_at": "2026-12-05T08:20:00.000Z",
+  "sources": [
+    {
+      "id": "openalex",
+      "name": "OpenAlex works (mock)",
+      "url": "https://api.openalex.org/works",
+      "fetched_at": "2026-12-05T08:20:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "nih",
+      "name": "NIH RePORTER v2 (mock)",
+      "url": "https://api.reporter.nih.gov/",
+      "fetched_at": "2026-12-05T08:20:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "nsf",
+      "name": "NSF awards (mock)",
+      "url": "https://api.nsf.gov/services/v1/awards.json",
+      "fetched_at": "2026-12-05T08:20:00.000Z",
+      "sample": true
+    }
+  ],
+  "labs_found": 6,
+  "total_funding_usd": 2594098,
+  "by_class": {
+    "tissue-chips": 1,
+    "crystallization": 1,
+    "cell-biology": 2,
+    "fluids": 1,
+    "materials": 1
+  },
+  "by_platform": {
+    "iss": 3,
+    "orbital-return": 2,
+    "parabolic": 1
+  },
+  "providers": 4,
+  "pipeline": {
+    "new": 5,
+    "approved": 2,
+    "sent": 1,
+    "replied": 1,
+    "rejected": 1
+  }
+}

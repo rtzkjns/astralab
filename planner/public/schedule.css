@@ -174,3 +174,6 @@
 /* The pad line wraps unpredictably and leaves a leading "·"; give it its own line in ride lists. */
 .ride-list .meta > span:nth-child(3) { flex-basis: 100%; margin-top: 1px; }
 .ride-list .meta > span:nth-child(3)::before { content: none; }
+
+/* sidebar: lab app card */
+.sch-app { display: flex; flex-direction: column; gap: 12px; }

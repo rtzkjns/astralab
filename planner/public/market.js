@@ -230,9 +230,11 @@
   const NAV = [
     ['rides', 'index.html', 'Rides'],
     ['labs', 'labs.html', 'Labs in orbit'],
-    ['request', 'request.html', 'Request a ride'],
-    ['bookings', 'bookings.html', 'My bookings'],
-    ['host', 'host.html', 'For providers'],
+    ['request', 'request.html', 'Request'],
+    ['bookings', 'bookings.html', 'Bookings'],
+    ['host', 'host.html', 'Providers'],
+    ['scout', 'scout.html', 'Scout'],
+    ['app', '/app/', 'Lab app'],
   ];
   const SEARCH_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const DEMO_TEXT = 'Demo marketplace. Launches, weather and space weather are real. Slots, prices and bookings are illustrative, and the providers shown are not partners.';
@@ -325,6 +327,14 @@
     let top = document.getElementById('oa-top');
     if (!top) { top = document.createElement('div'); top.id = 'oa-top'; document.body.prepend(top); }
     top.innerHTML = topHTML(active);
+    // narrow screens scroll the nav sideways: bring the current page's link into view
+    const nav = top.querySelector('.site-nav');
+    const cur = nav && nav.querySelector('.is-active');
+    const showCurrent = () => {
+      if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 16);
+    };
+    showCurrent();
+    if (cur && document.fonts && document.fonts.ready) document.fonts.ready.then(showCurrent).catch(() => {});
     let foot = document.getElementById('oa-foot');
     if (!foot) { foot = document.createElement('div'); foot.id = 'oa-foot'; document.body.appendChild(foot); }
     foot.innerHTML = footHTML();

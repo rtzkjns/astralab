@@ -1,0 +1,324 @@
+{
+  "ride": {
+    "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+    "mission": "Starliner-1",
+    "vehicle": "Atlas V N22",
+    "provider": {
+      "name": "United Launch Alliance",
+      "country": "US",
+      "type": "Commercial"
+    },
+    "pad": {
+      "name": "Space Launch Complex 41",
+      "site": "Cape Canaveral SFS",
+      "city": "Cape Canaveral, Florida",
+      "country": "US",
+      "lat": 28.58341025,
+      "lon": -80.58303644
+    },
+    "net": "2027-01-14T00:00:00Z",
+    "net_precision": "Day",
+    "destination": {
+      "kind": "iss",
+      "label": "International Space Station",
+      "orbit": "ISS"
+    },
+    "returns": true,
+    "bookable": true,
+    "slots_left": 3,
+    "from_price_usd": 20000,
+    "tags": [
+      "returns",
+      "iss",
+      "crew"
+    ]
+  },
+  "leads": [
+    {
+      "id": "lab_mock1",
+      "kind": "lab",
+      "name": "Lab A (mock)",
+      "institution": "Example Medical Center",
+      "country": "US",
+      "experiment_class": "tissue-chips",
+      "summary": "Heart organ chips to model tissue ageing under simulated microgravity",
+      "evidence": [
+        {
+          "type": "grant",
+          "source": "NIH RePORTER",
+          "title": "Organ chips in microgravity (mock grant)",
+          "date": "2026-07-01",
+          "amount_usd": 1184098,
+          "url": "https://reporter.nih.gov/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": true,
+        "flew_before": false,
+        "funding_usd": 1184098,
+        "latest": "2026-07-01",
+        "papers": 2,
+        "grants": 1
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "37 °C incubation",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "iss",
+        "stay_id": "kibo",
+        "ride": {
+          "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+          "mission": "Starliner-1",
+          "vehicle": "Atlas V N22",
+          "provider": {
+            "name": "United Launch Alliance",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 41",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.58341025,
+            "lon": -80.58303644
+          },
+          "net": "2027-01-14T00:00:00Z",
+          "net_precision": "Day",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 3,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "crew"
+          ]
+        },
+        "est_total_usd": 310000,
+        "why": [
+          "Mock reason: the abstract mentions simulated microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 87,
+      "score_parts": {
+        "intent": 30,
+        "funding": 20,
+        "recency": 15,
+        "fit": 22
+      },
+      "outreach": {
+        "subject": "A flight for your tissue chips work (mock)",
+        "body": "Hello Lab A (mock),\n\nThis is a mock AI draft. We read your public work on heart organ chips to model tissue ageing under simulated microgravity and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock1"
+      },
+      "status": "new"
+    },
+    {
+      "id": "lab_mock2",
+      "kind": "lab",
+      "name": "Lab B (mock)",
+      "institution": "Example Institute of Technology",
+      "country": "US",
+      "experiment_class": "crystallization",
+      "summary": "Protein crystal growth for structure determination",
+      "evidence": [
+        {
+          "type": "award",
+          "source": "NSF awards",
+          "title": "ISS: Protein crystal growth (mock award)",
+          "date": "2025-09-01",
+          "amount_usd": 420000,
+          "url": "https://www.nsf.gov/awardsearch/"
+        },
+        {
+          "type": "paper",
+          "source": "OpenAlex",
+          "title": "Crystal quality in microgravity (mock paper)",
+          "date": "2026-03-12",
+          "amount_usd": null,
+          "url": "https://openalex.org/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": false,
+        "flew_before": true,
+        "funding_usd": 420000,
+        "latest": "2026-03-12",
+        "papers": 1,
+        "grants": 1
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "ambient",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "iss",
+        "stay_id": "destiny",
+        "ride": {
+          "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+          "mission": "Starliner-1",
+          "vehicle": "Atlas V N22",
+          "provider": {
+            "name": "United Launch Alliance",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 41",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.58341025,
+            "lon": -80.58303644
+          },
+          "net": "2027-01-14T00:00:00Z",
+          "net_precision": "Day",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 3,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "crew"
+          ]
+        },
+        "est_total_usd": 260000,
+        "why": [
+          "Mock reason: the abstract mentions microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 82,
+      "score_parts": {
+        "intent": 35,
+        "funding": 16,
+        "recency": 12,
+        "fit": 19
+      },
+      "outreach": {
+        "subject": "A flight for your crystallization work (mock)",
+        "body": "Hello Lab B (mock),\n\nThis is a mock AI draft. We read your public work on protein crystal growth for structure determination and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock2"
+      },
+      "status": "approved"
+    },
+    {
+      "id": "lab_mock5",
+      "kind": "lab",
+      "name": "Lab E (mock)",
+      "institution": "Example School of Medicine",
+      "country": "US",
+      "experiment_class": "cell-biology",
+      "summary": "Immune cell signalling in spaceflight",
+      "evidence": [
+        {
+          "type": "grant",
+          "source": "NIH RePORTER",
+          "title": "T-cell activation in spaceflight (mock grant)",
+          "date": "2026-04-01",
+          "amount_usd": 640000,
+          "url": "https://reporter.nih.gov/"
+        },
+        {
+          "type": "paper",
+          "source": "OpenAlex",
+          "title": "Simulated microgravity and T cells (mock paper)",
+          "date": "2026-02-02",
+          "amount_usd": null,
+          "url": "https://openalex.org/"
+        }
+      ],
+      "signals": {
+        "uses_simulated_microgravity": true,
+        "flew_before": false,
+        "funding_usd": 640000,
+        "latest": "2026-04-01",
+        "papers": 1,
+        "grants": 1
+      },
+      "needs": {
+        "microgravity": "weeks",
+        "return_required": true,
+        "temperature": "37 °C incubation",
+        "basis": "rules from the abstract"
+      },
+      "fit": {
+        "platform": "iss",
+        "stay_id": "lsg",
+        "ride": {
+          "id": "ll2-07e945c1-2ec6-4d29-a500-1afbe920440f",
+          "mission": "Starliner-1",
+          "vehicle": "Atlas V N22",
+          "provider": {
+            "name": "United Launch Alliance",
+            "country": "US",
+            "type": "Commercial"
+          },
+          "pad": {
+            "name": "Space Launch Complex 41",
+            "site": "Cape Canaveral SFS",
+            "city": "Cape Canaveral, Florida",
+            "country": "US",
+            "lat": 28.58341025,
+            "lon": -80.58303644
+          },
+          "net": "2027-01-14T00:00:00Z",
+          "net_precision": "Day",
+          "destination": {
+            "kind": "iss",
+            "label": "International Space Station",
+            "orbit": "ISS"
+          },
+          "returns": true,
+          "bookable": true,
+          "slots_left": 3,
+          "from_price_usd": 20000,
+          "tags": [
+            "returns",
+            "iss",
+            "crew"
+          ]
+        },
+        "est_total_usd": 295000,
+        "why": [
+          "Mock reason: the abstract mentions simulated microgravity.",
+          "Mock reason: a ride with slots leaves before the grant ends."
+        ]
+      },
+      "score": 79,
+      "score_parts": {
+        "intent": 30,
+        "funding": 18,
+        "recency": 13,
+        "fit": 18
+      },
+      "outreach": {
+        "subject": "A flight for your cell biology work (mock)",
+        "body": "Hello Lab E (mock),\n\nThis is a mock AI draft. We read your public work on immune cell signalling in spaceflight and found a ride that could carry it.\n\nOpen your invite to see the fit and the estimate.\n",
+        "label": "AI draft",
+        "invite_url": "/app/?invite=lab_mock5"
+      },
+      "status": "replied"
+    }
+  ]
+}

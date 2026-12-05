@@ -1,0 +1,30 @@
+{
+  "sample": true,
+  "note": "Sample invite shown because the Scout API is not live on this server yet. It is the example lead from SCOUT.md.",
+  "lead": {
+    "id": "lab_sample",
+    "kind": "lab",
+    "name": "Arun Sharma",
+    "institution": "Cedars-Sinai Medical Center",
+    "country": "US",
+    "experiment_class": "tissue-chips",
+    "summary": "Organ chips of heart and other tissues to model inflammaging in microgravity",
+    "evidence": [
+      { "type": "grant", "source": "NIH RePORTER", "title": "Organ chips to model inflammaging in microgravity", "date": "2026", "amount_usd": 1184098, "url": "https://reporter.nih.gov/" }
+    ],
+    "signals": { "uses_simulated_microgravity": true, "flew_before": false, "funding_usd": 1184098, "papers": 2, "grants": 1 },
+    "needs": { "microgravity": "weeks", "return_required": true, "temperature": "37 °C incubation", "basis": "rules from the abstract" },
+    "fit": { "platform": "iss", "stay_id": "kibo", "ride": null, "why": ["Weeks of microgravity with return points to an ISS stay", "Tissue chips need 37 °C incubation and a fast return to the lab"] },
+    "status": "approved"
+  },
+  "plan_request": {
+    "experiment": {
+      "title": "Organ chips to model inflammaging in microgravity",
+      "context": "Heart and other tissue chips cultured in microgravity to study inflammaging, compared with ground controls. Weeks of microgravity with return to the lab for analysis.",
+      "process": "Tissue chip culture at 37 °C",
+      "measurement": "Inflammation markers and tissue function against a matched ground control"
+    },
+    "materials": { "description": "Sealed organ chips with culture medium in a powered incubator", "mass_g": 2000, "hazard": "encapsulated", "temp_min_c": 30, "temp_max_c": 40 },
+    "needs": { "microgravity_min_s": 1209600, "return_required": true, "earliest_date": "2027-01-10", "deadline_date": "2027-09-30", "preferred_region": "any" }
+  }
+}

@@ -4,9 +4,13 @@ Rules for every coding agent (Claude Code, Codex, Cursor and others) and for peo
 
 ## Layout
 
-- `planner/`: the marketplace API and pages, the planning engine and the trip view. Specs: `planner/MARKET.md` (marketplace pages, API, design system) and `planner/CONTRACT.md` (planning engine). Data sources are explained in `planner/DATA_SOURCES.md`.
+- `planner/`: the marketplace API and pages, the planning engine, the trip view, Scout and the lab app. Specs: `planner/MARKET.md` (marketplace pages, API, design system), `planner/CONTRACT.md` (planning engine) and `planner/SCOUT.md` (Scout and the lab app). Data sources are explained in `planner/DATA_SOURCES.md`.
   - backend: `server.js`, `lib/` (marketplace routes in `lib/market/`), `test/`, `DATA_SOURCES.md`
-  - design system: `public/market.css`, `public/market.js`, `public/shell.html`
+  - design system: `public/market.css`, `public/market.js` (nav and chrome), `public/shell.html`
+  - Scout backend (reverse marketing on public data): `lib/scout/`, `lib/clients/` (lab applications), `test/scout.test.js`, `samples/scout_*.json`
+  - Scout console: `public/scout.html`, `public/scout.js`, `public/scout.css`, `public/mock/scout/`
+  - lab app (installable, phone first): `public/app/` (`index.html`, `app.css`, `main.js`, `manifest.webmanifest`, `sw.js`, `icons/`, `mock/`)
+  - cross-page links (nav, Scout links on rides and providers, the lab app card, the ops loop card on a booking): integration
   - rides: `public/index.html`, `public/schedule.js`, `public/schedule.css`, `public/ride.html`, `public/ride.js`
   - labs: `public/labs.html`, `public/labs.js`, `public/lab.html`, `public/lab.js`, `public/stays.css`
   - request, bookings, providers: `public/request.html`, `public/request.js`, `public/bookings.html`, `public/booking.html`, `public/booking.js`, `public/host.html`, `public/host.js`, `public/flow.css`

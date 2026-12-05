@@ -183,6 +183,8 @@
       '</div></section>' +
       '<section><div class="card"><h3>' + (r.bookable ? 'Not sure which unit?' : 'Need a ride like this?') + '</h3><p class="rd-note-p" style="margin-top:0">Describe the experiment and we match a ride, a lab and a way back' + (r.bookable ? ', this launch included.' : ' on a launch that has slots.') + '</p>' +
       '<div class="rd-actions"><a class="btn btn-primary btn-block" href="request.html?ride=' + encodeURIComponent(r.id) + '">Request a ride</a></div></div></section>' +
+      (r.bookable ? '<section><div class="card"><h3>Who should fly on this ride</h3><p class="rd-note-p" style="margin-top:0">Scout reads public NIH, NSF and OpenAlex records and ranks the labs whose work fits this slot. A person approves every offer.</p>' +
+        '<div class="rd-actions"><a class="btn btn-ghost btn-block" id="rd-scout" href="scout.html?tab=ride&amp;ride=' + encodeURIComponent(r.id) + '">See matching labs ›</a></div></div></section>' : '') +
       '<section><div class="card rd-illus"><h3>About these numbers</h3>' +
       '<p>The launch, its date, pad and status are real, from Launch Library 2. Launch weather comes from Open-Meteo and space weather from NOAA SWPC.</p>' +
       '<p>Slots, capacity, availability and prices are illustrative estimates for this demo. The provider is not a partner and has not offered this capacity.</p></div></section>';
