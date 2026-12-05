@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT } = require('./env');
 
-const DIR = path.join(ROOT, 'data', 'cache');
+const DIR = require('./env').DATA_DIR;
 const mem = new Map();
 const inflight = new Map();
 

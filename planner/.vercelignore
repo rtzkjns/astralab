@@ -1,0 +1,6 @@
+.env
+.env.*
+data/
+test/
+node_modules/
+*.log

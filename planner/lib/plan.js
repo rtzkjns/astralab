@@ -10,7 +10,7 @@ const { getSpaceWeather } = require('./sources/spaceweather');
 const { getUpcoming } = require('./sources/launches');
 const { getIss } = require('./sources/tle');
 
-const PLAN_DIR = path.join(ROOT, 'data', 'cache', 'plans');
+const PLAN_DIR = path.join(require('./env').DATA_DIR, 'plans');
 const STEPS = [
   ['parse', 'Reading your experiment'],
   ['space-weather', 'Reading space weather (NOAA SWPC)'],
@@ -107,18 +107,23 @@ function getPlan(id) {
 
 function newId() { let id; do { id = 'pl_' + crypto.randomBytes(4).toString('hex'); } while (plans.has(id)); return id; }
 
+const running = new Map();
+/** Waits until a started plan has finished (used on Vercel, where work after the response is frozen). */
+function waitPlan(id) { return running.get(id) || Promise.resolve(); }
+
 /** Starts a plan in the background. Returns the plan id. */
 function startPlan(request, opts = {}) {
   const plan_id = newId();
   const plan = { plan_id, status: 'running', created_at: new Date().toISOString(), steps: STEPS.map(([id, label]) => ({ id, label, status: 'pending', detail: null })), result: null, error: null };
   plans.set(plan_id, plan);
   save(plan);
-  runPlan(plan, request, opts).catch((err) => {
+  const job = runPlan(plan, request, opts).catch((err) => {
     plan.status = 'error';
     plan.error = `The plan could not be completed: ${ai.scrub(err && err.message)}`;
     for (const s of plan.steps) if (s.status === 'running') { s.status = 'error'; s.detail = plan.error; }
     save(plan);
-  });
+  }).finally(() => running.delete(plan_id));
+  running.set(plan_id, job);
   return plan_id;
 }
 
@@ -193,4 +198,4 @@ async function runPlan(plan, request, opts = {}) {
   return plan;
 }
 
-module.exports = { validateRequest, startPlan, runPlan, getPlan, STEPS, plans, PLAN_DIR };
+module.exports = { validateRequest, startPlan, runPlan, getPlan, waitPlan, STEPS, plans, PLAN_DIR };

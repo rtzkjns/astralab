@@ -1,0 +1,5 @@
+{
+  "name": "orbit-assay",
+  "private": true,
+  "description": "Orbit Assay marketplace and planner. Zero dependencies; run with node server.js."
+}

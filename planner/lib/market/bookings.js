@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const { ROOT } = require('../env');
 const { cleanText, isoDay, addDays } = require('./util');
 
-const DIR = path.join(ROOT, 'data', 'cache', 'bookings');
+const DIR = path.join(require('../env').DATA_DIR, 'bookings');
 const ID_RE = /^bk_[a-f0-9]{6}$/;
 const ORDER = ['requested', 'confirmed', 'handover', 'launched', 'in_orbit', 'returning', 'delivered'];
 const STATUS_LABEL = {

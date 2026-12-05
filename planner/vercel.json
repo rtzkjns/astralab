@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": { "maxDuration": 60, "includeFiles": "samples/**" }
+  },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index.js" }]
+}

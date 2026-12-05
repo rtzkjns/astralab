@@ -92,6 +92,7 @@ async function handleApi(req, res, pathname, url) {
     const v = plan.validateRequest(body);
     if (v.error) return fail(res, 400, v.error, req);
     const plan_id = plan.startPlan(v.value);
+    if (process.env.VERCEL) await plan.waitPlan(plan_id);
     return sendJson(res, 202, { plan_id }, req);
   }
   const pm = pathname.match(/^\/api\/plan\/([^/]+)$/);

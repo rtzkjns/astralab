@@ -6,7 +6,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { ROOT } = require('../env');
 
-let DIR = path.join(ROOT, 'data', 'cache', 'applications');
+let DIR = path.join(require('../env').DATA_DIR, 'applications');
 const ID_RE = /^app_[a-f0-9]{10}$/;
 const LEAD_RE = /^lab_[a-f0-9]{10}$/;
 const EMAIL_RE = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,180}\.[A-Za-z]{2,24}$/;

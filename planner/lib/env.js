@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
+// Writable data (caches, plans, bookings). Vercel only allows writes under /tmp.
+const DATA_DIR = process.env.OA_DATA_DIR || (process.env.VERCEL ? '/tmp/oa-data' : path.join(ROOT, 'data', 'cache'));
 let loaded = false;
 
 function loadEnv(file = path.join(ROOT, '.env')) {
@@ -38,4 +40,4 @@ function config() {
 // The key is only read here, at call time, and never stored on shared objects.
 function apiKey() { loadEnv(); return (process.env.OPENAI_API_KEY || '').trim(); }
 
-module.exports = { loadEnv, config, apiKey, ROOT };
+module.exports = { loadEnv, config, apiKey, ROOT, DATA_DIR };

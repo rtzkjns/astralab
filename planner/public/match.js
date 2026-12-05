@@ -285,6 +285,28 @@
     if (scroll) big.scrollIntoView({ behavior: scroll === 'jump' ? 'auto' : 'smooth', block: 'start' });
   }
 
+  // ---------- the model's analysis of this option and of the request ----------
+  function listHTML(v) { const a = Array.isArray(v) ? v : (v ? [v] : []); return a.filter(Boolean).map((x) => '<li>' + esc(x) + '</li>').join(''); }
+  function aiHTML(o) {
+    const a = o.ai || {};
+    const R = S.result || {};
+    const on = !!(R.ai && R.ai.enabled);
+    const model = String((R.ai && R.ai.model) || '').replace(/-\d{4}-\d{2}-\d{2}$/, '');
+    const assumed = ((R.spec && R.spec.assumptions) || []).map((x) => String(x).replace(/^AI note:\s*/, '')).slice(0, 7);
+    if (!a.headline && !a.why && !assumed.length) return '';
+    const risks = listHTML(a.risks);
+    const verify = listHTML(a.verify);
+    return '<div class="panel ai-panel">' +
+      '<div class="ai-col"><div class="card-h"><h2>Why this option</h2><span class="ai-by">' + esc(on ? 'Analysis by ' + model + ' from the engine’s numbers' : 'Template text, no AI key set') + '</span></div>' +
+        (a.headline ? '<p class="ai-head">' + esc(a.headline) + '</p>' : '') +
+        (a.why ? '<p class="ai-why">' + esc(a.why) + '</p>' : '') +
+        (risks ? '<h3>Risks</h3><ul>' + risks + '</ul>' : '') +
+        (verify ? '<h3>Check before booking</h3><ul>' + verify + '</ul>' : '') +
+      '</div>' +
+      (assumed.length ? '<div class="ai-col"><div class="card-h"><h2>What we understood from your request</h2></div><ul class="ai-assume">' + assumed.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') +
+    '</div>';
+  }
+
   // ---------- big view ----------
   function bigHTML(o, m) {
     const l = o.launch || {};
@@ -311,6 +333,7 @@
       '<div class="hero-body"><dl class="specs">' + specsHTML(o, m) + '</dl>' +
         '<figure class="fig">' + vehicleSVG(o, lay) + '<figcaption><span class="lg"><i class="sw you"></i>Your experiment</span><span class="lg"><i class="sw bk"></i>Booked</span><span class="lg"><i class="sw op"></i>Open</span><span class="note">Slot layout is illustrative.</span></figcaption></figure></div>' +
       '</div>' +
+      aiHTML(o) +
       '<div class="row-3">' +
         '<div class="panel card map"><div class="card-h"><h2>Route</h2></div>' + mapHTML(o, m) + '</div>' +
         '<div class="panel card"><div class="card-h"><h2>Trip timeline</h2></div>' + timelineHTML(o, m) + '</div>' +

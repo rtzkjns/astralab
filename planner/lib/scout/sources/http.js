@@ -7,7 +7,7 @@ const path = require('node:path');
 const { ROOT, config } = require('../../env');
 
 const UA = 'orbit-assay-scout (hackathon demo)';
-const DIR = path.join(ROOT, 'data', 'cache', 'scout');
+const DIR = path.join(require('../../env').DATA_DIR, 'scout');
 const SAMPLE_DIR = path.join(ROOT, 'samples');
 const TTL_MS = 12 * 3600e3;
 const TIMEOUT_MS = 15000;

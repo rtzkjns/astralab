@@ -219,3 +219,15 @@ textarea { height: 112px; padding: 10px 52px 10px 12px; resize: vertical; line-h
   .steps a, .steps span { padding: 5px 9px; }
 }
 .tbl .basis { display: block; font-size: 11px; color: var(--mute); font-weight: 400; }
+
+/* the model's analysis */
+.ai-panel { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; padding: 16px 18px 18px; margin-top: 12px; }
+.ai-panel h2 { font-size: 15px; font-weight: 600; margin: 0; }
+.ai-panel h3 { font-size: 13px; font-weight: 600; margin: 14px 0 4px; color: #111; }
+.ai-by { font-size: 12px; color: #666; }
+.ai-head { font-weight: 600; margin: 2px 0 6px; color: #111; }
+.ai-why { margin: 0; color: #333; line-height: 1.55; }
+.ai-panel ul { margin: 0; padding-left: 18px; color: #333; line-height: 1.5; font-size: 14px; }
+.ai-assume li { margin-bottom: 5px; }
+.ai-panel + .row-3 { margin-top: 12px; }
+@media (max-width: 760px) { .ai-panel { grid-template-columns: 1fr; gap: 16px; } }
