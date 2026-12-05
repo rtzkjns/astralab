@@ -12,7 +12,20 @@
     "page-builder": "claude-sonnet-5-5",
     "page-evaluator": "claude-sonnet-5-5",
     "brief-reviewer": "claude-haiku-5-5",
-    "release-manager": "claude-haiku-5-5"
+    "release-manager": "claude-haiku-5-5",
+    "trajectory-analyst": "claude-haiku-5-5",
+    "environment-analyst": "claude-haiku-5-5",
+    "cost-analyst": "claude-haiku-5-5",
+    "qualification-engineer": "claude-haiku-5-5",
+    "flight-reviewer": "claude-sonnet-5-5",
+    "flight-decision-writer": "claude-haiku-5-5",
+    "market-analyst": "claude-sonnet-5-5",
+    "rfs-matcher": "claude-haiku-5-5",
+    "yc-partner": "claude-sonnet-5-5",
+    "seed-investor": "claude-sonnet-5-5",
+    "hackathon-judge": "claude-sonnet-5-5",
+    "market-critic": "claude-sonnet-5-5",
+    "improvement-planner": "claude-sonnet-5-5"
   },
   "deploy": {
     "command": "npx --yes vercel@latest deploy --prod --yes --scope rtzkjns-projects"

@@ -1,0 +1,11 @@
+{
+  "name": "space-factory",
+  "version": "0.1.0",
+  "description": "Software factory for space, hardware and robotics startups: flight physics, spacecraft data and APIs, Earth and telemetry UI, hardware qualification, robotic operations, demand scouting, market research and investor-style reviews, plus loop engineering to run them as checked agent loops. Built from Orbit Assay.",
+  "author": {
+    "name": "Orbit Assay team"
+  },
+  "homepage": "https://github.com/rtzkjns/orbit-assay/tree/main/plugins/space-factory",
+  "repository": "https://github.com/rtzkjns/orbit-assay",
+  "keywords": ["space", "aerospace", "hardware", "robotics", "orbital-mechanics", "telemetry", "three.js", "market-research", "agents", "loop-engineering"]
+}

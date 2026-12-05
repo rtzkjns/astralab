@@ -1,0 +1,19 @@
+{
+  "name": "orbit-assay",
+  "owner": {
+    "name": "Orbit Assay team"
+  },
+  "metadata": {
+    "description": "Claude Code plugins from Orbit Assay, a marketplace for experiments in space."
+  },
+  "plugins": [
+    {
+      "name": "space-factory",
+      "source": "./plugins/space-factory",
+      "description": "Skills, agents and loop pipelines for space, hardware and robotics startups: trajectories, spacecraft tracking, cabin environment, cost by order size, Earth and telemetry UI, space data APIs, qualification, robotic ops, demand scouting, market research and partner-style reviews.",
+      "version": "0.1.0",
+      "category": "development",
+      "keywords": ["space", "hardware", "robotics", "agents", "loop-engineering"]
+    }
+  ]
+}

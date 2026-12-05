@@ -4,15 +4,22 @@ import path from 'node:path';
 import { LOOPS, readText, stripFrontmatter } from './util.mjs';
 
 export const roleDoc = (role) => stripFrontmatter(readText(path.join(LOOPS, 'agents', `${role}.md`), `You are the ${role}.`));
-// loop skills first, then the repo's shared skills in .claude/skills (space, hardware, demand and review skills)
-export const skillDoc = (name) => stripFrontmatter(readText(path.join(LOOPS, 'skills', name, 'SKILL.md'), '') || readText(path.join(LOOPS, '..', '.claude', 'skills', name, 'SKILL.md'), ''));
+// loop skills first, then the space-factory plugin's skills (space, hardware, robotics, UI, data, demand,
+// market and review skills); .claude/skills in the repo is a link to the same folder
+export const skillDoc = (name) => stripFrontmatter(readText(path.join(LOOPS, 'skills', name, 'SKILL.md'), '') || readText(path.join(LOOPS, '..', 'plugins', 'space-factory', 'skills', name, 'SKILL.md'), ''));
 export const expandCmd = (cmd) => cmd.replaceAll('$LOOPS', LOOPS);
 
 const list = (items, fallback = '- none') => (items && items.length ? items.map((x) => `- ${x}`).join('\n') : fallback);
 
 export function composePrompt({ card, upstream = [], decisions = [], diff = '', target = null }) {
   const parts = [];
-  parts.push([
+  if (card.intro) parts.push([
+    `# ${card.intro.title || 'You are one agent in an Orbit Assay loop'}`,
+    ...(card.intro.lines || []),
+    'Your working directory is your own git worktree of the run\'s workspace. Everything the upstream agents produced is already in it. `booking.json` holds the input of this run, and `context/` holds read-only copies of the repo files you may need.',
+    'Work autonomously. Do not ask the user anything in chat: questions go into your report, where the human answers them.',
+  ].join('\n'));
+  else parts.push([
     '# You are one agent in an Orbit Assay booking loop',
     'Orbit Assay is a marketplace where labs book space on flights run by space flight providers. When a booking comes in, several independent agents do the work around it together. Each works in its own loop: do the work, get checked by machines and by an independent evaluator, fix, repeat. Other agents run in parallel on other cards; you own only this card.',
     'Your working directory is your own git worktree of the booking workspace. Everything the upstream agents produced is already in it, and `booking.json` holds the booking: the lab, the flight provider, the experiment and the flight option the lab picked.',

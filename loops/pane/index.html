@@ -143,7 +143,7 @@ svg { display: block; width: 100%; height: 100%; }
   const MODEL = (m) => (/haiku/.test(m) ? 'Haiku' : /sonnet/.test(m) ? 'Sonnet' : /opus/.test(m) ? 'Opus' : m || '');
   const COLOR = { waiting: '#566078', ready: '#d6b47c', running: '#a4b8ff', verifying: '#a4b8ff', done: '#93d3a8', failed: '#ff6b6b' };
   const STATUS = { waiting: 'waiting', ready: 'ready', running: 'working', verifying: 'checking', done: 'done', failed: 'failed' };
-  const WHO = { lab: 'Lab', provider: 'Provider', ops: 'Ops' };
+  const WHO = { lab: 'Lab', provider: 'Provider', ops: 'Ops', founders: 'Founders' };
   let state = null;
   let selected = qs.get('card');
   let inboxSig = '';

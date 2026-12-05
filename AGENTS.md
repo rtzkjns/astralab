@@ -20,10 +20,11 @@ Rules for every coding agent (Claude Code, Codex, Cursor and others) and for peo
 - `landing/`: scroll-driven landing page
 - `minimal/`: landing story with only wide shots after liftoff
 - `mission/`: client mission dashboard
-- `.claude/agents/`: one role agent per area, plus an integrator and `lab-scout` (finds labs that will need a flight and drafts outreach; drafts only)
-- `.claude/skills/`: skills any agent or loop card can load. Space and hardware: `trajectory-check`, `flight-cost-model`, `cabin-environment`, `position-tracking`, `hardware-qualification`, `robotic-ops`. Demand: `lab-demand-scout`. Reviews: `yc-office-hours`, `rfs-match`, `hackathon-judge`, `investor-diligence`, `improvement-plan`
+- `.claude/agents/`: one role agent per area, plus an integrator and `lab-scout` (a link into the plugin; drafts outreach only)
+- `.claude/skills/`: a link to `plugins/space-factory/skills/`, so every session in this repo loads those skills
+- `plugins/space-factory/`: the space factory, a Claude Code plugin for space, hardware and robotics startups (install: `/plugin install space-factory --marketplace rtzkjns/orbit-assay`). Skills: space UI and data (`earth-globe`, `telemetry-values`, `space-data-apis`, `spacecraft-lookup`), flight (`trajectory-check`, `cabin-environment`, `flight-cost-model`, `position-tracking`), hardware and robotics (`hardware-qualification`, `robotic-ops`), demand (`lab-demand-scout`), market and reviews (`space-market-research` with the December 2026 research, `yc-office-hours`, `rfs-match`, `investor-diligence`, `hackathon-judge`, `improvement-plan`), the factory (`loop-engineering`, `space-factory`). Agents in `agents/`. Marketplace manifest: `.claude-plugin/marketplace.json`
 - `factory/`: the multi-agent script that built the planner
-- `loops/`: loop engineering for the marketplace. Every booking runs through a loop of agents with checks, evaluators and lab, provider and ops gates; see `loops/README.md`
+- `loops/`: loop engineering for the marketplace. Every booking runs through a loop of agents with checks, evaluators and lab, provider and ops gates; `flight-review` checks a flight against a payload and `idea-review` runs the market research and reviews; see `loops/README.md`
 
 Work inside your area. If you need a change in someone else's area, keep it small and say so in the commit message.
 

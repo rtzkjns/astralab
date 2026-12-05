@@ -92,13 +92,42 @@ The sample booking `bookings/OA-0418.json` is option `opt_3` from the planner's 
 - `checks/`: the verifiers; `hooks/`: the scope guard; `pane/`: the control pane
 - `runs/` (not in git): one folder per run with `board.json`, `inbox.json`, `ledger.jsonl`, `workspace/` (its own git repo, one merge per card) and `cards/<id>/` (prompts, transcripts, check output)
 
-## Shared skills
+## Space factory skills
 
-A card's `skills` list can name any skill in `.claude/skills/` as well as those in `loops/skills/`. The space and hardware skills (`trajectory-check`, `flight-cost-model`, `cabin-environment`, `position-tracking`, `hardware-qualification`, `robotic-ops`), the demand scout and the review skills are there for the next loops. The booking loop does not use them yet.
+A card's `skills` list can name any skill in `loops/skills/` or in the space-factory plugin (`plugins/space-factory/skills/`; `.claude/skills` in the repo points there): space UI and data, flight physics and operations, hardware and robotics, demand, market research and reviews. The plugin packages these skills, its agents and these loops for other space, hardware and robotics startups; see `plugins/space-factory/README.md`.
 
-## More loops on the same engine
+## Two more loops on the same engine
 
-A new loop is a pipeline file, a few roles and the checks that define done. The next two:
+A pipeline can set `intro` (what its agents are part of) and `context` (repo files copied read-only into the workspace as `context/`).
+
+**Flight review** (`pipelines/flight-review.json`): is the flight a lab picked right for its payload? It takes a booking file, like the booking loop.
+
+```sh
+node loops/bin/loops.mjs start loops/bookings/OA-0418.json --pipeline flight-review --serve
+```
+
+| Card | Role | Skills | Checked by |
+|---|---|---|---|
+| `trajectory` | trajectory-analyst | trajectory-check | `checks/trajectory.mjs`: period, speed, orbit count, launch azimuth, J2 nodal regression, sun-synchronous flag, ground-track shift, deorbit range |
+| `environment` | environment-analyst | cabin-environment | `checks/environment.mjs`: sourced phases, worst cases not below the planner's metrics, margins against the sample's limits, `within_limits` |
+| `quote` | cost-analyst | flight-cost-model | `checks/quote.mjs`: 12 % fee, 20/60/20 payments, per-sample arithmetic, totals that grow and per-sample prices that do not, budget flag, closeness to the planner's estimate |
+| `qualify` | qualification-engineer | hardware-qualification, robotic-ops | `checks/sections.mjs` |
+| `review` | flight-reviewer, evaluates `environment` | cabin-environment | sends the envelope back with fixes |
+| `decision` | flight-decision-writer | honesty | `checks/sections.mjs`, then the lab's gate: fly on it or find another flight |
+
+**Idea review** (`pipelines/idea-review.json`): the market research and the review skills as a loop, ending in a plan the founders pick from.
+
+```sh
+node loops/bin/loops.mjs start loops/inputs/idea-orbit-assay.json --pipeline idea-review --serve
+```
+
+`market` (space-market-research, at least 8 sources) runs next to `rfs` and `judge`; `office-hours` and `diligence` build on the market research; `critic` evaluates the market research and sends it back when a number has no source; `plan` (improvement-plan) waits for all of them, and the founders' gate closes the run. Every output is checked by `checks/sections.mjs` for required sections, word limits and sources.
+
+Neither loop has a `--mock` script yet; they run with real agents. The checks were tested on correct and deliberately broken outputs.
+
+## More loops to come
+
+The next two:
 
 - **Listing loop** for the supply side: a provider lists a flight; agents verify the vehicle data, compute the environment it offers and publish the listing for labs to book.
 - **Rematch loop** when a flight slips: agents rerun the planner for every affected booking and offer each lab the next-best slot to approve.

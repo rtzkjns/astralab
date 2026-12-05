@@ -16,7 +16,7 @@ Any position we show must be reproducible: the same elements and the same time g
 
 ## Position at time t
 
-1. Propagate with SGP4 (the `satellite.js` npm package, or Python `sgp4`) from the latest elements to t.
+1. Propagate with SGP4 (the `satellite.js` npm package, or Python `sgp4`) from the latest elements to t. The spacecraft-lookup skill covers identifying the object, deriving its orbit, height, speed, sunlight and passes, and the independent rechecks.
 2. Convert TEME to Earth-fixed coordinates, then to geodetic latitude, longitude and altitude.
 3. Report `{ t, lat, lon, alt_km, source: "celestrak:<epoch>", age_h }`, where `age_h` is t minus the element epoch.
 

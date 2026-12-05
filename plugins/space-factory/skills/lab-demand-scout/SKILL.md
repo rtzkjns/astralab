@@ -10,6 +10,8 @@ Labs rarely search for a flight on the day they are ready to fly. The scout noti
 
 The scout drafts. A person reviews and sends. Never send anything yourself.
 
+In Orbit Assay this skill is built into the product as Scout (`planner/lib/scout/`, spec `planner/SCOUT.md`, console `public/scout.html`): it reads NIH RePORTER, NSF awards and OpenAlex, scores leads 0 to 100 and drafts offers a person approves. Use its API (`GET /api/scout/labs`, `GET /api/scout/for-ride/:id`) before deriving anything again. The method below is how to build the same in another product.
+
 ## 1. Collect signals
 
 Strongest first. Every signal needs a source you can cite: a URL, or an internal record path.

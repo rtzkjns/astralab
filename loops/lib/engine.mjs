@@ -21,13 +21,13 @@ export function plan(bookingPath, { pipeline = 'booking', mock = false } = {}) {
   if (!booking) throw new Error(`cannot read booking ${bookingPath}`);
   const pipe = readJSON(path.join(LOOPS, 'pipelines', `${pipeline}.json`), null);
   if (!pipe) throw new Error(`unknown pipeline ${pipeline}`);
-  const id = newRunId(booking.booking_id || 'run');
+  const id = newRunId(booking.booking_id || booking.id || 'run');
   const p = runPaths(id);
-  initWorkspace(p.workspace, { templateDir: pipe.template ? path.join(REPO, pipe.template) : null, booking, symlink: pipe.symlink || [] });
+  initWorkspace(p.workspace, { templateDir: pipe.template ? path.join(REPO, pipe.template) : null, booking, symlink: pipe.symlink || [], context: pipe.context || [] });
   const cards = pipe.cards.map((c) => {
     const fm = frontmatter(readText(path.join(LOOPS, 'agents', `${c.role}.md`)));
     return {
-      kind: 'build', depends_on: [], scope: [], checks: [], inputs: [], outputs: [], acceptance: [], skills: [], ...c,
+      kind: 'build', depends_on: [], scope: [], checks: [], inputs: [], outputs: [], acceptance: [], skills: [], intro: pipe.intro || null, ...c,
       model: c.model || (CONFIG.models && CONFIG.models[c.role]) || fm.model || (CONFIG.models && CONFIG.models.default) || 'claude-sonnet-5-5',
       tools: c.tools || (fm.tools ? fm.tools.split(',').map((t) => t.trim()).filter(Boolean) : ['Read', 'Write', 'Edit']),
       status: 'waiting', iter: 0, rounds: 0, feedback: [], events: [], cost: 0, turns: 0,
@@ -42,7 +42,8 @@ export function plan(bookingPath, { pipeline = 'booking', mock = false } = {}) {
   writeJSON(path.join(p.dir, 'agent-settings.json'), {
     hooks: { PreToolUse: [{ matcher: 'Write|Edit|MultiEdit|NotebookEdit', hooks: [{ type: 'command', command: `node "${path.join(LOOPS, 'hooks', 'scope-guard.mjs')}"` }] }] },
   });
-  ledger(id, 'plan', `Planned ${cards.length} agents from the ${pipeline} loop for booking ${booking.booking_id}`, { cite: [path.relative(REPO, path.resolve(bookingPath))] });
+  const subject = booking.booking_id ? `booking ${booking.booking_id}` : (booking.id || path.basename(bookingPath));
+  ledger(id, 'plan', `Planned ${cards.length} agents from the ${pipeline} loop for ${subject}`, { cite: [path.relative(REPO, path.resolve(bookingPath))] });
   return id;
 }
 

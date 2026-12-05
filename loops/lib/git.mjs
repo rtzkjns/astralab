@@ -3,7 +3,7 @@
 // always start from the upstream agents' output and parallel agents never share files.
 import fs from 'node:fs';
 import path from 'node:path';
-import { sh, copyDir, writeJSON, RUNS } from './util.mjs';
+import { sh, copyDir, writeJSON, RUNS, REPO } from './util.mjs';
 
 // Git never walks up out of a run: the ceiling stops it at loops/runs, so a missing .git can never
 // make a command land on the shared repo around it.
@@ -12,7 +12,7 @@ const git = (cwd, ...args) => {
   return sh('git', args, { cwd, env: { ...process.env, GIT_CEILING_DIRECTORIES: RUNS } });
 };
 
-export function initWorkspace(ws, { templateDir, booking, symlink = ['assets', 'vendor'] }) {
+export function initWorkspace(ws, { templateDir, booking, symlink = ['assets', 'vendor'], context = [] }) {
   fs.mkdirSync(ws, { recursive: true });
   git(ws, 'init', '-q', '-b', 'main');
   if (!fs.existsSync(path.join(ws, '.git'))) throw new Error(`git init failed in ${ws}`);
@@ -20,6 +20,13 @@ export function initWorkspace(ws, { templateDir, booking, symlink = ['assets', '
   git(ws, 'config', 'user.email', 'loops@localhost');
   git(ws, 'config', 'commit.gpgsign', 'false');
   if (templateDir) copyDir(templateDir, path.join(ws, 'site'), { symlink });
+  // read-only context for the agents: repo files copied into context/, because agents only see their worktree
+  for (const rel of context) {
+    const src = path.resolve(REPO, rel);
+    if (!src.startsWith(REPO + path.sep) || !fs.existsSync(src) || !fs.statSync(src).isFile()) continue;
+    fs.mkdirSync(path.dirname(path.join(ws, 'context', rel)), { recursive: true });
+    fs.copyFileSync(src, path.join(ws, 'context', rel));
+  }
   writeJSON(path.join(ws, 'booking.json'), booking);
   fs.writeFileSync(path.join(ws, '.gitignore'), 'node_modules/\n.DS_Store\n');
   git(ws, 'add', '-A');

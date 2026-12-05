@@ -1,0 +1,18 @@
+{
+  "id": "IDEA-OA",
+  "idea": {
+    "name": "Orbit Assay",
+    "one_line": "A marketplace where labs book experiment slots on real flights (rides) and capacity in space labs (stays), with agent loops doing the work around each booking.",
+    "who_pays": "Labs pay per booking from grants or R&D budgets; the marketplace keeps a 12 % fee. Providers get demand and filled slots.",
+    "rfs": "Startups in a World of Abundant Space Access",
+    "stage": "Hackathon build on 5 December 2026. No paying users, user interviews, deposits or provider agreements yet.",
+    "repo": "https://github.com/rtzkjns/orbit-assay",
+    "evidence": [
+      "The planner ranks flight platforms for an experiment with 14 checks on real data: Launch Library 2, NOAA SWPC, Open-Meteo and CelesTrak (planner/DATA_SOURCES.md).",
+      "The marketplace lists real upcoming launches as rides; slots, prices and capacity are illustrative and labelled so (planner/MARKET.md).",
+      "Scout reads NIH RePORTER, NSF awards and OpenAlex to find labs that already need a flight and drafts offers a person approves (planner/SCOUT.md).",
+      "The booking loop runs 8 agents with machine checks, evaluators and lab, provider and ops gates; one real run on booking OA-0418 produced a live mission page (loops/README.md).",
+      "The space-factory plugin packages the skills and loops for other space, hardware and robotics startups (plugins/space-factory)."
+    ]
+  }
+}

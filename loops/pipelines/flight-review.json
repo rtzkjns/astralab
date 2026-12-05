@@ -1,0 +1,123 @@
+{
+  "name": "flight-review",
+  "title": "Flight review loop: is this flight right for this payload",
+  "intro": {
+    "title": "You are one agent in an Orbit Assay flight review loop",
+    "lines": [
+      "Orbit Assay is a marketplace where labs book space on flights run by space flight providers. Before a lab commits, this loop checks the flight it picked against its payload: the trajectory, the environment inside the spacecraft, the price by order size and whether the hardware is ready. Then an independent reviewer and the lab decide.",
+      "Other agents work in parallel on other cards; you own only yours. Checks recompute every number you write, so compute with node and never guess or copy."
+    ]
+  },
+  "cards": [
+    {
+      "id": "trajectory",
+      "role": "trajectory-analyst",
+      "title": "Check and predict the trajectory",
+      "skills": ["handoff", "trajectory-check", "honesty"],
+      "inputs": ["booking.json"],
+      "outputs": ["out/trajectory.json"],
+      "scope": ["out/trajectory.json"],
+      "acceptance": [
+        "altitude and inclination are the ones in booking.json option.profile",
+        "period, velocity, orbit count, launch azimuth, ground-track shift and nodal regression are computed with node and each is rechecked a second way in checks[]",
+        "deorbit delta-v and the landing site are stated with their assumptions"
+      ],
+      "checks": ["node $LOOPS/checks/trajectory.mjs"]
+    },
+    {
+      "id": "environment",
+      "role": "environment-analyst",
+      "title": "Model the environment inside the spacecraft by phase",
+      "skills": ["handoff", "cabin-environment", "honesty"],
+      "inputs": ["booking.json"],
+      "outputs": ["out/environment.json"],
+      "scope": ["out/environment.json"],
+      "acceptance": [
+        "every phase from handover to the lab has temperature, acceleration and vibration, each with a source",
+        "worst cases are not lower than the planner's own metrics in booking.json option.metrics",
+        "margins against spec.sample for radiation_mgy, accel_g, vibration_grms, temp_max_c and temp_min_c: limit minus worst for upper limits, worst minus limit for temp_min_c",
+        "a negative margin sets within_limits to false and asks the lab a blocking question",
+        "telemetry fields with units, rates and yellow and red thresholds"
+      ],
+      "checks": ["node $LOOPS/checks/environment.mjs"]
+    },
+    {
+      "id": "quote",
+      "role": "cost-analyst",
+      "title": "Price the flight by order size",
+      "skills": ["handoff", "flight-cost-model", "honesty"],
+      "inputs": ["booking.json"],
+      "outputs": ["out/quote.json"],
+      "scope": ["out/quote.json"],
+      "acceptance": [
+        "rows for at least four order sizes; each size starts with its number of samples, and total is what the lab pays, the 12 % fee included",
+        "totals never fall and the price per sample never rises as the order grows; batch discounts are labelled as policy",
+        "over_budget compares the one-sample total with spec.budget_usd",
+        "everything is labelled an estimate and cites its basis"
+      ],
+      "checks": ["node $LOOPS/checks/quote.mjs"]
+    },
+    {
+      "id": "qualify",
+      "role": "qualification-engineer",
+      "title": "Plan what proves the hardware is ready",
+      "depends_on": ["environment"],
+      "skills": ["handoff", "hardware-qualification", "robotic-ops"],
+      "inputs": ["booking.json", "out/environment.json"],
+      "outputs": ["out/qualification.md"],
+      "scope": ["out/qualification.md"],
+      "acceptance": [
+        "test levels come from out/environment.json with the margins the skill gives",
+        "every requirement can pass or fail a named test",
+        "the cartridge's autonomous steps (heating, run, cooling) have interlocks and a safe state"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/qualification.md --max-words 1200 \"Verification matrix\" \"Test levels\" \"Interfaces\" \"Failure modes\" \"Autonomous operation\" \"Open items\""]
+    },
+    {
+      "id": "review",
+      "role": "flight-reviewer",
+      "kind": "evaluate",
+      "target": "environment",
+      "maxRounds": 2,
+      "title": "Review the environment model as the lab's engineer would",
+      "depends_on": ["environment", "trajectory"],
+      "skills": ["cabin-environment", "honesty"],
+      "inputs": ["out/environment.json", "out/trajectory.json", "booking.json"],
+      "outputs": [],
+      "scope": [],
+      "acceptance": [
+        "no worst case is understated against the planner's metrics or the trajectory",
+        "every source is a real input file or a stated platform constant, never invented",
+        "nothing promises the sample more than the flight can keep"
+      ]
+    },
+    {
+      "id": "decision",
+      "role": "flight-decision-writer",
+      "title": "Write the go or no-go for the lab",
+      "depends_on": ["trajectory", "review", "quote", "qualify"],
+      "skills": ["handoff", "honesty"],
+      "inputs": ["out/trajectory.json", "out/environment.json", "out/quote.json", "out/qualification.md", ".loops/review/report.json"],
+      "outputs": ["out/flight-review.md"],
+      "scope": ["out/flight-review.md"],
+      "acceptance": [
+        "the first section gives the recommendation: fly, fly with changes, or do not fly",
+        "every number cites the file it comes from",
+        "what is estimated, simulated or still open is said plainly"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/flight-review.md --max-words 700 \"Recommendation\" \"Trajectory\" \"Environment\" \"Cost\" \"Readiness\" \"Open questions\""],
+      "gates_after": [
+        {
+          "id": "lab-decides-flight",
+          "who": "lab",
+          "title": "Lab: fly on this option?",
+          "body": "The flight review: trajectory, environment, cost and readiness, with the reviewer's verdict.",
+          "cite": ["out/flight-review.md", "out/quote.json"],
+          "approveLabel": "Fly on it",
+          "rejectLabel": "Find another flight",
+          "onReject": "finish"
+        }
+      ]
+    }
+  ]
+}

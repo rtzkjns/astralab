@@ -1,0 +1,146 @@
+{
+  "name": "idea-review",
+  "title": "Idea review loop: market research and partner reviews to an improvement plan",
+  "intro": {
+    "title": "You are one agent in an idea review loop",
+    "lines": [
+      "This loop pressure-tests a startup idea the way a YC partner, a seed investor and hackathon judges would, on top of real market research, and ends with a ranked plan the founders pick from.",
+      "`booking.json` describes the idea and its evidence. `context/` holds the product's own docs and the latest market research. Judge only what the evidence shows; write \"no evidence yet\" where there is none. Other agents work in parallel on other cards; you own only yours."
+    ]
+  },
+  "context": [
+    "README.md",
+    "AGENTS.md",
+    "planner/MARKET.md",
+    "planner/SCOUT.md",
+    "planner/DATA_SOURCES.md",
+    "loops/README.md",
+    "plugins/space-factory/README.md",
+    "plugins/space-factory/skills/space-market-research/orbit-assay-2026-12.md"
+  ],
+  "cards": [
+    {
+      "id": "market",
+      "role": "market-analyst",
+      "title": "Research the market, its bottlenecks and how the idea compares",
+      "skills": ["handoff", "space-market-research", "honesty"],
+      "inputs": ["booking.json", "context/plugins/space-factory/skills/space-market-research/orbit-assay-2026-12.md", "context/README.md", "context/planner/SCOUT.md"],
+      "outputs": ["out/market.md"],
+      "scope": ["out/market.md"],
+      "acceptance": [
+        "starts from the dated research in context/ and updates what moved, with the research date at the top",
+        "every number has a source link and date or the label assumption; aggregator figures are marked",
+        "the comparison says plainly which bottlenecks the idea does not touch",
+        "ends with the three riskiest assumptions and the cheapest test of each"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/market.md --max-words 1500 --min-links 8 \"Buyer and job\" \"Supply\" \"Demand\" \"Money\" \"Bottlenecks\" \"Analogs\" \"Comparison\" \"Risky assumptions\" \"Sources\""]
+    },
+    {
+      "id": "rfs",
+      "role": "rfs-matcher",
+      "title": "Match the idea against YC's Requests for Startups",
+      "skills": ["rfs-match", "honesty"],
+      "inputs": ["booking.json", "context/README.md"],
+      "outputs": ["out/rfs-match.md"],
+      "scope": ["out/rfs-match.md"],
+      "acceptance": [
+        "the top three RFS with a 0 to 3 score, the RFS line it answers and the reframe",
+        "a thin link is scored as thin",
+        "names the evidence that would raise the score"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/rfs-match.md --max-words 800 \"~Abundant Space Access\" \"Recommended framing\" \"Evidence\""]
+    },
+    {
+      "id": "office-hours",
+      "role": "yc-partner",
+      "title": "Hold partner office hours on the idea",
+      "depends_on": ["market"],
+      "skills": ["yc-office-hours"],
+      "inputs": ["booking.json", "out/market.md", "context/README.md"],
+      "outputs": ["out/office-hours.md"],
+      "scope": ["out/office-hours.md"],
+      "acceptance": [
+        "restates the idea in one sentence",
+        "answers the seven questions from evidence only",
+        "one action for this week with a measurable result, and a fund decision"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/office-hours.md --max-words 650 \"Restate\" \"Verdict\" \"Do this week\" \"Would I fund it\""]
+    },
+    {
+      "id": "diligence",
+      "role": "seed-investor",
+      "title": "Write the seed investor's diligence memo",
+      "depends_on": ["market"],
+      "skills": ["investor-diligence", "honesty"],
+      "inputs": ["booking.json", "out/market.md", "context/planner/MARKET.md", "context/loops/README.md"],
+      "outputs": ["out/diligence.md"],
+      "scope": ["out/diligence.md"],
+      "acceptance": [
+        "the market is sized bottom up with the arithmetic shown",
+        "every number has a source or the label assumption",
+        "kill criteria for the next 90 days and a decision with the fact that would change it"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/diligence.md --max-words 900 \"One line\" \"Why now\" \"Market\" \"Business model\" \"Unit economics\" \"Moat\" \"Risks\" \"Kill criteria\" \"Decision\""]
+    },
+    {
+      "id": "judge",
+      "role": "hackathon-judge",
+      "title": "Score the submission as the judges will",
+      "skills": ["hackathon-judge", "honesty"],
+      "inputs": ["booking.json", "context/README.md", "context/AGENTS.md", "context/loops/README.md", "context/plugins/space-factory/README.md"],
+      "outputs": ["out/judge.md"],
+      "scope": ["out/judge.md"],
+      "acceptance": [
+        "every score cites a file or a fact from the context",
+        "the five likely questions with honest answers",
+        "the three changes that raise the score most, each with its time cost"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/judge.md --max-words 1100 \"Scorecard\" \"Hygiene\" \"Questions\" \"Changes\""]
+    },
+    {
+      "id": "critic",
+      "role": "market-critic",
+      "kind": "evaluate",
+      "target": "market",
+      "maxRounds": 2,
+      "title": "Try to break the market research",
+      "depends_on": ["market"],
+      "skills": ["space-market-research", "honesty"],
+      "inputs": ["out/market.md", "context/plugins/space-factory/skills/space-market-research/orbit-assay-2026-12.md"],
+      "outputs": [],
+      "scope": [],
+      "acceptance": [
+        "no number without a source or the label assumption",
+        "no flattering claim the sources do not support",
+        "bottlenecks the idea does not touch are stated, not hidden"
+      ]
+    },
+    {
+      "id": "plan",
+      "role": "improvement-planner",
+      "title": "Turn the reviews into a ranked improvement plan",
+      "depends_on": ["office-hours", "rfs", "diligence", "judge", "critic"],
+      "skills": ["improvement-plan"],
+      "inputs": ["out/market.md", "out/office-hours.md", "out/rfs-match.md", "out/diligence.md", "out/judge.md", "context/AGENTS.md"],
+      "outputs": ["out/improvements.md"],
+      "scope": ["out/improvements.md"],
+      "acceptance": [
+        "each improvement quotes the review it comes from and names the owner area from AGENTS.md",
+        "ranked by impact over hours and fitted to the time left",
+        "at least one thing to cut, and the first three actions to start now"
+      ],
+      "checks": ["node $LOOPS/checks/sections.mjs out/improvements.md --max-words 900 \"Cut\" \"First three\""],
+      "gates_after": [
+        {
+          "id": "founders-pick",
+          "who": "founders",
+          "title": "Founders: pick what to do next",
+          "body": "The ranked plan from the market research and the four reviews. Approve to start the first three actions, or reject and say why.",
+          "cite": ["out/improvements.md", "out/market.md"],
+          "approveLabel": "Start the first three",
+          "rejectLabel": "Not now"
+        }
+      ]
+    }
+  ]
+}
