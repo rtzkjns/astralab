@@ -1,0 +1,842 @@
+{
+ "plan_id": "pl_c01558e1",
+ "warnings": [
+  "Space weather uses saved sample data for at least one NOAA feed (see sources).",
+  "Launch schedule uses the saved Launch Library 2 sample (2026-12-05), not a live fetch.",
+  "ISS orbit uses saved CelesTrak elements (2026-12-04 epoch).",
+  "Some windows are cadence estimates (no matching launch in Launch Library 2 for your dates); they are not booked flights.",
+  "Launch weather uses the saved Open-Meteo sample for Cape Canaveral as a stand-in, not live data for each site.",
+  "Costs, loads, vibration and platform constants are estimates; confirm them with providers.",
+  "Slots, prices and provider acceptance are illustrative; the launches are real."
+ ],
+ "matches": [
+  {
+   "option_id": "opt_1",
+   "rank": 1,
+   "headline": "Free-flyer with return capsule from Lompoc, California on Transporter 19 (Dedicated SSO Rideshare), February 2027",
+   "platform": {
+    "id": "orbital-return",
+    "name": "Free-flyer with return capsule",
+    "kind": "orbital-return"
+   },
+   "fit": {
+    "passed": 12,
+    "total": 14,
+    "failed": [],
+    "warn": [
+     "schedule",
+     "budget"
+    ]
+   },
+   "ride": {
+    "id": "ll2-22023c17-c196-4b56-bfd4-7fc5e9db84c0",
+    "ll2_id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
+    "mission": "Transporter 19 (Dedicated SSO Rideshare)",
+    "mission_type": "Dedicated Rideshare",
+    "provider": {
+     "name": "SpaceX",
+     "country": "US",
+     "type": "Commercial"
+    },
+    "vehicle": "Falcon 9",
+    "pad": {
+     "name": "Space Launch Complex 4E",
+     "site": "Vandenberg SFB",
+     "city": "Lompoc, California",
+     "country": "US",
+     "lat": 34.632,
+     "lon": -120.611
+    },
+    "net": "2027-02-28T00:00:00Z",
+    "window_start": "2027-02-28T00:00:00Z",
+    "window_end": "2027-02-28T00:00:00Z",
+    "net_precision": "Month",
+    "status": {
+     "abbrev": "TBD",
+     "name": "To Be Determined"
+    },
+    "destination": {
+     "kind": "orbit",
+     "label": "Sun-Synchronous Orbit",
+     "orbit": "SSO"
+    },
+    "returns": true,
+    "return_note": "Return through a free-flyer operator: the capsule lands in Utah or South Australia weeks later; deploy-only slots do not return",
+    "bookable": true,
+    "units": [
+     {
+      "type": "capsule-slot",
+      "label": "Return-capsule slot (up to 2 kg)",
+      "capacity": 7,
+      "available": 1,
+      "price_usd": 14000,
+      "price_basis": "rideshare share of 2 kg at about $7,000/kg (catalog rideshare rate), estimate. The capsule operator fee is priced as the stay.",
+      "handover_days_before": 60,
+      "conditions": "inside a free-flyer capsule, 5-35 °C, lands in Utah or South Australia",
+      "estimate": true
+     },
+     {
+      "type": "deploy-slot",
+      "label": "Deploy-only slot (up to 6 kg, no return)",
+      "capacity": 11,
+      "available": 8,
+      "price_usd": 120000,
+      "price_basis": "catalog estimate for a 6 kg rideshare deployment including a small bus and integrator fees, estimate",
+      "handover_days_before": 60,
+      "conditions": "hard-mounted on the rideshare dispenser, deployed into SSO, no return",
+      "estimate": true
+     }
+    ],
+    "from_price_usd": 14000,
+    "slots_left": 9,
+    "tags": [
+     "returns",
+     "orbit"
+    ],
+    "weather": null,
+    "units_source": "illustrative",
+    "ll2_url": "https://ll.thespacedevs.com/2.2.0/launch/22023c17-c196-4b56-bfd4-7fc5e9db84c0/",
+    "craft": "rideshare"
+   },
+   "on_demand": false,
+   "launch": {
+    "site_name": "Space Launch Complex 4E, Vandenberg",
+    "city": "Lompoc, California",
+    "country": "US",
+    "vehicle": "Falcon 9",
+    "mission": "Transporter 19 (Dedicated SSO Rideshare)",
+    "window_start": "2027-02-28T00:00:00.000Z",
+    "date_source": "launch-library-2"
+   },
+   "stay": {
+    "id": "free-flyer",
+    "name": "Return-capsule free-flyer",
+    "subtitle": "Weeks in orbit, then a capsule landing",
+    "kind": "free-flyer",
+    "host": {
+     "name": "Free-flyer capsule operator",
+     "kind": "operator"
+    },
+    "location": "Sun-synchronous orbit, landing in Utah or South Australia",
+    "pressurized": false,
+    "price": {
+     "usd": 400000,
+     "unit": "capsule operator fee, up to 2 kg",
+     "basis": "Estimate; return-capsule providers publish no price list. Band assumes a small payload share on a rideshare free-flyer. The rideshare launch is priced on the ride. Estimate.",
+     "low_usd": 150000,
+     "high_usd": 1000000,
+     "estimate": true
+    },
+    "reached_by": [
+     "orbit"
+    ],
+    "image": "capsule"
+   },
+   "return": {
+    "kind": "land",
+    "place": "Utah Test and Training Range",
+    "lat": 40.5,
+    "lon": -113.3
+   },
+   "eta": {
+    "handover": "2026-12-30",
+    "launch": "2027-02-28",
+    "stay_start": "2027-03-01",
+    "stay_end": "2027-03-26",
+    "back_in_lab": "2027-03-29",
+    "launch_estimate": false,
+    "date_source": "launch-library-2",
+    "net_precision": "Month"
+   },
+   "units": {
+    "type": "capsule-slot",
+    "count": 1,
+    "label": "Return-capsule slot (up to 2 kg)"
+   },
+   "fare": {
+    "ride_usd": 14000,
+    "stay_usd": 400000,
+    "return_usd": 0,
+    "fee_usd": 50000,
+    "total_usd": 464000,
+    "low_usd": 174000,
+    "high_usd": 1160000,
+    "fee_rate": 0.12,
+    "basis": "Ride: 1 return-capsule slot(s) at the catalog rideshare rate. Stay and return: the engine's capsule operator estimate (Estimate; return-capsule providers publish no price list. Band assumes a small payload share on a rideshare free-flyer. Unit: payload share up to 2 kg.); landing is included. Platform fee: 12% of ride, stay and return. The range scales the total by the engine's cost band. All prices are estimates.",
+    "estimate": true
+   },
+   "score": 0.792,
+   "shown_despite_failures": false,
+   "trip_url": "trip.html?plan=pl_c01558e1&option=opt_1",
+   "report_url": "report.html?plan=pl_c01558e1"
+  },
+  {
+   "option_id": "opt_2",
+   "rank": 2,
+   "headline": "International Space Station from Cape Canaveral, Florida on Axiom Space Mission 5, January 2027",
+   "platform": {
+    "id": "iss",
+    "name": "International Space Station",
+    "kind": "iss"
+   },
+   "fit": {
+    "passed": 11,
+    "total": 14,
+    "failed": [
+     "budget"
+    ],
+    "warn": [
+     "schedule",
+     "launch_weather"
+    ]
+   },
+   "ride": {
+    "id": "ll2-de3d5d91-f115-4a86-b923-203a91a08735",
+    "ll2_id": "de3d5d91-f115-4a86-b923-203a91a08735",
+    "mission": "Axiom Space Mission 5",
+    "mission_type": "Tourism",
+    "provider": {
+     "name": "SpaceX",
+     "country": "US",
+     "type": "Commercial"
+    },
+    "vehicle": "Falcon 9",
+    "pad": {
+     "name": "Space Launch Complex 40",
+     "site": "Cape Canaveral SFS",
+     "city": "Cape Canaveral, Florida",
+     "country": "US",
+     "lat": 28.56194122,
+     "lon": -80.57735736
+    },
+    "net": "2027-01-31T00:00:00Z",
+    "window_start": "2027-01-31T00:00:00Z",
+    "window_end": "2027-01-31T00:00:00Z",
+    "net_precision": "Month",
+    "status": {
+     "abbrev": "TBD",
+     "name": "To Be Determined"
+    },
+    "destination": {
+     "kind": "iss",
+     "label": "International Space Station",
+     "orbit": "ISS"
+    },
+    "returns": true,
+    "return_note": "Crew Dragon comes back with the crew; return mass for experiments is limited",
+    "bookable": true,
+    "units": [
+     {
+      "type": "locker",
+      "label": "Middeck locker",
+      "capacity": 2,
+      "available": 1,
+      "price_usd": 100000,
+      "price_basis": "about 5 kg at the catalog upmass rate ($20,000/kg), estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 30,
+      "conditions": "about 57 L and up to about 25 kg per locker, ambient 18-27 °C",
+      "estimate": true
+     },
+     {
+      "type": "powered-locker",
+      "label": "Powered locker",
+      "capacity": 1,
+      "available": 0,
+      "price_usd": 165000,
+      "price_basis": "about 5 kg at the catalog upmass rate ($20,000/kg) plus 0.5 crew hour at about $130,000/h for handling, estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 30,
+      "conditions": "middeck locker with 28 V power and data during transit",
+      "estimate": true
+     },
+     {
+      "type": "cold-4",
+      "label": "Cold stowage +4 °C",
+      "capacity": 1,
+      "available": 1,
+      "price_usd": 73000,
+      "price_basis": "about 2 kg at the catalog upmass rate ($20,000/kg) plus 0.25 crew hour at about $130,000/h for handling, estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 2,
+      "conditions": "refrigerated at about +4 °C, late load about 2 days before launch",
+      "estimate": true
+     },
+     {
+      "type": "cold-80",
+      "label": "Cold stowage −80 °C",
+      "capacity": 1,
+      "available": 1,
+      "price_usd": 105000,
+      "price_basis": "about 2 kg at the catalog upmass rate ($20,000/kg) plus 0.5 crew hour at about $130,000/h for handling, estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 2,
+      "conditions": "frozen at about −80 °C, late load about 2 days before launch",
+      "estimate": true
+     },
+     {
+      "type": "1u-box",
+      "label": "1U box (10 cm cube)",
+      "capacity": 4,
+      "available": 2,
+      "price_usd": 20000,
+      "price_basis": "about 1 kg at the catalog upmass rate ($20,000/kg), estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 30,
+      "conditions": "10 x 10 x 10 cm, up to about 1 kg, ambient",
+      "estimate": true
+     }
+    ],
+    "from_price_usd": 20000,
+    "slots_left": 5,
+    "tags": [
+     "returns",
+     "iss",
+     "cold",
+     "crew"
+    ],
+    "weather": null,
+    "units_source": "illustrative",
+    "ll2_url": "https://ll.thespacedevs.com/2.2.0/launch/de3d5d91-f115-4a86-b923-203a91a08735/",
+    "craft": "crew-dragon"
+   },
+   "on_demand": false,
+   "launch": {
+    "site_name": "Space Launch Complex 40, Cape Canaveral",
+    "city": "Cape Canaveral, Florida",
+    "country": "US",
+    "vehicle": "Falcon 9",
+    "mission": "Axiom Space Mission 5",
+    "window_start": "2027-01-31T00:00:00.000Z",
+    "date_source": "launch-library-2"
+   },
+   "stay": {
+    "id": "msg",
+    "name": "Microgravity Science Glovebox",
+    "subtitle": "Sealed workbench in Destiny",
+    "kind": "iss-facility",
+    "host": {
+     "name": "NASA and ISS National Lab partners",
+     "kind": "agency"
+    },
+    "location": "ISS, Destiny",
+    "pressurized": true,
+    "price": {
+     "usd": 490000,
+     "unit": "per glovebox campaign, 30 days",
+     "basis": "3 crew hours at about $130,000/h plus an implementation partner fee of about $100,000 (catalog ISS cost basis). Ride up and return are priced on the ride. Estimate.",
+     "estimate": true
+    },
+    "reached_by": [
+     "iss"
+    ],
+    "image": "glovebox"
+   },
+   "return": {
+    "kind": "splashdown",
+    "place": "Pacific Ocean off California (Dragon splashdown)",
+    "lat": 32.9,
+    "lon": -119.5
+   },
+   "eta": {
+    "handover": "2027-01-01",
+    "launch": "2027-01-31",
+    "stay_start": "2027-02-02",
+    "stay_end": "2027-03-03",
+    "back_in_lab": "2027-03-06",
+    "launch_estimate": false,
+    "date_source": "launch-library-2",
+    "net_precision": "Month"
+   },
+   "units": {
+    "type": "locker",
+    "count": 1,
+    "label": "Middeck locker"
+   },
+   "fare": {
+    "ride_usd": 100000,
+    "stay_usd": 490000,
+    "return_usd": 50000,
+    "fee_usd": 77000,
+    "total_usd": 717000,
+    "low_usd": 368000,
+    "high_usd": 1386000,
+    "fee_rate": 0.12,
+    "basis": "Ride: 1 x Middeck locker at the ride's unit price. Stay: Microgravity Science Glovebox, 3 crew hours at about $130,000/h plus an implementation partner fee of about $100,000 (catalog ISS cost basis). Ride up and return are priced on the ride. Estimate. Return: about 1.25 kg at $40,000/kg downmass. Platform fee: 12% of ride, stay and return. The range scales the total by the engine's cost band. All prices are estimates.",
+    "estimate": true
+   },
+   "score": 0.694,
+   "shown_despite_failures": false,
+   "trip_url": "trip.html?plan=pl_c01558e1&option=opt_2",
+   "report_url": "report.html?plan=pl_c01558e1"
+  },
+  {
+   "option_id": "opt_3",
+   "rank": 3,
+   "headline": "International Space Station from Cape Canaveral, Florida on Crew-14, March 2027",
+   "platform": {
+    "id": "iss",
+    "name": "International Space Station",
+    "kind": "iss"
+   },
+   "fit": {
+    "passed": 11,
+    "total": 14,
+    "failed": [
+     "budget"
+    ],
+    "warn": [
+     "schedule",
+     "launch_weather"
+    ]
+   },
+   "ride": {
+    "id": "ll2-a5556e79-a01f-48c6-b822-69bbadb4460d",
+    "ll2_id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
+    "mission": "Crew-14",
+    "mission_type": "Human Exploration",
+    "provider": {
+     "name": "SpaceX",
+     "country": "US",
+     "type": "Commercial"
+    },
+    "vehicle": "Falcon 9",
+    "pad": {
+     "name": "Space Launch Complex 40",
+     "site": "Cape Canaveral SFS",
+     "city": "Cape Canaveral, Florida",
+     "country": "US",
+     "lat": 28.56194122,
+     "lon": -80.57735736
+    },
+    "net": "2027-03-31T00:00:00Z",
+    "window_start": "2027-03-31T00:00:00Z",
+    "window_end": "2027-03-31T00:00:00Z",
+    "net_precision": "Month",
+    "status": {
+     "abbrev": "TBD",
+     "name": "To Be Determined"
+    },
+    "destination": {
+     "kind": "iss",
+     "label": "International Space Station",
+     "orbit": "ISS"
+    },
+    "returns": true,
+    "return_note": "Crew Dragon comes back with the crew; return mass for experiments is limited",
+    "bookable": true,
+    "units": [
+     {
+      "type": "locker",
+      "label": "Middeck locker",
+      "capacity": 3,
+      "available": 2,
+      "price_usd": 100000,
+      "price_basis": "about 5 kg at the catalog upmass rate ($20,000/kg), estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 30,
+      "conditions": "about 57 L and up to about 25 kg per locker, ambient 18-27 °C",
+      "estimate": true
+     },
+     {
+      "type": "powered-locker",
+      "label": "Powered locker",
+      "capacity": 1,
+      "available": 1,
+      "price_usd": 165000,
+      "price_basis": "about 5 kg at the catalog upmass rate ($20,000/kg) plus 0.5 crew hour at about $130,000/h for handling, estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 30,
+      "conditions": "middeck locker with 28 V power and data during transit",
+      "estimate": true
+     },
+     {
+      "type": "cold-4",
+      "label": "Cold stowage +4 °C",
+      "capacity": 2,
+      "available": 1,
+      "price_usd": 73000,
+      "price_basis": "about 2 kg at the catalog upmass rate ($20,000/kg) plus 0.25 crew hour at about $130,000/h for handling, estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 2,
+      "conditions": "refrigerated at about +4 °C, late load about 2 days before launch",
+      "estimate": true
+     },
+     {
+      "type": "cold-80",
+      "label": "Cold stowage −80 °C",
+      "capacity": 0,
+      "available": 0,
+      "price_usd": 105000,
+      "price_basis": "about 2 kg at the catalog upmass rate ($20,000/kg) plus 0.5 crew hour at about $130,000/h for handling, estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 2,
+      "conditions": "frozen at about −80 °C, late load about 2 days before launch",
+      "estimate": true
+     },
+     {
+      "type": "1u-box",
+      "label": "1U box (10 cm cube)",
+      "capacity": 4,
+      "available": 3,
+      "price_usd": 20000,
+      "price_basis": "about 1 kg at the catalog upmass rate ($20,000/kg), estimate. Return downmass is priced in the trip fare.",
+      "handover_days_before": 30,
+      "conditions": "10 x 10 x 10 cm, up to about 1 kg, ambient",
+      "estimate": true
+     }
+    ],
+    "from_price_usd": 20000,
+    "slots_left": 7,
+    "tags": [
+     "returns",
+     "iss",
+     "cold",
+     "crew"
+    ],
+    "weather": null,
+    "units_source": "illustrative",
+    "ll2_url": "https://ll.thespacedevs.com/2.2.0/launch/a5556e79-a01f-48c6-b822-69bbadb4460d/",
+    "craft": "crew-dragon"
+   },
+   "on_demand": false,
+   "launch": {
+    "site_name": "Space Launch Complex 40, Cape Canaveral",
+    "city": "Cape Canaveral, Florida",
+    "country": "US",
+    "vehicle": "Falcon 9",
+    "mission": "Crew-14",
+    "window_start": "2027-03-31T00:00:00.000Z",
+    "date_source": "launch-library-2"
+   },
+   "stay": {
+    "id": "msg",
+    "name": "Microgravity Science Glovebox",
+    "subtitle": "Sealed workbench in Destiny",
+    "kind": "iss-facility",
+    "host": {
+     "name": "NASA and ISS National Lab partners",
+     "kind": "agency"
+    },
+    "location": "ISS, Destiny",
+    "pressurized": true,
+    "price": {
+     "usd": 490000,
+     "unit": "per glovebox campaign, 30 days",
+     "basis": "3 crew hours at about $130,000/h plus an implementation partner fee of about $100,000 (catalog ISS cost basis). Ride up and return are priced on the ride. Estimate.",
+     "estimate": true
+    },
+    "reached_by": [
+     "iss"
+    ],
+    "image": "glovebox"
+   },
+   "return": {
+    "kind": "splashdown",
+    "place": "Pacific Ocean off California (Dragon splashdown)",
+    "lat": 32.9,
+    "lon": -119.5
+   },
+   "eta": {
+    "handover": "2027-03-01",
+    "launch": "2027-03-31",
+    "stay_start": "2027-04-02",
+    "stay_end": "2027-05-01",
+    "back_in_lab": "2027-05-04",
+    "launch_estimate": false,
+    "date_source": "launch-library-2",
+    "net_precision": "Month"
+   },
+   "units": {
+    "type": "locker",
+    "count": 1,
+    "label": "Middeck locker"
+   },
+   "fare": {
+    "ride_usd": 100000,
+    "stay_usd": 490000,
+    "return_usd": 50000,
+    "fee_usd": 77000,
+    "total_usd": 717000,
+    "low_usd": 368000,
+    "high_usd": 1386000,
+    "fee_rate": 0.12,
+    "basis": "Ride: 1 x Middeck locker at the ride's unit price. Stay: Microgravity Science Glovebox, 3 crew hours at about $130,000/h plus an implementation partner fee of about $100,000 (catalog ISS cost basis). Ride up and return are priced on the ride. Estimate. Return: about 1.25 kg at $40,000/kg downmass. Platform fee: 12% of ride, stay and return. The range scales the total by the engine's cost band. All prices are estimates.",
+    "estimate": true
+   },
+   "score": 0.694,
+   "shown_despite_failures": false,
+   "trip_url": "trip.html?plan=pl_c01558e1&option=opt_3",
+   "report_url": "report.html?plan=pl_c01558e1"
+  },
+  {
+   "option_id": "opt_4",
+   "rank": 4,
+   "headline": "Free-flyer with return capsule from Lompoc, California, June 2027",
+   "platform": {
+    "id": "orbital-return",
+    "name": "Free-flyer with return capsule",
+    "kind": "orbital-return"
+   },
+   "fit": {
+    "passed": 11,
+    "total": 14,
+    "failed": [
+     "launch_weather"
+    ],
+    "warn": [
+     "schedule",
+     "budget"
+    ]
+   },
+   "ride": null,
+   "on_demand": false,
+   "launch": {
+    "site_name": "Space Launch Complex 4E, Vandenberg",
+    "city": "Lompoc, California",
+    "country": "US",
+    "vehicle": "Falcon 9 rideshare",
+    "mission": null,
+    "window_start": "2027-06-03T15:00:00.000Z",
+    "date_source": "cadence-estimate"
+   },
+   "stay": {
+    "id": "free-flyer",
+    "name": "Return-capsule free-flyer",
+    "subtitle": "Weeks in orbit, then a capsule landing",
+    "kind": "free-flyer",
+    "host": {
+     "name": "Free-flyer capsule operator",
+     "kind": "operator"
+    },
+    "location": "Sun-synchronous orbit, landing in Utah or South Australia",
+    "pressurized": false,
+    "price": {
+     "usd": 400000,
+     "unit": "capsule operator fee, up to 2 kg",
+     "basis": "Estimate; return-capsule providers publish no price list. Band assumes a small payload share on a rideshare free-flyer. The rideshare launch is priced on the ride. Estimate.",
+     "low_usd": 150000,
+     "high_usd": 1000000,
+     "estimate": true
+    },
+    "reached_by": [
+     "orbit"
+    ],
+    "image": "capsule"
+   },
+   "return": {
+    "kind": "land",
+    "place": "Utah Test and Training Range",
+    "lat": 40.5,
+    "lon": -113.3
+   },
+   "eta": {
+    "handover": "2027-05-04",
+    "launch": "2027-06-03",
+    "stay_start": "2027-06-04",
+    "stay_end": "2027-06-29",
+    "back_in_lab": "2027-07-03",
+    "launch_estimate": true,
+    "date_source": "cadence-estimate",
+    "net_precision": null
+   },
+   "units": {
+    "type": "capsule-slot",
+    "count": 1
+   },
+   "fare": {
+    "ride_usd": 14000,
+    "stay_usd": 400000,
+    "return_usd": 0,
+    "fee_usd": 50000,
+    "total_usd": 464000,
+    "low_usd": 174000,
+    "high_usd": 1160000,
+    "fee_rate": 0.12,
+    "basis": "Ride: 1 return-capsule slot(s) at the catalog rideshare rate. Stay and return: the engine's capsule operator estimate (Estimate; return-capsule providers publish no price list. Band assumes a small payload share on a rideshare free-flyer. Unit: payload share up to 2 kg.); landing is included. Platform fee: 12% of ride, stay and return. The range scales the total by the engine's cost band. All prices are estimates.",
+    "estimate": true
+   },
+   "score": 0.656,
+   "shown_despite_failures": false,
+   "trip_url": "trip.html?plan=pl_c01558e1&option=opt_4",
+   "report_url": "report.html?plan=pl_c01558e1"
+  },
+  {
+   "option_id": "opt_5",
+   "rank": 5,
+   "headline": "Sounding rocket from Kiruna, Sweden, June 2027",
+   "platform": {
+    "id": "sounding-rocket",
+    "name": "Sounding rocket",
+    "kind": "sounding-rocket"
+   },
+   "fit": {
+    "passed": 8,
+    "total": 14,
+    "failed": [
+     "loads",
+     "budget",
+     "launch_weather"
+    ],
+    "warn": [
+     "duration",
+     "vibration",
+     "schedule"
+    ]
+   },
+   "ride": null,
+   "on_demand": false,
+   "launch": {
+    "site_name": "Esrange Space Center",
+    "city": "Kiruna, Sweden",
+    "country": "SE",
+    "vehicle": "VSB-30 class sounding rocket",
+    "mission": null,
+    "window_start": "2027-06-30T15:00:00.000Z",
+    "date_source": "cadence-estimate"
+   },
+   "stay": {
+    "id": "sounding-rocket",
+    "name": "Sounding rocket",
+    "subtitle": "Esrange microgravity campaigns",
+    "kind": "sounding-rocket",
+    "host": {
+     "name": "Sounding rocket campaign operator",
+     "kind": "operator"
+    },
+    "location": "Esrange Space Center, Kiruna, Sweden",
+    "pressurized": false,
+    "price": {
+     "usd": 600000,
+     "unit": "one experiment module on a campaign",
+     "basis": "Estimate for an experiment module on a sounding rocket campaign; full campaigns cost several million and are usually agency funded. Estimate.",
+     "low_usd": 250000,
+     "high_usd": 1500000,
+     "estimate": true
+    },
+    "reached_by": [],
+    "image": "rocket"
+   },
+   "return": {
+    "kind": "land",
+    "place": "Esrange impact range, north of the launch site",
+    "lat": 68.25,
+    "lon": 21
+   },
+   "eta": {
+    "handover": "2027-06-27",
+    "launch": "2027-06-30",
+    "stay_start": "2027-06-30",
+    "stay_end": "2027-06-30",
+    "back_in_lab": "2027-06-30",
+    "launch_estimate": true,
+    "date_source": "cadence-estimate",
+    "net_precision": null
+   },
+   "units": {
+    "type": "campaign-share",
+    "count": 1
+   },
+   "fare": {
+    "ride_usd": 0,
+    "stay_usd": 600000,
+    "return_usd": 0,
+    "fee_usd": 72000,
+    "total_usd": 672000,
+    "low_usd": 280000,
+    "high_usd": 1680000,
+    "fee_rate": 0.12,
+    "basis": "Stay: the engine's campaign estimate for Sounding rocket (Estimate for an experiment module on a sounding rocket campaign; full campaigns cost several million and are usually agency funded. Unit: one experiment module on a campaign.); the flight or drop is part of the campaign. Platform fee: 12% of ride, stay and return. The range scales the total by the engine's cost band. All prices are estimates.",
+    "estimate": true
+   },
+   "score": 0.42,
+   "shown_despite_failures": false,
+   "trip_url": "trip.html?plan=pl_c01558e1&option=opt_5",
+   "report_url": "report.html?plan=pl_c01558e1"
+  },
+  {
+   "option_id": "opt_6",
+   "rank": 6,
+   "headline": "Sounding rocket from Las Cruces, New Mexico, June 2027",
+   "platform": {
+    "id": "sounding-rocket",
+    "name": "Sounding rocket",
+    "kind": "sounding-rocket"
+   },
+   "fit": {
+    "passed": 8,
+    "total": 14,
+    "failed": [
+     "loads",
+     "budget",
+     "launch_weather"
+    ],
+    "warn": [
+     "duration",
+     "vibration",
+     "schedule"
+    ]
+   },
+   "ride": null,
+   "on_demand": false,
+   "launch": {
+    "site_name": "White Sands Missile Range",
+    "city": "Las Cruces, New Mexico",
+    "country": "US",
+    "vehicle": "Black Brant class sounding rocket",
+    "mission": null,
+    "window_start": "2027-06-30T15:00:00.000Z",
+    "date_source": "cadence-estimate"
+   },
+   "stay": {
+    "id": "sounding-rocket",
+    "name": "Sounding rocket",
+    "subtitle": "Esrange microgravity campaigns",
+    "kind": "sounding-rocket",
+    "host": {
+     "name": "Sounding rocket campaign operator",
+     "kind": "operator"
+    },
+    "location": "Esrange Space Center, Kiruna, Sweden",
+    "pressurized": false,
+    "price": {
+     "usd": 600000,
+     "unit": "one experiment module on a campaign",
+     "basis": "Estimate for an experiment module on a sounding rocket campaign; full campaigns cost several million and are usually agency funded. Estimate.",
+     "low_usd": 250000,
+     "high_usd": 1500000,
+     "estimate": true
+    },
+    "reached_by": [],
+    "image": "rocket"
+   },
+   "return": {
+    "kind": "land",
+    "place": "White Sands Missile Range recovery area",
+    "lat": 33.1,
+    "lon": -106.4
+   },
+   "eta": {
+    "handover": "2027-06-27",
+    "launch": "2027-06-30",
+    "stay_start": "2027-06-30",
+    "stay_end": "2027-06-30",
+    "back_in_lab": "2027-06-30",
+    "launch_estimate": true,
+    "date_source": "cadence-estimate",
+    "net_precision": null
+   },
+   "units": {
+    "type": "campaign-share",
+    "count": 1
+   },
+   "fare": {
+    "ride_usd": 0,
+    "stay_usd": 600000,
+    "return_usd": 0,
+    "fee_usd": 72000,
+    "total_usd": 672000,
+    "low_usd": 280000,
+    "high_usd": 1680000,
+    "fee_rate": 0.12,
+    "basis": "Stay: the engine's campaign estimate for Sounding rocket (Estimate for an experiment module on a sounding rocket campaign; full campaigns cost several million and are usually agency funded. Unit: one experiment module on a campaign.); the flight or drop is part of the campaign. Platform fee: 12% of ride, stay and return. The range scales the total by the engine's cost band. All prices are estimates.",
+    "estimate": true
+   },
+   "score": 0.42,
+   "shown_despite_failures": false,
+   "trip_url": "trip.html?plan=pl_c01558e1&option=opt_6",
+   "report_url": "report.html?plan=pl_c01558e1"
+  }
+ ]
+}

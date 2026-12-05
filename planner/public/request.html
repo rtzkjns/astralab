@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a ride · Orbit Assay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="flow.css">
+<script src="market.js"></script>
+<script src="booking.js"></script>
+<script src="request.js"></script>
+</head>
+<body>
+<div id="oa-top"></div>
+<div class="page" id="main">
+  <main class="main">
+    <section id="form-wrap">
+      <section class="intro">
+        <h1 class="page-title">Where does your experiment need to go?</h1>
+        <p>Describe the experiment once. We check it against real upcoming launches, the labs in orbit and the ways back, then show trips ranked by fit, with one fare and the date the sample is back in your lab.</p>
+      </section>
+      <div class="pref-row" id="pref" hidden></div>
+      <div id="form-err"></div>
+      <form class="card req-form" id="req-form" novalidate>
+        <div class="form-top"><h2 class="section-title">Your experiment</h2><button class="btn btn-ghost btn-sm" type="button" id="fill-example">Fill the Al-4.5Cu example</button></div>
+        <div class="fgrid">
+          <label class="fld span-2"><span>Title</span><input id="f_title" required maxlength="160" placeholder="Al-4.5Cu directional solidification"></label>
+          <label class="fld span-2"><span>What you want to learn</span><textarea id="f_context" rows="3" required placeholder="Goal, hypothesis and why it needs microgravity"></textarea></label>
+          <label class="fld span-2"><span>Materials</span><input id="f_mdesc" required placeholder="Alloy rod in a sealed cartridge"></label>
+          <label class="fld"><span>Mass <em>g</em></span><input id="f_mass" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label class="fld"><span>Volume <em>cm³</em></span><input id="f_volume" type="number" min="0" step="any" inputmode="decimal"></label>
+          <div class="fld"><span id="l_return">Sample must come back</span>
+            <div class="toggle" id="f_return" role="group" aria-labelledby="l_return"><button class="toggle-btn" type="button" data-v="1">Yes</button><button class="toggle-btn" type="button" data-v="0">No</button></div></div>
+          <label class="fld"><span>Max time from landing to your lab <em>h</em></span><input id="f_ttl" type="number" min="0" step="any"></label>
+          <div class="fld"><label for="f_mg">Minimum microgravity time</label>
+            <div class="unit-pair"><input id="f_mg" type="number" min="0" step="any" aria-label="Minimum microgravity time"><select id="f_mg_unit" aria-label="Unit"><option value="s">seconds</option><option value="min" selected>minutes</option><option value="h">hours</option><option value="d">days</option></select></div></div>
+          <div class="fld"><span id="l_temp">Temperature range <em>°C</em></span>
+            <div class="unit-pair"><input id="f_tmin" type="number" step="any" placeholder="min" aria-label="Minimum temperature °C"><input id="f_tmax" type="number" step="any" placeholder="max" aria-label="Maximum temperature °C"></div></div>
+          <label class="fld"><span>Budget <em>USD</em></span><input id="f_budget" type="number" min="0" step="1000"></label>
+          <div class="fld"><span>Dates</span>
+            <div class="unit-pair"><label class="sub"><small>Earliest launch</small><input id="f_earliest" type="date"></label><label class="sub"><small>Results needed by</small><input id="f_deadline" type="date"></label></div></div>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
+          <div class="fgrid">
+            <label class="fld"><span>Hazard</span><select id="f_hazard"><option value="none">None</option><option value="encapsulated">Encapsulated</option><option value="hazardous">Hazardous</option></select></label>
+            <label class="fld"><span>Radiation limit <em>mGy</em></span><input id="f_rad" type="number" min="0" step="any"></label>
+            <label class="fld"><span>Max g load</span><input id="f_gload" type="number" min="0" step="any"></label>
+            <label class="fld"><span>Vibration limit <em>gRMS</em></span><input id="f_vib" type="number" min="0" step="any"></label>
+            <label class="fld"><span>Power <em>W</em></span><input id="f_power" type="number" min="0" step="any"></label>
+            <label class="fld"><span>Dimensions <em>mm</em></span><input id="f_dims" placeholder="40 x 40 x 80"></label>
+            <label class="fld"><span>Microgravity quality</span><select id="f_resg"><option value="">No preference</option><option value="0.01">Coarse, 10⁻² g</option><option value="0.001">Moderate, 10⁻³ g</option><option value="0.0001">Fine, 10⁻⁴ g</option><option value="0.00001">Very fine, 10⁻⁵ g</option><option value="0.000001">Near ideal, 10⁻⁶ g</option></select></label>
+            <label class="fld"><span>Process</span><input id="f_process" placeholder="Directional solidification"></label>
+            <label class="fld span-2"><span>Result that would justify more work</span><input id="f_measure"></label>
+            <label class="fld span-2"><span>Notes</span><textarea id="f_notes" rows="2"></textarea></label>
+          </div>
+        </details>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Find my ride</button><span class="note">Matching takes a few seconds. Prices are estimates.</span></div>
+      </form>
+    </section>
+
+    <section id="finding" class="card card-navy finding" hidden aria-live="polite">
+      <div class="finding-head">
+        <svg class="orbit-anim" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="60" rx="50" ry="22" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" transform="rotate(-24 60 60)"/><circle cx="60" cy="60" r="13" fill="#a4b8ff"/><g class="orbit-sat"><circle cx="110" cy="60" r="4.5" fill="#ff8a52"/></g></svg>
+        <div><span class="caps">Matching</span><h2 id="finding-title">Finding your ride</h2><p>Checking real launches, labs and the way home.</p></div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <div id="finding-err"></div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="res-head"><div><h1 class="page-title" id="res-count">Matches</h1><p class="muted" id="res-sub"></p></div><button class="btn btn-ghost btn-sm" type="button" id="new-req">Edit request</button></div>
+      <div id="res-warn"></div>
+      <div class="matches" id="matches"></div>
+    </section>
+  </main>
+
+  <aside class="side">
+    <h2 class="section-title">How matching works</h2>
+    <section class="card how">
+      <ol>
+        <li><b>Describe</b> the sample, what it needs and when.</li>
+        <li><b>We match</b> real upcoming launches, a lab in orbit and a way back, and check 14 requirements.</li>
+        <li><b>Book</b> one trip: one fare, one timeline, live tracking.</li>
+        <li><b>The provider</b> accepts, and you hand over the sample.</li>
+      </ol>
+    </section>
+    <h2 class="section-title">What is real</h2>
+    <section class="card">
+      <p>Launches come from Launch Library 2, pad weather from Open-Meteo, space weather from NOAA SWPC.</p>
+      <p class="note">Slots, fares and provider acceptance are illustrative estimates from the engine's catalog constants. Providers shown are not partners.</p>
+    </section>
+  </aside>
+</div>
+
+<dialog class="book-dlg" id="book-dlg" aria-labelledby="bk-title">
+  <form id="bk-form" method="dialog">
+    <h2 id="bk-title">Book this trip</h2>
+    <p class="bk-summary" id="bk-summary"></p>
+    <label class="fld"><span>Lab name</span><input id="bk-name" autocomplete="organization" required maxlength="120"></label>
+    <label class="fld"><span>Contact</span><input id="bk-contact" autocomplete="email" placeholder="name@lab.org" required maxlength="160"></label>
+    <p class="note">Demo: the request is stored on this server and shown to the provider page. Nobody is charged.</p>
+    <p class="bk-err" id="bk-err" role="alert"></p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit" id="bk-go">Send booking request</button><button class="btn btn-ghost" type="button" id="bk-cancel">Cancel</button></div>
+  </form>
+</dialog>
+<div id="oa-foot"></div>
+</body>
+</html>

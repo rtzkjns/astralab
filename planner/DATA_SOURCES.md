@@ -266,3 +266,47 @@ The request is Al-4.5Cu directional solidification:
 - Cost: $370,000 estimate. That fails the budget, because even the low $190,000 is above it.
 
 With live data the same request gives different launches as the schedule changes. On 2026-12-05 it found Bandwagon 6, Transporter 20, Dream Chaser CRS-2 Flight 1 and Dragon CRS-2 SpX-36.
+
+## Marketplace
+
+The marketplace (`lib/market/`, routes in `MARKET.md`) adds rides, stays (labs), matches and bookings on top of the engine. It reuses the engine's sources and constants and adds no new data source.
+
+### How rides are chosen (`lib/market/rides.js`)
+
+- Launches come from the same Launch Library 2 request as the engine (same URL, cache key `ll2-upcoming` and 6 h TTL), so the marketplace never adds a Launch Library call: the first request after the cache expires fetches once, and everything else reads the disk cache. With `OA_OFFLINE=1` the saved sample is used and flagged.
+- Classification by name, orbit and mission type:
+  - **ISS:** orbit `ISS`, or names with CRS, SpX-, Dragon, Cygnus, NG-, Dream Chaser, HTV, Crew-, Axiom (Ax-) or Starliner. Progress and Soyuz are excluded (no commercial slots in this demo).
+  - **Orbit:** Transporter and Bandwagon rideshares, or mission type "Dedicated Rideshare".
+  - **Suborbital:** New Shepard.
+  - Everything else (Starlink, national security, other payloads) is `bookable: false` and only listed with `all=1`.
+- Return: Cargo Dragon splashes down off California; Crew Dragon and Starliner return with limited mass; Dream Chaser lands on the Kennedy runway; Cygnus and HTV-X burn up (no return); rideshares return through a free-flyer capsule (Utah or South Australia); New Shepard lands on site.
+- Near-term weather: rides with a NET within 16 days and day-or-better precision get a go probability from the engine's Open-Meteo forecast evaluation (same rocket criteria, ±3 h window), one cached request per pad. The ride detail uses the forecast within 15 days and the engine's 5-year climatology beyond, plus NOAA space weather at the NET (`spaceWeatherAt`) and the ISS orbit from CelesTrak.
+
+### Units and capacity (illustrative)
+
+| Destination | Units | Handover |
+| --- | --- | --- |
+| ISS | middeck locker (about 57 L, up to about 25 kg), powered locker, cold stowage +4 °C and −80 °C, 1U box (10 cm cube) | L−30 days; cold stowage late load L−2 days |
+| Orbit rideshare | return-capsule slot (up to 2 kg), deploy-only slot (up to 6 kg, no return) | L−60 days |
+| Suborbital | payload locker | L−7 days |
+
+Capacity and availability are not published by anyone. They are generated from a SHA-256 hash of the launch id, so they are the same on every reload and every server, and they are labelled `units_source: "illustrative"`. Crew flights get fewer units than cargo flights. The main unit of each ride always has at least one slot left; about one secondary unit type in six is sold out.
+
+### Prices, fare and fee (all estimates)
+
+- Unit prices use the engine's catalog constants: about $20,000/kg upmass and $40,000/kg downmass and about $130,000 per crew hour (NASA commercial ISS pricing as widely reported), about $7,000/kg rideshare to SSO, and the catalog estimates for rideshare deployment ($120,000) and suborbital lockers ($100,000). Each unit carries a `price_basis` sentence, for example "about 5 kg at the catalog upmass rate".
+- Stay prices: ISS listings are crew hours at $130,000/h plus an implementation partner fee ($100,000 inside, $250,000 for external platforms); gloveboxes assume 3 crew hours, modules 1.5, Cold Atom Lab and external platforms 0.5. Free-flyer, suborbital, sounding rocket, parabolic and drop tower listings use the catalog platform estimates.
+- Match fare (`lib/market/matches.js`): ride + stay + return, plus a 12% platform fee on that sum. ISS: the ride is the ride's unit price (or the flown mass at the upmass rate for cadence estimates), the stay is the listing price and the return is the flown mass at the downmass rate. Free-flyer: the ride is the capsule slot on the rideshare and the stay is the engine's capsule estimate (landing included). Deploy-only and suborbital: the engine estimate is the ride. Sounding rocket, parabolic flight and drop tower: the engine's campaign estimate is the stay. The low and high values scale the total by the engine's own cost band for that option.
+
+### Matching
+
+A match is one engine option from `/api/plan`. When the engine matched a real Launch Library 2 launch, `ride` is that launch; for cadence estimates `ride` is null and `eta.launch_estimate` is true. The stay is the listing that fits the platform (ISS: by material class, or the lab the user asked for with `?lab=`). ETA dates come from the option timeline: handover from the ride's unit cutoff (or the timeline's integration step), then launch, experiment start and end, and sample back in the lab. Fit counts are the engine's 14 checks.
+
+### Bookings
+
+Bookings are stored as `data/cache/bookings/<id>.json` (git-ignored). The lab name and contact are stripped of tags and control characters and cut to 120 and 160 characters. Status moves along `requested → confirmed → handover → launched → in_orbit → returning → delivered`; `accept` and `decline` (host) only apply to a waiting request, `cancel` only before launch, `advance` and `reset` are demo controls. Milestone dates come from the match ETA: request date, confirmation date (actual, or two days after the request), handover, launch, stay start, stay end (return) and back in the lab. The payment and rebooking policy shown is illustrative.
+
+### Real versus illustrative
+
+- **Real, with source:** launches, providers as operators of those launches, pads and dates (Launch Library 2); launch weather (Open-Meteo); space weather (NOAA SWPC); ISS orbit (CelesTrak); facts about modules and facilities; "Flown here" entries (only well-documented past experiments).
+- **Illustrative:** slots, capacity, availability, prices, fares, the platform fee, host acceptance, provider fill and earnings, and all bookings. Lab hosts are generic labels, and providers shown are not partners. There are no ratings or reviews.

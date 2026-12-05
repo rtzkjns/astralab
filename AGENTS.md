@@ -4,10 +4,15 @@ Rules for every coding agent (Claude Code, Codex, Cursor and others) and for peo
 
 ## Layout
 
-- `planner/`: API, planner site and trip view. The spec is `planner/CONTRACT.md` (API, JSON shapes, file ownership, design tokens). Data sources are explained in `planner/DATA_SOURCES.md`.
-  - backend: `server.js`, `lib/`, `test/`, `DATA_SOURCES.md`
-  - planner site: `public/index.html`, `public/app.js`, `public/styles.css`, `public/mock/`
+- `planner/`: the marketplace API and pages, the planning engine and the trip view. Specs: `planner/MARKET.md` (marketplace pages, API, design system) and `planner/CONTRACT.md` (planning engine). Data sources are explained in `planner/DATA_SOURCES.md`.
+  - backend: `server.js`, `lib/` (marketplace routes in `lib/market/`), `test/`, `DATA_SOURCES.md`
+  - design system: `public/market.css`, `public/market.js`, `public/shell.html`
+  - rides: `public/index.html`, `public/schedule.js`, `public/schedule.css`, `public/ride.html`, `public/ride.js`
+  - labs: `public/labs.html`, `public/labs.js`, `public/lab.html`, `public/lab.js`, `public/stays.css`
+  - request, bookings, providers: `public/request.html`, `public/request.js`, `public/bookings.html`, `public/booking.html`, `public/booking.js`, `public/host.html`, `public/host.js`, `public/flow.css`
+  - fit report (the former planner page): `public/report.html`, `public/app.js`, `public/styles.css`
   - trip view: `public/trip.html`, `public/trip.js`, `public/trip.css`, `public/models.js`
+  - mock data: `public/mock/` (`public/mock/market/<owner>-*.json` for the marketplace)
 - `landing/`: scroll-driven landing page
 - `minimal/`: landing story with only wide shots after liftoff
 - `mission/`: client mission dashboard

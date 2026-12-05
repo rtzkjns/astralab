@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labs in orbit · Orbit Assay</title>
+<meta name="description" content="Browse the places a space experiment can run: ISS modules and facilities, free-flyers, suborbital capsules, sounding rockets, parabolic flights and drop towers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="stays.css">
+<script src="market.js"></script>
+</head>
+<body>
+<div id="oa-top"></div>
+
+<div class="page" id="main">
+  <main class="main">
+    <section class="intro">
+      <h1 class="page-title">Labs in orbit</h1>
+      <p>Pick where your experiment lives while it runs, then book the ride that gets it there. Each listing shows the host, the specs, the house rules and the next rides that reach it.</p>
+    </section>
+    <div class="legend"><span><b>Next ride</b> real launch from Launch Library 2</span><span><b>NET</b> no earlier than</span><span><b>Estimate</b> illustrative price from catalog constants</span></div>
+
+    <div class="toolbar stays-toolbar">
+      <div class="toggle stays-kinds" id="labs-kind" role="group" aria-label="Kind of lab">
+        <button class="toggle-btn is-active" type="button" data-kind="all" aria-pressed="true">All</button>
+        <button class="toggle-btn" type="button" data-kind="iss-module" aria-pressed="false">ISS modules</button>
+        <button class="toggle-btn" type="button" data-kind="iss-facility" aria-pressed="false">ISS facilities</button>
+        <button class="toggle-btn" type="button" data-kind="free-flyer" aria-pressed="false">Free-flyers</button>
+        <button class="toggle-btn" type="button" data-kind="short" aria-pressed="false">Short flights</button>
+      </div>
+    </div>
+    <div class="search-big"><label class="sr-only" for="labs-q">Search labs</label><input id="labs-q" type="search" placeholder="Search labs, facilities, hosts: glovebox, Kibo, vacuum" autocomplete="off"></div>
+    <div class="toolbar"><div class="count-rule" id="labs-count">Loading labs</div></div>
+    <div class="updated-row"><span class="updated" id="labs-updated">Loading listings</span></div>
+
+    <div id="labs-list" aria-live="polite"></div>
+  </main>
+
+  <aside class="side">
+    <section>
+      <h2 class="section-title">How a stay works</h2>
+      <ol class="stay-steps">
+        <li><b>Ride up</b><span>Your sample flies on a real upcoming launch that reaches the lab.</span></li>
+        <li><b>Stay</b><span>It runs in the lab for the listed time, under the host's house rules.</span></li>
+        <li><b>Ride back</b><span>It returns by splashdown, capsule landing or the same site, and is delivered to your lab.</span></li>
+      </ol>
+      <p class="note">One booking covers all three: one price and one timeline.</p>
+    </section>
+    <section>
+      <h2 class="section-title">Where it runs</h2>
+      <div class="side-list" id="labs-counts"></div>
+    </section>
+    <section class="card stay-cta">
+      <h3>Not sure which lab?</h3>
+      <p>Describe the experiment and the planning engine matches a ride, a lab and a return.</p>
+      <a class="btn btn-primary btn-block" href="request.html">Request a ride</a>
+    </section>
+    <section>
+      <h2 class="section-title">About these listings</h2>
+      <p class="note">Facts are public descriptions of each facility. Hosts are generic labels, not partners. Prices are estimates from the engine's catalog constants. There are no ratings or reviews; "Flown here" lists only well-documented past experiments.</p>
+    </section>
+  </aside>
+</div>
+
+<div id="oa-foot"></div>
+
+<script>OA.mountChrome({ active: 'labs' });</script>
+<script src="labs.js"></script>
+</body>
+</html>

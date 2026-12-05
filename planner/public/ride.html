@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride · Orbit Assay</title>
+<meta name="description" content="One launch with room for experiments: slots, where your experiment stays, and launch weather.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="schedule.css">
+<script src="market.js"></script>
+</head>
+<body>
+<div id="oa-top"></div>
+
+<div class="page" id="main">
+  <main class="main" id="rd-main" aria-live="polite">
+    <a class="rd-back" href="index.html">‹ All rides</a>
+    <div class="ride-row skeleton" aria-hidden="true"></div>
+    <div class="ride-row skeleton" aria-hidden="true" style="margin-top:16px"></div>
+  </main>
+  <aside class="side" id="rd-side"></aside>
+</div>
+
+<div id="oa-foot"></div>
+
+<script src="ride.js"></script>
+</body>
+</html>

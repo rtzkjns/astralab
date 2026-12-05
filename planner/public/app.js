@@ -438,7 +438,7 @@
       const k = opt.profile && opt.profile.kind;
       return `trip.html?demo=1${k && k !== 'orbit' ? `&kind=${encodeURIComponent(k)}` : ''}`;
     }
-    return `trip.html?plan=${encodeURIComponent(result.plan_id)}&option=${encodeURIComponent(opt.id)}`;
+    return `trip.html?plan=${encodeURIComponent(result.plan_id)}&option=${encodeURIComponent(opt.id)}&back=${encodeURIComponent('report.html?plan=' + result.plan_id)}`;
   }
 
   function renderResult(r, isMock) {

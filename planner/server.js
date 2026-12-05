@@ -7,6 +7,7 @@ const { config, loadEnv } = require('./lib/env');
 const { publicCatalog } = require('./lib/catalog');
 const { getSpaceWeather } = require('./lib/sources/spaceweather');
 const plan = require('./lib/plan');
+const market = require('./lib/market');
 
 loadEnv();
 const PUBLIC = path.join(__dirname, 'public');
@@ -67,7 +68,7 @@ function serveStatic(req, res, pathname) {
   });
 }
 
-async function handleApi(req, res, pathname) {
+async function handleApi(req, res, pathname, url) {
   const cfg = config();
   const m = req.method;
   if (pathname === '/api/health') {
@@ -99,6 +100,8 @@ async function handleApi(req, res, pathname) {
     if (!p) return fail(res, 404, 'No plan with that id.', req);
     return sendJson(res, 200, { plan_id: p.plan_id, status: p.status, steps: p.steps, result: p.result, error: p.error }, req);
   }
+  // marketplace routes (rides, labs, matches, bookings, host): see MARKET.md
+  if (await market.handle(req, res, url || new URL(pathname, 'http://localhost'), { sendJson, fail, readBody })) return;
   return fail(res, 404, 'Unknown API route.', req);
 }
 
@@ -107,7 +110,7 @@ function createServer() {
     let url;
     try { url = new URL(req.url, 'http://localhost'); } catch { return fail(res, 400, 'Bad request.', req); }
     try {
-      if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url.pathname);
+      if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url.pathname, url);
       if (req.method !== 'GET' && req.method !== 'HEAD') return fail(res, 405, 'Method not allowed.', req);
       return serveStatic(req, res, url.pathname);
     } catch (err) {

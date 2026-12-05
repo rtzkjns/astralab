@@ -19,12 +19,19 @@ Then open (default port 8787):
 
 | URL | What it shows |
 | --- | --- |
-| `/` | the planner form; results appear below it |
-| `/?demo=1` | fills the example experiment and runs a real plan on this server |
-| `/?mock=1` | the saved example result in `public/mock/`, no server calls (marked as mock data) |
-| `/?plan=<plan_id>` | reopens a finished plan |
-| `/trip.html?plan=<plan_id>&option=opt_1` | the 3D trip render for one option (the planner's Visualize trip button) |
+| `/` | Rides: real upcoming launches with experiment slots. `?q=`, `dest=iss\|orbit\|suborbital`, `returns=1`, `all=1`, `view=month`, `tz=utc` |
+| `/ride.html?id=<ride id>` | one ride: slots, the stays it reaches, launch and space weather, trajectory |
+| `/labs.html` | Labs in orbit. `?kind=iss-module\|iss-facility\|free-flyer\|short` |
+| `/lab.html?id=kibo` | one listing: specs, house rules, rides that reach it, Request this lab |
+| `/request.html` | Request a ride. `?demo=1` fills and runs the example; `lab`, `ride`, `unit`, `units`, `what`, `mass_g`, `returns`, `by` prefill it |
+| `/bookings.html` | My bookings |
+| `/booking.html?id=<booking id>` | one trip: timeline, fare and payments, live conditions, demo Advance and Reset |
+| `/host.html?provider=<name>` | For providers: capacity, incoming requests, accept or decline |
+| `/report.html?plan=<plan_id>` | full fit report for one plan (the former planner page). `?demo=1` runs the example, `?mock=1` shows the saved result |
+| `/trip.html?plan=<plan_id>&option=opt_1&back=<page>` | 3D trip for one option. `back` is a same-site page such as `booking.html?id=..`; without it the link goes back to the rides |
 | `/trip.html?demo=1` | built-in demo trip, no server needed; add `&kind=suborbital`, `sounding`, `parabolic` or `drop` |
+
+Demo path: `/` → `/lab.html?id=kibo` → `/request.html?demo=1&lab=kibo` (Book this trip) → `/host.html` (Accept) → `/booking.html?id=<id>` (Advance to liftoff, Watch your ride). Bookings live in `data/cache/bookings/`; delete them to start fresh.
 
 Trip extras: `&t=<seconds along the timeline>` or `&met=<mission seconds>` opens paused at that moment.
 
@@ -53,7 +60,7 @@ All JSON. Errors are `{ "error": "plain sentence" }` with a 4xx/5xx status.
 
 Steps run in this order: `parse`, `space-weather`, `launches`, `weather`, `physics`, `rank`, `explain`. Plans are kept in memory and in `data/cache/plans/<id>.json`, so they survive a page reload (a plan interrupted by a server restart is reported as an error).
 
-Shapes are defined in `CONTRACT.md`. Additions that are backward compatible: `option.score_parts`, `option.shown_despite_failures`, `option.launch.match_reason`, `option.profile.microgravity_total_s` / `residual_range` / `orbit_basis` / `subsolar_at_launch` / `parabolas` / `drops`, `orbital_env.eclipse_fraction_worst` / `beta_typical_deg` / `f107_used` / `ap_used`, `launch_weather.criteria` / `hours_evaluated` / `days_evaluated` / `sample` / `source_name` / `source_url` (the exact Open-Meteo request, since every weather request shares one source id), `cost.is_estimate`, `result.scoring`. For a no-return option `landing` is `{ name, lat: null, lon: null, kind: "none" }`.
+Marketplace routes (`/api/rides`, `/api/rides/:id`, `/api/labs`, `/api/labs/:id`, `/api/plan/:id/matches`, `/api/bookings`, `/api/bookings/:id/action`, `/api/host`) are specified in `MARKET.md`. Shapes are defined in `CONTRACT.md`. Additions that are backward compatible: `option.score_parts`, `option.shown_despite_failures`, `option.launch.match_reason`, `option.profile.microgravity_total_s` / `residual_range` / `orbit_basis` / `subsolar_at_launch` / `parabolas` / `drops`, `orbital_env.eclipse_fraction_worst` / `beta_typical_deg` / `f107_used` / `ap_used`, `launch_weather.criteria` / `hours_evaluated` / `days_evaluated` / `sample` / `source_name` / `source_url` (the exact Open-Meteo request, since every weather request shares one source id), `cost.is_estimate`, `result.scoring`. For a no-return option `landing` is `{ name, lat: null, lon: null, kind: "none" }`.
 
 Timeline phases used: `integration`, `late-load`, `evacuation`, `liftoff`, `max-q`, `meco`, `separation`, `despin`, `orbit-insertion`, `docking`, `cruise`, `pull-up`, `pull-out`, `parabola-series`, `experiment-start`, `apex`, `apogee`, `experiment-end`, `undocking`, `deorbit`, `entry-interface`, `peak-heating`, `peak-deceleration`, `parachutes`, `landing`, `recovery`, `data-downlink`, `sample-to-lab`. `t_s` is seconds from liftoff (negative before launch).
 

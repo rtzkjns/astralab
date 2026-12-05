@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page template · Orbit Assay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="market.css">
+<script src="market.js"></script>
+</head>
+<body>
+<!-- Page template. Copy this file: keep the fonts, market.css, market.js, #oa-top, #oa-foot
+     and the OA.mountChrome call. Everything inside <main> below is SAMPLE content. -->
+<div id="oa-top"></div>
+
+<div class="page" id="main">
+  <main class="main">
+    <section class="intro">
+      <h1 class="page-title">Page template</h1>
+      <p>Sample content for page agents. Rides below are hand-written examples in the API shape, not live launches; slots and prices are illustrative.</p>
+    </section>
+    <div class="legend"><span><b>NET</b> no earlier than</span><span><b>TBD</b> to be determined</span><span><b>Estimate</b> illustrative price</span></div>
+
+    <div class="controls">
+      <label class="pill-select">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span class="ps-label">Times in <b id="tzName">your time zone</b></span>
+        <select aria-label="Time zone"><option>Local</option><option>UTC</option></select>
+      </label>
+      <label class="pill-select">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h11L9.3 8.2V13l-2.6-1.3V8.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="ps-label">Rides to</span>
+        <select aria-label="Destination"><option>All destinations</option><option>ISS</option><option>Orbit</option><option>Suborbital</option></select>
+      </label>
+    </div>
+
+    <div class="search-big"><label class="sr-only" for="q">Search</label><input id="q" type="search" placeholder="Search mission, provider, vehicle, site, lab"></div>
+
+    <div class="toolbar">
+      <div class="toggle" role="group" aria-label="Show">
+        <button class="toggle-btn is-active" type="button" aria-pressed="true">With slots</button>
+        <button class="toggle-btn" type="button" aria-pressed="false">All launches</button>
+      </div>
+      <div class="toggle" role="group" aria-label="View">
+        <button class="toggle-btn is-active" type="button" aria-pressed="true">List</button>
+        <button class="toggle-btn" type="button" aria-pressed="false">Next 10</button>
+      </div>
+      <div class="count-rule">5 of 5 sample rides</div>
+    </div>
+    <div class="updated-row">
+      <span class="updated">Sample data · not live</span>
+      <button class="refresh" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button>
+    </div>
+
+    <div class="ride-list" id="rides"></div>
+
+    <h2 class="section-title" style="margin-top:36px">States</h2>
+    <div class="ride-list">
+      <div class="ride-row skeleton" aria-hidden="true"></div>
+      <div class="empty"><b>No rides match</b>Try another destination or clear the search.</div>
+      <div class="error" role="alert"><b>Could not load rides</b>The schedule service did not answer. Try Refresh.</div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:36px">Card, kv, table, buttons</h2>
+    <div class="card">
+      <h3>Middeck locker <span class="badge b-est">Estimate</span></h3>
+      <dl class="kv">
+        <dt>Volume</dt><dd>about 57 L, up to about 25 kg</dd>
+        <dt>Handover</dt><dd>L−30 days</dd>
+        <dt>Price</dt><dd>$96,000 (sample)</dd>
+      </dl>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn btn-primary" href="request.html">Request a ride</a>
+        <button class="btn btn-navy" type="button">Book slot</button>
+        <button class="btn btn-ghost" type="button">Compare</button>
+        <button class="btn btn-ghost btn-sm" type="button">Details</button>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-top:16px">
+      <table class="table">
+        <thead><tr><th>Unit</th><th>Handover</th><th class="r">Left</th><th class="r">Price</th></tr></thead>
+        <tbody>
+          <tr><td>Middeck locker</td><td>L−30 days</td><td class="r">4</td><td class="r">$96k</td></tr>
+          <tr><td>Cold stowage +4 °C</td><td>L−2 days</td><td class="r">2</td><td class="r">$64k</td></tr>
+          <tr><td>1U box</td><td>L−30 days</td><td class="r">6</td><td class="r">$18k</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <aside class="side">
+    <section>
+      <h2 class="section-title">Labs in orbit</h2>
+      <div class="side-list">
+        <a class="side-item" href="lab.html?id=kibo"><span class="thumb" id="thumb1"></span><span><span class="si-title">Kibo</span><span class="si-meta">JAXA and partners · ISS</span></span></a>
+        <a class="side-item" href="lab.html?id=columbus"><span class="thumb" id="thumb2"></span><span><span class="si-title">Columbus</span><span class="si-meta">ESA and partners · ISS</span></span></a>
+        <a class="side-item" href="lab.html?id=cold-atom-lab"><span class="thumb" id="thumb3"></span><span><span class="si-title">Cold Atom Lab</span><span class="si-meta">Facility in Destiny · ISS</span></span></a>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Badges</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="badge b-return">Returns</span><span class="badge b-cold">Cold stowage</span><span class="badge b-iss">ISS</span>
+        <span class="badge b-orbit">Orbit</span><span class="badge b-sub">Suborbital</span><span class="badge b-est">Estimate</span><span class="badge b-live">Live</span>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<div id="oa-foot"></div>
+
+<script>
+  OA.mountChrome({ active: 'rides' });
+  document.getElementById('tzName').textContent = OA.tzLabel();
+  ['thumb1', 'thumb2', 'thumb3'].forEach((id) => { document.getElementById(id).innerHTML = OA.render.mark({ ring: '#c9d3e0', core: '#a4b8ff', moon: '#d6b47c' }); });
+
+  // SAMPLE rides in the /api/rides shape (hand-written, not live data).
+  const now = Date.now(), day = 86400000;
+  const iso = (d, h) => { const t = new Date(now + d * day); t.setUTCHours(h, 0, 0, 0); return t.toISOString(); };
+  const SAMPLE = [
+    { id: 'sample-1', mission: 'Cargo Dragon resupply (sample)', vehicle: 'Falcon 9', provider: { name: 'SpaceX', country: 'US' },
+      pad: { name: 'SLC-40', site: 'Cape Canaveral SFS', country: 'US' }, net: iso(9, 15), net_precision: 'Hour',
+      bookable: true, slots_left: 9, from_price_usd: 18000, tags: ['iss', 'returns', 'cold'] },
+    { id: 'sample-2', mission: 'Rideshare to sun-synchronous orbit (sample)', vehicle: 'Falcon 9', provider: { name: 'SpaceX', country: 'US' },
+      pad: { name: 'SLC-4E', site: 'Vandenberg SFB', country: 'US' }, net: iso(16, 18), net_precision: 'Day',
+      bookable: true, slots_left: 2, from_price_usd: 42000, tags: ['orbit', 'returns'] },
+    { id: 'sample-3', mission: 'Suborbital research flight (sample)', vehicle: 'New Shepard', provider: { name: 'Blue Origin', country: 'US' },
+      pad: { name: 'Launch Site One', site: 'West Texas', country: 'US' }, net: iso(40, 14), net_precision: 'Month',
+      bookable: true, slots_left: 6, from_price_usd: 9500, tags: ['suborbital'] },
+    { id: 'sample-4', mission: 'Cygnus resupply (sample)', vehicle: 'Falcon 9', provider: { name: 'Northrop Grumman', country: 'US' },
+      pad: { name: 'SLC-40', site: 'Cape Canaveral SFS', country: 'US' }, net: iso(120, 0), net_precision: 'Quarter',
+      bookable: true, slots_left: 4, from_price_usd: 15000, tags: ['iss'] },
+    { id: 'sample-5', mission: 'Communications satellite batch (sample)', vehicle: 'Falcon 9', provider: { name: 'SpaceX', country: 'US' },
+      pad: { name: 'SLC-4E', site: 'Vandenberg SFB', country: 'US' }, net: iso(3, 2), net_precision: 'Hour',
+      bookable: false, slots_left: 0, tags: [] },
+  ];
+  document.getElementById('rides').innerHTML = SAMPLE.map((r) => OA.render.rideRow(r, { href: '#' })).join('');
+</script>
+</body>
+</html>

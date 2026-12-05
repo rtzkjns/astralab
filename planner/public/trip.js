@@ -168,9 +168,23 @@
   const optionId = params.get('option');
   const isDemo = params.get('demo') === '1' || params.get('demo') === 'true';
   (function setBackLinks() {
-    const back = location.protocol === 'file:' ? 'index.html' : '/' + (planId ? '?plan=' + encodeURIComponent(planId) : '');
-    $('backLink').href = back;
-    $('msgBack').href = back;
+    // ?back=<same-site page> returns there (booking, ride, matches); otherwise back to the rides schedule.
+    let href = location.protocol === 'file:' ? 'index.html' : '/';
+    let label = 'Back to rides';
+    const raw = params.get('back');
+    if (raw && location.protocol !== 'file:') {
+      try {
+        const u = new URL(raw, location.href);
+        if (u.origin === location.origin && /^\/[a-z0-9-]+\.html$/i.test(u.pathname)) {
+          href = u.pathname + u.search;
+          const page = u.pathname.slice(1).toLowerCase();
+          label = ({ 'booking.html': 'Back to booking', 'ride.html': 'Back to ride', 'request.html': 'Back to matches',
+            'report.html': 'Back to report', 'lab.html': 'Back to lab', 'index.html': 'Back to rides' })[page] || 'Back';
+        }
+      } catch (e) { /* malformed back: keep the default */ }
+    }
+    $('backLink').href = href; $('backLink').textContent = label;
+    $('msgBack').href = href; $('msgBack').textContent = label;
   })();
   async function loadOption() {
     if (isDemo || !planId) {
@@ -550,7 +564,10 @@
 
     /* ---------- text ---------- */
     $('tripTitle').textContent = (opt.platform && opt.platform.name) || 'Flight option';
-    const where = [launch.site_name, launch.city].filter(Boolean).join(', ');
+    // Drop words the city repeats from the site name ("..., Cape Canaveral" + "Cape Canaveral, Florida").
+    const cityParts = String(launch.city || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const siteName = String(launch.site_name || '').split(',').map((x) => x.trim()).filter((x) => x && !cityParts.includes(x)).join(', ');
+    const where = [siteName, cityParts.join(', ')].filter(Boolean).join(', ');
     const prec = launch.net_precision && !/second|minute|hour/i.test(launch.net_precision) ? String(launch.net_precision).toLowerCase().replace(/^quarter \d$/, 'quarter').replace(/^year half \d$/, 'half year') : null;
     const est = launch.date_source === 'cadence-estimate' ? ' (estimated date)' : launch.date_source === 'on-demand' ? ' (on demand)'
       : launch.date_source === 'launch-library-2' ? ' (Launch Library 2' + (prec ? ', date known to the ' + prec : '') + ')' : '';

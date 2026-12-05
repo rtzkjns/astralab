@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For providers · Orbit Assay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="flow.css">
+<script src="market.js"></script>
+<script src="booking.js"></script>
+<script src="host.js"></script>
+</head>
+<body>
+<div id="oa-top"></div>
+<div class="page" id="main">
+  <main class="main">
+    <section class="intro">
+      <h1 class="page-title">For providers</h1>
+      <p>Your launches with experiment capacity, how full they are, and the requests labs have sent you.</p>
+    </section>
+    <div class="controls">
+      <label class="pill-select">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V6l5-3 5 3v7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="ps-label">Provider</span>
+        <select id="prov" aria-label="Provider"><option>Loading</option></select>
+      </label>
+      <button class="btn btn-ghost btn-sm" type="button" disabled aria-describedby="cap-note">Edit capacity (demo)</button>
+      <span class="note" id="cap-note">Capacity is generated from each launch for this demo, so editing is off.</span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <h2 class="section-title">Incoming requests</h2>
+    <div id="requests"></div>
+    <h2 class="section-title">Manifest</h2>
+    <div id="manifest"></div>
+  </main>
+  <aside class="side">
+    <h2 class="section-title">How it works</h2>
+    <section class="card how"><ol>
+      <li>Labs request a trip; the engine picks your launch when it fits.</li>
+      <li>You accept or decline here.</li>
+      <li>The lab hands over the sample before your cutoff.</li>
+    </ol></section>
+    <h2 class="section-title">About this data</h2>
+    <section class="card" id="host-note"><p class="note">Launches are real (Launch Library 2). Capacity, fill, requests and earnings are illustrative, and the providers shown are not partners.</p></section>
+  </aside>
+</div>
+<div id="oa-foot"></div>
+</body>
+</html>

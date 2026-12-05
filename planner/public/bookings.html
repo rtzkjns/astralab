@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My bookings · Orbit Assay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%225.6%22 fill=%22none%22 stroke=%22%2313325c%22 stroke-width=%222%22 transform=%22rotate(-28 16 16)%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230b2342%22/%3E%3Ccircle cx=%2227%22 cy=%2210.3%22 r=%222.2%22 fill=%22%23b23a1e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="flow.css">
+<script src="market.js"></script>
+<script src="booking.js"></script>
+</head>
+<body>
+<div id="oa-top"></div>
+<div class="page" id="main">
+  <main class="main">
+    <section class="intro">
+      <h1 class="page-title">My bookings</h1>
+      <p>Every trip you booked: ride up, stay, ride back. Bookings are kept on this demo server; there are no accounts.</p>
+    </section>
+    <div class="toolbar"><div class="count-rule" id="bk-count">Bookings</div></div>
+    <div class="ride-list" id="bookings-list"></div>
+  </main>
+  <aside class="side">
+    <h2 class="section-title">Need another trip?</h2>
+    <section class="card"><p>Describe the experiment and we match a ride, a lab and a return.</p><a class="btn btn-primary btn-block" href="request.html">Request a ride</a></section>
+    <h2 class="section-title">Statuses</h2>
+    <section class="card status-legend">
+      <p><span class="badge b-warn">Waiting</span> the provider has not answered</p>
+      <p><span class="badge b-ok">Confirmed</span> your slot is held</p>
+      <p><span class="badge b-live">Launched</span> the sample is flying</p>
+      <p class="note">Bookings and statuses are illustrative.</p>
+    </section>
+  </aside>
+</div>
+<script>OA.mountChrome({ active: 'bookings' });</script>
+<div id="oa-foot"></div>
+</body>
+</html>
