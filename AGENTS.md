@@ -13,6 +13,7 @@ Rules for every coding agent (Claude Code, Codex, Cursor and others) and for peo
 - `mission/`: client mission dashboard
 - `.claude/agents/`: one role agent per area, plus an integrator
 - `factory/`: the multi-agent script that built the planner
+- `loops/`: loop engineering for the marketplace. Every booking runs through a loop of agents with checks, evaluators and lab, provider and ops gates; see `loops/README.md`
 
 Work inside your area. If you need a change in someone else's area, keep it small and say so in the commit message.
 
