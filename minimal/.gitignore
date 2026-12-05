@@ -1,3 +1,4 @@
 assets/src/
 .DS_Store
 .vercel
+.env*
