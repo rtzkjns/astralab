@@ -606,6 +606,164 @@
     $('hDose').textContent = oe && isNum(oe.dose_mgy_per_day) ? oe.dose_mgy_per_day.toFixed(2) + ' mGy' : 'Not applicable';
     $('hFoot').textContent = data.demo ? 'Demo values. Altitude and velocity are modelled for the render.' : 'Conditions from the plan. Altitude and velocity are modelled for the render.';
 
+    /* ---------- full conditions panel: every environment variable we have ---------- */
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const sci = (g) => {
+      if (!isNum(g)) return null;
+      if (g >= 0.01) return g.toFixed(2).replace(/\.?0+$/, '') + ' g';
+      const e = Math.floor(Math.log10(g));
+      const m = g / Math.pow(10, e);
+      const sup = String(e).replace('-', '⁻').replace(/\d/g, (d) => SUP[d]);
+      return (Math.abs(m - 1) < 0.05 ? '' : m.toFixed(1).replace(/\.0$/, '') + '×') + '10' + sup + ' g';
+    };
+    const fmtDur = (s) => (s >= DAY ? (s / DAY).toFixed(s >= 10 * DAY ? 0 : 1).replace(/\.0$/, '') + ' days' : s >= 3600 ? (s / 3600).toFixed(1).replace(/\.0$/, '') + ' h' : s >= 60 ? Math.round(s / 60) + ' min' : Math.round(s) + ' s');
+    const n1 = (v, u, d = 1) => (isNum(v) ? (+v).toFixed(d).replace(/\.0+$/, '') + (u ? ' ' + u : '') : null);
+    const row = (k, v) => (v === null || v === undefined || v === '' ? '' : '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>');
+    const sect = (title, rows, src, open) => (rows.join('') ? '<details' + (open ? ' open' : '') + '><summary>' + esc(title) + '</summary><dl>' + rows.join('') + '</dl>' + (src ? '<p class="src">' + esc(src) + '</p>' : '') + '</details>' : '');
+    const PRO = opt.profile || {};
+    const MET = opt.metrics || {};
+    const lwv = lw.values || {};
+    const panel = [];
+    if (lw.mode && lw.mode !== 'not-applicable') {
+      panel.push(sect('Launch site weather', [
+        row('Go probability', isNum(lw.go_probability) ? Math.round(lw.go_probability * 100) + '%' : null),
+        row('Main risk', lw.worst_factor || 'None flagged'),
+        row('Temperature', n1(lwv.temp_c, '°C')),
+        row('Wind', n1(lwv.wind_speed_kt, 'kt', 0)),
+        row('Gusts', n1(lwv.wind_gust_kt, 'kt', 0)),
+        row('Upper winds, 250 hPa', n1(lwv.upper_wind_kt, 'kt', 0)),
+        row('Cloud cover', n1(lwv.cloud_mean_pct, '%', 0)),
+        row('Low cloud', n1(lwv.cloud_low_pct, '%', 0)),
+        row('Rain chance', n1(lwv.precip_prob_pct, '%', 0)),
+        row('Rain', n1(lwv.precip_mm, 'mm')),
+        row('Storm energy (CAPE)', n1(lwv.cape_jkg, 'J/kg', 0)),
+        row('Based on', lw.mode === 'forecast' ? 'Forecast for the window' : lw.mode === 'climatology' ? 'Climatology' + (lw.days_evaluated ? ', ' + lw.days_evaluated + ' days' : '') : lw.mode),
+      ], (lw.source_name || 'Open-Meteo') + (lw.sample ? ', saved sample' : ''), true));
+    }
+    panel.push(sect('Space weather at launch', [
+      row('Kp expected', n1(sw.kp_expected, '', 1)),
+      row('Ap expected', n1(sw.ap_expected, '', 0)),
+      row('Solar flux F10.7', n1(sw.f107, 'sfu', 0)),
+      row('Risk', sw.risk),
+      row('Based on', sw.mode ? String(sw.mode).replace(/-/g, ' ') : null),
+    ], 'NOAA SWPC', true));
+    panel.push('<div id="swNow"></div>');
+    if (oe) {
+      panel.push(sect('Orbit environment', [
+        row('Altitude', n1(PRO.altitude_km, 'km', 0)),
+        row('Inclination', n1(PRO.inclination_deg, '°', 1)),
+        row('One orbit', n1(PRO.period_min, 'min', 1)),
+        row('Orbits per day', n1(oe.orbits_per_day, '', 1)),
+        row('Microgravity', PRO.residual_range || sci(PRO.residual_g)),
+        row('Air density', isNum(oe.density_kg_m3) ? oe.density_kg_m3.toExponential(1) + ' kg/m³' : null),
+        row('Drag on the craft', sci(oe.drag_residual_g)),
+        row('Radiation dose', n1(oe.dose_mgy_per_day, 'mGy/day', 2)),
+        row('South Atlantic Anomaly passes', n1(oe.saa_crossings_per_day, 'per day', 0)),
+        row('Time in shadow', isNum(oe.eclipse_fraction) ? Math.round(oe.eclipse_fraction * 100) + '% of each orbit' : null),
+        row('Sunlight per orbit', n1(oe.sunlit_min_per_orbit, 'min', 0)),
+        row('Outside temperature', isNum(oe.thermal_min_c) && isNum(oe.thermal_max_c) ? oe.thermal_min_c + ' to ' + oe.thermal_max_c + ' °C' : null),
+      ], 'Physics model (DATA_SOURCES.md) with solar activity from NOAA', false));
+    }
+    panel.push(sect('Loads at the sample', [
+      row('Peak launch load', n1(MET.peak_launch_g, 'g', 1)),
+      row('Peak reentry load', n1(MET.peak_reentry_g, 'g', 1)),
+      row('Vibration', n1(MET.vibration_grms, 'grms', 1)),
+      row('Total radiation dose', n1(MET.dose_total_mgy, 'mGy', 1)),
+      row('Thermal cycles', n1(MET.thermal_cycles, '', 0)),
+      row('Microgravity time', isNum(PRO.microgravity_s) ? fmtDur(PRO.microgravity_s) : null),
+      row('Time to your lab', n1(PRO.time_to_lab_h, 'h after landing', 0)),
+    ], 'Estimates from the planning engine', false));
+    const checks = Array.isArray(opt.checks) ? opt.checks : [];
+    if (checks.length) {
+      const rq = checks.map((c) => '<div class="req"><dt><span class="dot ' + esc(c.status) + '"></span>' + esc(c.label) + '</dt><dd>' + esc(c.value) + '<small>need ' + esc(c.limit) + '</small></dd></div>').join('');
+      panel.push('<details><summary>Your requirements, ' + checks.filter((c) => c.status === 'pass').length + ' of ' + checks.length + ' met</summary><dl>' + rq + '</dl></details>');
+    }
+    $('hudMore').innerHTML = panel.join('');
+    fetch('/api/conditions/now', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => {
+      const el = document.getElementById('swNow');
+      if (!d || !el) return;
+      el.outerHTML = sect('Space weather now', [
+        row('Kp now', n1(d.kp_now, '', 1)), row('Kp max, last 24 h', n1(d.kp_max_24h, '', 1)),
+        row('Solar wind', n1(d.solar_wind_kms, 'km/s', 0)), row('Magnetic field Bz', n1(d.bz_nt, 'nT', 0)),
+        row('Protons ≥10 MeV', n1(d.proton_10mev_pfu, 'pfu', 2)), row('X-ray class', d.xray_class),
+        row('Solar flux F10.7', n1(d.f107_now, 'sfu', 0)),
+      ], 'NOAA SWPC, ' + (d.sample ? 'saved sample' : 'live') + (d.fetched_at ? ', ' + new Date(d.fetched_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''), false);
+    });
+
+    /* ---------- live readout and story captions ---------- */
+    const hudNow = $('hudNow');
+    const peakL = num(MET.peak_launch_g, 4);
+    const peakR = num(MET.peak_reentry_g, 6);
+    const resid = num(PRO.residual_g, 1e-4);
+    const doseDay = oe && isNum(oe.dose_mgy_per_day) ? oe.dose_mgy_per_day : null;
+    const periodMin = num(PRO.period_min, 92);
+    const sunFrac = oe && isNum(oe.eclipse_fraction) ? 1 - oe.eclipse_fraction : 0.62;
+    let lastNow = '';
+    function updateNow(t, met) {
+      const rows = [];
+      if (KIND === 'orbit') {
+        const land = M.T_land || M.T_deorb + 2400;
+        let acc;
+        if (met < 0) acc = '1 g, on the ground';
+        else if (met < M.T_ins) { const x = met / M.T_ins; acc = (1 + (peakL - 1) * Math.sin(Math.min(1, x * 1.15) * Math.PI / 2) * (x > 0.86 ? 0.35 : 1)).toFixed(1) + ' g'; }
+        else if (met < M.T_deorb) acc = sci(resid) + ', microgravity';
+        else if (met < land) { const x = (met - M.T_deorb) / Math.max(1, land - M.T_deorb); acc = Math.max(0.01, peakR * Math.exp(-Math.pow((x - 0.55) / 0.12, 2))).toFixed(1) + ' g'; }
+        else acc = '1 g, back on Earth';
+        rows.push(['Acceleration', acc]);
+        if (met >= M.T_ins && met < M.T_deorb) {
+          const ph = (((met - M.T_ins) / 60) % periodMin) / periodMin;
+          rows.push(['Sunlight', ph < sunFrac ? 'In sunlight' : "In Earth's shadow"]);
+          if (oe && isNum(oe.thermal_min_c)) rows.push(['Outside', (ph < sunFrac ? oe.thermal_max_c : oe.thermal_min_c) + ' °C']);
+          if (doseDay !== null) rows.push(['Dose so far', (doseDay * (met - M.T_ins) / DAY).toFixed(1) + ' mGy']);
+        } else if (met >= M.T_deorb && doseDay !== null) {
+          rows.push(['Dose so far', (doseDay * (M.T_deorb - M.T_ins) / DAY).toFixed(1) + ' mGy']);
+        }
+      } else if (met < 0) rows.push(['Acceleration', '1 g, on the ground']);
+      const html = rows.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
+      if (html !== lastNow) { lastNow = html; hudNow.innerHTML = html; hudNow.hidden = !html; }
+    }
+    const capBox = $('storyCap');
+    const siteTxt = launch.city || launch.site_name || 'the launch site';
+    const landTxt = landing.name || 'the landing site';
+    const g1 = (v) => (isNum(v) ? (+v).toFixed(1).replace(/\.0$/, '') : '?');
+    const TL = M.tl.slice().sort((a, b) => a.t_s - b.t_s);
+    function capFor(e) {
+      if (!e) return { t: 'Your experiment, start to finish', p: 'From ' + siteTxt + ' to ' + landTxt + '. Scroll to follow each stage and the conditions your sample sees.' };
+      const s = (e.phase + ' ' + e.label).toLowerCase();
+      if (/integrat|handover|cartridge/.test(s)) return { t: e.label, p: 'The sample is sealed in its cartridge and handed over at ' + siteTxt + '.' };
+      if (/liftoff|takeoff|release/.test(s)) return { t: 'Liftoff', p: (launch.vehicle ? launch.vehicle + ' leaves ' : 'Launch from ') + siteTxt + '. Launch weather ' + (isNum(lw.go_probability) ? Math.round(lw.go_probability * 100) + '% go' : 'not applicable') + (lw.worst_factor ? ', main risk ' + lw.worst_factor : '') + '. Peak load at the sample about ' + g1(MET.peak_launch_g) + ' g.' };
+      if (/max-q|max q/.test(s)) return { t: 'Max-Q', p: 'Highest aerodynamic pressure. Vibration at the sample about ' + g1(MET.vibration_grms) + ' grms.' };
+      if (/meco|separation/.test(s)) return { t: e.label, p: 'The first stage separates and the upper stage keeps climbing.' };
+      if (/insertion|in orbit|seco|deploy/.test(s)) return { t: e.label, p: 'In orbit at ' + g1(PRO.altitude_km) + ' km and ' + g1(PRO.inclination_deg) + '°, one orbit every ' + g1(PRO.period_min) + ' minutes.' };
+      if (/experiment.?start|starts/.test(s)) return { t: e.label, p: 'Microgravity about ' + (sci(resid) || 'n/a') + '. Radiation about ' + (doseDay !== null ? doseDay.toFixed(2) + ' mGy a day' : 'n/a') + (oe && isNum(oe.saa_crossings_per_day) ? ', with ' + oe.saa_crossings_per_day + ' South Atlantic Anomaly passes a day.' : '.') };
+      if (/experiment.?end|ends/.test(s)) return { t: e.label, p: 'The run is over. Total dose about ' + g1(MET.dose_total_mgy) + ' mGy.' };
+      if (/deorbit/.test(s)) return { t: 'Deorbit burn', p: 'The capsule slows down and starts its fall back to Earth.' };
+      if (/entry|heating/.test(s)) return { t: e.label, p: 'Reentry. Peak deceleration at the sample about ' + g1(MET.peak_reentry_g) + ' g.' };
+      if (/parachute|chute/.test(s)) return { t: e.label, p: 'Parachutes open over ' + landTxt + '.' };
+      if (/lab/.test(s)) return { t: e.label, p: 'The sample is back in your lab about ' + g1(PRO.time_to_lab_h) + ' hours after landing, with its full flight record.' };
+      if (/land|splash|touchdown|runway/.test(s)) return { t: e.label, p: 'Down at ' + landTxt + '.' };
+      return { t: e.label || e.phase, p: '' };
+    }
+    let lastCap = null;
+    let capTimer = 0;
+    function updateCaption(t, met) {
+      let e = null;
+      if (t >= num(M.S && M.S.zoom, 0)) for (const x of TL) { if (x.t_s <= met + 0.5) e = x; else break; }
+      const key = e ? e.t_s + '|' + e.label : 'intro';
+      if (key === lastCap) return;
+      lastCap = key;
+      const c = capFor(e);
+      capBox.classList.add('fade');
+      clearTimeout(capTimer);
+      capTimer = setTimeout(() => {
+        $('capK').textContent = e ? metText(M, e.t_s) : '';
+        $('capT').textContent = c.t;
+        $('capP').textContent = c.p;
+        capBox.classList.remove('fade');
+      }, 160);
+    }
+
     /* ---------- geometry on the globe ---------- */
     const Ls = latLon(launch.lat, launch.lon);
     const { east: EAST, north: NORTH } = frameAt(Ls);
@@ -1906,6 +2064,8 @@
       const nk = st.minimal > 0.5 || (KIND === 'drop' && t >= S.zoom) ? KIND : t < (ROCKET ? S.cross : S.zoom) ? 'globe' : '';
       const nt = nk ? notes[nk === 'orbit' || nk === 'suborbital' || nk === 'parabolic' || nk === 'drop' ? nk : 'globe'] : '';
       if (note.textContent !== nt) { note.textContent = nt; stackSmall(); }
+      updateNow(t, met);
+      updateCaption(t, met);
     }
     // small screens: the readout sits above the timeline, the note above it, the counter above the note
     function stackSmall() {
@@ -1974,6 +2134,11 @@
     }
 
     let story = 0;
+    const scrollEl = document.getElementById('scrollStory');
+    const SCROLL = !!scrollEl && !params.has('play');
+    let target = 0;
+    const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollToStory = (s) => window.scrollTo(0, (clamp(s, 0, M.end) / M.end) * maxScroll());
     let playing = false;
     let speed = 1;
     let wasPlaying = false;
@@ -2000,12 +2165,12 @@
       wasPlaying = playing;
       setPlaying(false);
       track.setPointerCapture(e.pointerId);
-      story = storyFromX(e.clientX);
+      if (SCROLL) scrollToStory(storyFromX(e.clientX)); else story = storyFromX(e.clientX);
       track.focus({ preventScroll: true });
     });
     track.addEventListener('pointermove', (e) => {
       const s = storyFromX(e.clientX);
-      if (dragging) story = s;
+      if (dragging) { if (SCROLL) scrollToStory(s); else story = s; }
       const r = track.getBoundingClientRect();
       const m = metAt(M, s);
       $('tipPhase').textContent = phaseAt(M, s, m);
@@ -2028,7 +2193,7 @@
       else if (e.key === 'Home') s = 0;
       else if (e.key === 'End') s = M.end;
       else if (e.key === ' ' || e.key === 'k') { e.preventDefault(); playBtn.click(); return; }
-      if (s !== null) { e.preventDefault(); story = clamp(s, 0, M.end); }
+      if (s !== null) { e.preventDefault(); if (SCROLL) scrollToStory(s); else story = clamp(s, 0, M.end); }
     });
     function updateTimeline(t, met) {
       const pct = (t / M.end) * 100;
@@ -2087,10 +2252,25 @@
     }
 
     // start: ?t=<story seconds> or ?met=<mission seconds> jumps there paused; reduced motion starts paused at the end
+    // Scroll story: the page scroll sets the trip time, like the landing page. ?play=1 keeps the old player.
     if (params.has('t')) story = clamp(parseFloat(params.get('t')) || 0, 0, M.end);
     else if (params.has('met')) story = storyAt(M, parseFloat(params.get('met')) || 0);
-    else if (REDUCE) story = M.end;
-    setPlaying(!params.has('t') && !params.has('met') && !REDUCE);
+    else if (REDUCE && !SCROLL) story = M.end;
+    if (SCROLL) {
+      document.documentElement.classList.add('scroll-mode');
+      setPlaying(false);
+      target = story;
+      const hint = $('scrollHint');
+      window.addEventListener('scroll', () => {
+        target = clamp(window.scrollY / maxScroll(), 0, 1) * M.end;
+        if (window.scrollY > 30) hint.classList.add('gone');
+      }, { passive: true });
+      if (story > 0) requestAnimationFrame(() => scrollToStory(story));
+    } else {
+      $('scrollHint').hidden = true;
+      if (scrollEl) scrollEl.hidden = true;
+      setPlaying(!params.has('t') && !params.has('met') && !REDUCE);
+    }
     window.__trip.seek = (s) => { story = clamp(s, 0, M.end); };
     window.__trip.end = M.end;
 
@@ -2101,6 +2281,7 @@
       const dt = Math.min(0.05, raw);
       last = now;
       time += dt;
+      if (SCROLL) story += (target - story) * (1 - Math.exp(-Math.min(0.5, raw) * 6));
       if (playing && !dragging) {
         story += Math.min(0.25, raw) * speed;
         if (story >= M.end) { story = M.end; setPlaying(false); }
