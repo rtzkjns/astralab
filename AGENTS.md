@@ -27,12 +27,15 @@ OA_OFFLINE=1 node --test test/  # tests on saved samples
 
 `landing/`, `minimal/` and `mission/` are static and open from file://. `landing/index.html?p=0.5` jumps to a scroll point.
 
-Check visual changes with headless Chrome screenshots, never a visible browser window. Stop any server you start by its PID.
+Check visual changes with headless Chrome screenshots, never a visible browser window: `node tools/shot.js <url> <out.png> [--width 560] [--wait "<js expr>"] [--full]` prints console errors too. For scripted clicks, use `tools/cdp.js`. Stop any server you start by its PID.
 
 ## Git
 
-- One shared branch, `main`. Run `git pull --rebase` before you start and before you push.
-- Stage only your own paths (`git add planner/`), never `git add -A` at the root: other agents may have work in progress here.
+- One shared branch, `main`.
+- Agents on the team Mac share one working tree, `~/orbit-assay`, and other agents' unfinished edits sit in it. Never `git stash`, `git reset`, `git checkout -- <file>` or `git clean` files you did not change.
+- Commit only your own paths: `git add <your paths> && git commit -m "..." -- <your paths>`. Never `git add -A` or `git commit -a`.
+- Then `git push`. If it is rejected because someone pushed from another machine, run `git fetch && git rebase origin/main` only when `git status` shows nobody else's changes; otherwise tell the user.
+- On another machine, use your own clone and `git pull --rebase` before you push.
 - Small commits with short sentence-case messages that say what changed.
 - No force pushes to `main`.
 - CI runs the planner tests, a syntax check and a secret scan on every push. If it goes red, fix that first.
