@@ -231,7 +231,7 @@ button { font: inherit; color: inherit; }
 .swatch-ground { background: var(--ground); margin-left: 10px; }
 .metric { padding: 10px 0 8px; border-bottom: 1px solid var(--rule-2); }
 .metric-name { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 7px; }
-.metric-name span { color: var(--mute); font-size: 13px; }
+.metric-name .mnote { color: var(--mute); font-size: 13px; }
 .mbar { display: grid; grid-template-columns: 1fr 64px; align-items: center; gap: 10px; height: 18px; }
 .mbar i { display: block; height: 8px; width: var(--w); border-radius: 2px; }
 .mbar-flight { background: var(--flight); }

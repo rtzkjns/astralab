@@ -1,0 +1,20 @@
+{
+  "maxParallel": 3,
+  "maxIter": 3,
+  "budgetUsd": 8,
+  "cardBudgetUsd": 1.5,
+  "models": {
+    "default": "claude-sonnet-5-5",
+    "booking-spec-writer": "claude-sonnet-5-5",
+    "flight-analyst": "claude-haiku-5-5",
+    "lab-liaison": "claude-haiku-5-5",
+    "manifest-writer": "claude-haiku-5-5",
+    "page-builder": "claude-sonnet-5-5",
+    "page-evaluator": "claude-sonnet-5-5",
+    "brief-reviewer": "claude-haiku-5-5",
+    "release-manager": "claude-haiku-5-5"
+  },
+  "deploy": {
+    "command": "npx --yes vercel@latest deploy --prod --yes --scope rtzkjns-projects"
+  }
+}

@@ -1,0 +1,31 @@
+// The provider's cargo manifest must describe exactly the sample in the booking and hand it over in time.
+import { readJSON, fail, pass, isStr, isNum, near } from './lib.mjs';
+
+const f = readJSON('out/manifest.json');
+const b = readJSON('booking.json');
+const s = (b.spec && b.spec.sample) || {};
+const P = [];
+if (f.booking !== b.booking_id) P.push(`booking must be ${b.booking_id}`);
+if (f.provider !== b.provider.name) P.push(`provider must be ${b.provider.name}`);
+if (f.slot !== b.provider.slot) P.push(`slot must be "${b.provider.slot}"`);
+const p = f.payload || {};
+if (!isStr(p.name)) P.push('payload.name must describe the cartridge');
+if (isNum(s.mass_g) && !near(p.massKg, s.mass_g / 1000, s.mass_g / 1000 * 0.01)) P.push(`payload.massKg must be ${s.mass_g / 1000} (sample ${s.mass_g} g)`);
+const dims = String(s.dimensions_mm || '').split(/\s*x\s*/i).map(Number).filter(Number.isFinite);
+if (dims.length === 3 && JSON.stringify(p.dimensionsMm) !== JSON.stringify(dims)) P.push(`payload.dimensionsMm must be ${JSON.stringify(dims)}`);
+const pw = b.spec && b.spec.needs && b.spec.needs.power_w;
+if (isNum(pw) && p.powerW !== pw) P.push(`payload.powerW must be ${pw}`);
+if (s.hazard && p.hazard !== s.hazard) P.push(`payload.hazard must be "${s.hazard}"`);
+if (isNum(s.max_g_load) && p.maxGLoad !== s.max_g_load) P.push(`payload.maxGLoad must be ${s.max_g_load}`);
+if (isNum(s.radiation_limit_mgy) && p.radiationLimitMgy !== s.radiation_limit_mgy) P.push(`payload.radiationLimitMgy must be ${s.radiation_limit_mgy}`);
+const h = f.handover || {};
+const launch = Date.parse(b.option.launch.window_start);
+const integ = (b.option.timeline || []).find((t) => t.phase === 'integration');
+const hd = Date.parse(h.date);
+if (Number.isNaN(hd)) P.push('handover.date must be an ISO date');
+else if (integ && Math.abs(hd - (launch + integ.t_s * 1000)) > 86400000) P.push(`handover.date must be ${new Date(launch + integ.t_s * 1000).toISOString().slice(0, 10)}, when the option's timeline hands the cartridge to the integrator`);
+else if (!integ && launch - hd < 7 * 86400000) P.push('handover.date must be at least 7 days before launch');
+if (!isStr(h.site)) P.push('handover.site must say where the cartridge is handed over');
+if (!f.return || f.return.site !== b.option.landing.name) P.push(`return.site must be "${b.option.landing.name}"`);
+if (P.length) fail(P);
+pass(`${p.massKg} kg, ${JSON.stringify(p.dimensionsMm)} mm, handover ${h.date.slice(0, 10)} for ${f.provider}`);

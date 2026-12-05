@@ -1,0 +1,283 @@
+{
+  "name": "booking",
+  "title": "Booking loop: from a booked slot to a live mission page",
+  "template": "mission",
+  "symlink": [
+    "assets",
+    "vendor"
+  ],
+  "cards": [
+    {
+      "id": "spec",
+      "role": "booking-spec-writer",
+      "title": "Write the booking spec both sides sign off on",
+      "skills": [
+        "handoff",
+        "mission-config",
+        "honesty"
+      ],
+      "inputs": [
+        "booking.json"
+      ],
+      "outputs": [
+        "spec/mission.spec.md",
+        "out/mission.json"
+      ],
+      "scope": [
+        "spec/**",
+        "out/mission.json"
+      ],
+      "acceptance": [
+        "spec/mission.spec.md says in plain words what the lab gets, what the provider flies and when",
+        "out/mission.json follows the mission-config skill and matches booking.json exactly",
+        "predicted results are labelled as predictions"
+      ],
+      "checks": [
+        "node $LOOPS/checks/mission-json.mjs out/mission.json"
+      ],
+      "gates_after": [
+        {
+          "id": "lab-approves-spec",
+          "who": "lab",
+          "title": "Lab: approve the flight spec",
+          "body": "The spec every agent after this builds on.",
+          "cite": [
+            "spec/mission.spec.md",
+            "out/mission.json"
+          ]
+        },
+        {
+          "id": "provider-confirms-slot",
+          "who": "provider",
+          "title": "Provider: confirm the slot and the dates",
+          "body": "Launch window, slot and landing site as written in the spec.",
+          "cite": [
+            "spec/mission.spec.md"
+          ],
+          "approveLabel": "Confirm slot"
+        }
+      ]
+    },
+    {
+      "id": "analyst",
+      "role": "flight-analyst",
+      "title": "Check the flight against the sample's limits",
+      "depends_on": [
+        "spec"
+      ],
+      "skills": [
+        "handoff",
+        "orbit-physics"
+      ],
+      "inputs": [
+        "booking.json",
+        "out/mission.json"
+      ],
+      "outputs": [
+        "out/analysis.json"
+      ],
+      "scope": [
+        "out/analysis.json"
+      ],
+      "acceptance": [
+        "orbital period, orbit count and launch azimuth computed from the physics, not copied",
+        "radiation dose and reentry load compared with the sample limits in booking.json",
+        "anything over a limit becomes a blocking question for the lab"
+      ],
+      "checks": [
+        "node $LOOPS/checks/analysis.mjs"
+      ]
+    },
+    {
+      "id": "manifest",
+      "role": "manifest-writer",
+      "title": "Write the provider's cargo manifest",
+      "depends_on": [
+        "spec"
+      ],
+      "skills": [
+        "handoff"
+      ],
+      "inputs": [
+        "booking.json",
+        "out/mission.json"
+      ],
+      "outputs": [
+        "out/manifest.json"
+      ],
+      "scope": [
+        "out/manifest.json"
+      ],
+      "acceptance": [
+        "describes exactly the sample in the booking",
+        "handover date follows the option's timeline"
+      ],
+      "checks": [
+        "node $LOOPS/checks/manifest.mjs"
+      ]
+    },
+    {
+      "id": "brief",
+      "role": "lab-liaison",
+      "title": "Write the lab's brief",
+      "depends_on": [
+        "spec"
+      ],
+      "skills": [
+        "handoff",
+        "honesty"
+      ],
+      "inputs": [
+        "spec/mission.spec.md",
+        "out/mission.json"
+      ],
+      "outputs": [
+        "out/client-brief.md"
+      ],
+      "scope": [
+        "out/client-brief.md"
+      ],
+      "acceptance": [
+        "plain words a lab manager can forward",
+        "says what is simulated and what is predicted"
+      ],
+      "checks": [
+        "node $LOOPS/checks/brief.mjs"
+      ]
+    },
+    {
+      "id": "page",
+      "role": "page-builder",
+      "title": "Build the lab's mission page",
+      "depends_on": [
+        "spec",
+        "analyst"
+      ],
+      "skills": [
+        "handoff",
+        "mission-config",
+        "honesty"
+      ],
+      "inputs": [
+        "out/mission.json",
+        "out/analysis.json",
+        "site/mission.config.js"
+      ],
+      "outputs": [
+        "site/mission.config.js"
+      ],
+      "scope": [
+        "site/mission.config.js"
+      ],
+      "acceptance": [
+        "site/mission.config.js carries out/mission.json and the launch azimuth from out/analysis.json",
+        "the page renders without errors at launch, in orbit and at results",
+        "the results dialog says the data is simulated and the results are predicted"
+      ],
+      "checks": [
+        "node --check site/mission.config.js",
+        "node $LOOPS/checks/config-matches.mjs",
+        "node $LOOPS/checks/shoot.mjs site .loops/page/shots 0.04 0.45 0.97"
+      ]
+    },
+    {
+      "id": "qa",
+      "role": "page-evaluator",
+      "kind": "evaluate",
+      "target": "page",
+      "maxRounds": 2,
+      "title": "Judge the page the way the lab will see it",
+      "depends_on": [
+        "page"
+      ],
+      "skills": [
+        "visual-qa",
+        "honesty"
+      ],
+      "inputs": [
+        ".loops/page/shots/p0.04.png",
+        ".loops/page/shots/p0.45.png",
+        ".loops/page/shots/p0.97.png",
+        "spec/mission.spec.md",
+        "site/mission.config.js"
+      ],
+      "outputs": [],
+      "scope": [],
+      "acceptance": [
+        "every claim on the page matches the spec",
+        "nothing looks broken, clipped or out of place in the screenshots"
+      ]
+    },
+    {
+      "id": "review",
+      "role": "brief-reviewer",
+      "kind": "evaluate",
+      "target": "brief",
+      "maxRounds": 2,
+      "title": "Review the brief against the spec and the analysis",
+      "depends_on": [
+        "brief",
+        "analyst"
+      ],
+      "skills": [
+        "honesty"
+      ],
+      "inputs": [
+        "out/client-brief.md",
+        "spec/mission.spec.md",
+        "out/analysis.json"
+      ],
+      "outputs": [],
+      "scope": [],
+      "acceptance": [
+        "no number in the brief contradicts the spec or the analysis",
+        "no promise the flight cannot keep"
+      ]
+    },
+    {
+      "id": "release",
+      "role": "release-manager",
+      "title": "Write release notes and ask to deploy",
+      "depends_on": [
+        "qa",
+        "review",
+        "manifest"
+      ],
+      "skills": [
+        "handoff"
+      ],
+      "inputs": [
+        ".loops/qa/report.json",
+        ".loops/review/report.json",
+        "out/manifest.json"
+      ],
+      "outputs": [
+        "out/release-notes.md"
+      ],
+      "scope": [
+        "out/release-notes.md"
+      ],
+      "acceptance": [
+        "says what ships to the lab and to the provider and cites every source file"
+      ],
+      "checks": [
+        "node $LOOPS/checks/release.mjs"
+      ],
+      "gates_after": [
+        {
+          "id": "deploy",
+          "who": "ops",
+          "action": "deploy",
+          "onReject": "finish",
+          "title": "Ops: put the mission page live",
+          "body": "Deploys site/ to Vercel. Agents never hold deploy access.",
+          "cite": [
+            "out/release-notes.md"
+          ],
+          "approveLabel": "Deploy",
+          "rejectLabel": "Do not deploy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "booking_id": "OA-0418",
+  "booked_at": "2026-12-05T08:00:00Z",
+  "lab": {
+    "name": "Halden Foundry",
+    "team": "Casting R&D"
+  },
+  "provider": {
+    "name": "Kite Orbital",
+    "slot": "Return capsule, locker B2",
+    "note": "Fictional provider for the demo"
+  },
+  "source": {
+    "plan": "planner/public/mock/plan-result.json",
+    "plan_id": "pl_mock0417",
+    "option_id": "opt_3",
+    "note": "Option picked by the client in the planner"
+  },
+  "experiment": {
+    "title": "Al-4.5Cu directional solidification in sustained microgravity",
+    "context": "We cast Al-4.5Cu turbine bracket blanks. On the ground, buoyancy-driven convection in the mushy zone causes copper macrosegregation and porosity. We want to know whether solidifying the same alloy without convection gives a measurably finer, more uniform microstructure, to decide whether a process change on the ground (magnetic stirring suppression) is worth funding.",
+    "process": "Directional solidification in a sealed gradient furnace cartridge",
+    "measurement": "Porosity at least 1 percentage point lower and copper segregation index at least 30 percent lower than a matched ground control"
+  },
+  "spec": {
+    "title": "Al-4.5Cu directional solidification in sustained microgravity",
+    "process": "Directional solidification in a sealed gradient furnace cartridge",
+    "material_class": "metal-alloy",
+    "sample": {
+      "mass_g": 250,
+      "volume_cm3": 120,
+      "dimensions_mm": "40 x 40 x 80",
+      "hazard": "encapsulated",
+      "temp_min_c": -20,
+      "temp_max_c": 40,
+      "radiation_limit_mgy": 50,
+      "max_g_load": 15,
+      "max_time_to_lab_h": 72,
+      "vibration_limit_grms": 8
+    },
+    "needs": {
+      "microgravity_min_s": 600,
+      "max_residual_g": 0.0001,
+      "return_required": true,
+      "power_w": 10
+    },
+    "schedule": {
+      "earliest_date": "2027-01-15",
+      "deadline_date": "2027-06-30"
+    },
+    "budget_usd": 150000,
+    "preferred_region": "any",
+    "measurement": "Porosity at least 1 percentage point lower and copper segregation index at least 30 percent lower than a matched ground control",
+    "duration_rationale": "An 8 mm rod solidifying at about 1 mm per minute needs roughly 10 minutes of quiet conditions to grow a section long enough to section and compare.",
+    "assumptions": [
+      "The furnace in the cartridge is assumed to draw its 10 W from the host; no battery was described.",
+      "Storage before flight is assumed to stay within your -20 to 40 C range; launch site holds can last several days.",
+      "Thermal limits are assumed to apply to the sealed cartridge as a whole, not to the melt during the run.",
+      "Solidification is assumed to happen once, so only one 10 minute quiet period is needed per flight.",
+      "The sample is assumed to tolerate the cartridge being opened in a standard lab, with no inert glovebox."
+    ]
+  },
+  "option": {
+    "id": "opt_3",
+    "rank": 3,
+    "score": 0.63,
+    "platform": {
+      "id": "orbital-return",
+      "name": "Free-flyer with return capsule",
+      "kind": "orbital-return",
+      "providers": [
+        "Varda Space Industries",
+        "The Exploration Company",
+        "ATMOS Space Cargo"
+      ]
+    },
+    "launch": {
+      "site_id": "vsfb-slc4e",
+      "site_name": "Space Launch Complex 4E, Vandenberg",
+      "city": "Lompoc, California",
+      "country": "US",
+      "lat": 34.632,
+      "lon": -120.611,
+      "vehicle": "Falcon 9 Block 5",
+      "mission": "Transporter 19 (Dedicated SSO Rideshare)",
+      "window_start": "2027-02-28T00:00:00Z",
+      "window_end": null,
+      "date_source": "launch-library-2",
+      "net_precision": "Month"
+    },
+    "landing": {
+      "name": "Utah Test and Training Range",
+      "lat": 40.5,
+      "lon": -113.3,
+      "kind": "land"
+    },
+    "profile": {
+      "kind": "orbit",
+      "altitude_km": 520,
+      "inclination_deg": 97.5,
+      "period_min": 95.1,
+      "microgravity_s": 1209600,
+      "residual_g": 0.000001,
+      "mission_duration_s": 1296000,
+      "time_to_lab_h": 48
+    },
+    "timeline": [
+      {
+        "t_s": -864000,
+        "phase": "integration",
+        "label": "Cartridge sealed and handed over"
+      },
+      {
+        "t_s": -86400,
+        "phase": "integration",
+        "label": "Late load into the vehicle"
+      },
+      {
+        "t_s": 0,
+        "phase": "liftoff",
+        "label": "Liftoff"
+      },
+      {
+        "t_s": 162,
+        "phase": "ascent",
+        "label": "Stage separation"
+      },
+      {
+        "t_s": 530,
+        "phase": "orbit",
+        "label": "Orbit insertion"
+      },
+      {
+        "t_s": 259200,
+        "phase": "experiment",
+        "label": "Furnace run starts"
+      },
+      {
+        "t_s": 264600,
+        "phase": "experiment",
+        "label": "Solidification complete"
+      },
+      {
+        "t_s": 1296000,
+        "phase": "reentry",
+        "label": "Deorbit and reentry"
+      },
+      {
+        "t_s": 1296900,
+        "phase": "landing",
+        "label": "Splashdown"
+      }
+    ],
+    "conditions": {
+      "launch_weather": {
+        "mode": "climatology",
+        "go_probability": 0.78,
+        "worst_factor": "low cloud",
+        "values": {
+          "wind_gust_kt": 18,
+          "wind_speed_kt": 11,
+          "upper_wind_kt": 74,
+          "cape_jkg": 20,
+          "precip_prob_pct": 22,
+          "cloud_low_pct": 41,
+          "temp_c": 13
+        },
+        "window_hours": 6,
+        "fetched_at": "2026-12-05T05:52:41Z",
+        "source_id": "open-meteo-archive"
+      },
+      "space_weather": {
+        "mode": "solar-cycle-forecast",
+        "kp_expected": 2.8,
+        "ap_expected": 10,
+        "f107": 131,
+        "risk": "moderate",
+        "note": "Polar orbit crosses the auroral zones, so a storm would add dose and drag."
+      },
+      "orbital_env": {
+        "density_kg_m3": 6.1e-13,
+        "drag_residual_g": 2.1e-8,
+        "eclipse_fraction": 0.35,
+        "sunlit_min_per_orbit": 61.8,
+        "thermal_min_c": -12,
+        "thermal_max_c": 31,
+        "dose_mgy_per_day": 0.42,
+        "saa_crossings_per_day": 5,
+        "orbits_per_day": 15.1
+      }
+    },
+    "metrics": {
+      "dose_total_mgy": 6.3,
+      "peak_launch_g": 6,
+      "peak_reentry_g": 12,
+      "vibration_grms": 7,
+      "orbital_lifetime_days": 2100,
+      "thermal_cycles": 211
+    },
+    "checks": [
+      {
+        "id": "duration",
+        "label": "Microgravity duration",
+        "status": "pass",
+        "value": "14 d",
+        "limit": "≥ 10 min",
+        "detail": "Two weeks of continuous free fall."
+      },
+      {
+        "id": "quality",
+        "label": "Microgravity quality",
+        "status": "pass",
+        "value": "1×10⁻⁶ g",
+        "limit": "≤ 1×10⁻⁴ g",
+        "detail": "No crew or pumps on board, so residual acceleration is the lowest of all options."
+      },
+      {
+        "id": "return",
+        "label": "Sample return",
+        "status": "pass",
+        "value": "Yes",
+        "limit": "Required",
+        "detail": "The capsule reenters and lands on a test range."
+      },
+      {
+        "id": "time_to_lab",
+        "label": "Time back to your lab",
+        "status": "pass",
+        "value": "48 h",
+        "limit": "≤ 72 h",
+        "detail": "Land recovery is faster than an ocean splashdown."
+      },
+      {
+        "id": "mass_volume",
+        "label": "Mass and volume",
+        "status": "pass",
+        "value": "250 g, 120 cm³",
+        "limit": "≤ 5 kg",
+        "detail": "Fits as a secondary payload in the capsule."
+      },
+      {
+        "id": "hazard",
+        "label": "Hazard class",
+        "status": "pass",
+        "value": "Encapsulated",
+        "limit": "Provider review",
+        "detail": "Sealed cartridges are accepted."
+      },
+      {
+        "id": "temperature",
+        "label": "Temperature range",
+        "status": "pass",
+        "value": "-12 to 31 °C",
+        "limit": "-20 to 40 °C",
+        "detail": "The capsule interior swings with each orbit but stays in your range."
+      },
+      {
+        "id": "radiation",
+        "label": "Radiation dose",
+        "status": "pass",
+        "value": "6.3 mGy",
+        "limit": "≤ 50 mGy",
+        "detail": "Two weeks adds a small dose."
+      },
+      {
+        "id": "loads",
+        "label": "Peak g load",
+        "status": "pass",
+        "value": "12 g",
+        "limit": "≤ 15 g",
+        "detail": "Reentry deceleration peaks at about 12 g."
+      },
+      {
+        "id": "vibration",
+        "label": "Launch vibration",
+        "status": "pass",
+        "value": "7 grms",
+        "limit": "≤ 8 grms",
+        "detail": "Inside your limit with a small margin."
+      },
+      {
+        "id": "schedule",
+        "label": "Schedule fit",
+        "status": "pass",
+        "value": "28 Feb 2027",
+        "limit": "15 Jan to 30 Jun 2027",
+        "detail": "A published rideshare in your window, with month-level precision."
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "status": "fail",
+        "value": "$300k to $900k",
+        "limit": "≤ $150k",
+        "detail": "Even the low estimate is twice your budget."
+      },
+      {
+        "id": "launch_weather",
+        "label": "Launch weather",
+        "status": "pass",
+        "value": "78 % go",
+        "limit": "≥ 60 %",
+        "detail": "February climatology at Vandenberg; low cloud is common but rarely a constraint."
+      },
+      {
+        "id": "space_weather",
+        "label": "Space weather",
+        "status": "warn",
+        "value": "Kp 2.8",
+        "limit": "< 5",
+        "detail": "A storm during the 14 days would add dose over the poles."
+      }
+    ],
+    "compatibility": {
+      "score": 0.71,
+      "summary": "The best microgravity of any option, but well over budget."
+    },
+    "durability": {
+      "score": 0.82,
+      "summary": "Comfortable margins on every load and on dose.",
+      "items": [
+        {
+          "label": "Total dose",
+          "value": "6.3 mGy",
+          "limit": "50 mGy",
+          "status": "pass"
+        },
+        {
+          "label": "Peak launch load",
+          "value": "6 g",
+          "limit": "15 g",
+          "status": "pass"
+        },
+        {
+          "label": "Peak reentry load",
+          "value": "12 g",
+          "limit": "15 g",
+          "status": "pass"
+        },
+        {
+          "label": "Random vibration",
+          "value": "7 grms",
+          "limit": "8 grms",
+          "status": "pass"
+        },
+        {
+          "label": "Thermal cycles",
+          "value": "211",
+          "limit": "None given",
+          "status": "pass"
+        }
+      ]
+    },
+    "cost": {
+      "estimate_usd": 450000,
+      "low_usd": 300000,
+      "high_usd": 900000,
+      "basis": "Estimate from public statements on capsule payload pricing; no list price is published.",
+      "per_microgravity_minute_usd": 22.3
+    },
+    "ai": {
+      "headline": "The cleanest microgravity, at three times your budget.",
+      "why": "With no crew on board, residual acceleration is a hundred times better than you need, and land recovery is fast. The price is the problem.",
+      "risks": [
+        "Budget: the low estimate is double what you have.",
+        "Rideshare dates slip often."
+      ],
+      "verify": [
+        "Ask providers for a shared-capsule price for a 250 g cartridge."
+      ]
+    }
+  },
+  "requests": [
+    "Lab: a mission page the team can follow from launch to results",
+    "Lab: a short brief they can forward to management",
+    "Provider: a cargo manifest for the slot"
+  ]
+}

@@ -70,16 +70,77 @@
 
   const DURATION = 80; // seconds for the whole mission at 1x
 
+  /* --------------------------------------------- mission config (mission.config.js) */
+  const DEF = {
+    id: 'OA-0417', sampleId: 'OA-0417', craftId: 'OA-07', client: 'Helios Materials', provider: 'Kite Orbital',
+    experiment: 'Al–4.5Cu directional solidification', platform: 'Free-flyer, capsule return',
+    launch: { name: 'Space Coast, Florida', lat: 28.5, lon: -80.6 },
+    landing: { name: 'Gulf of Mexico', lat: 27.4, lon: -85.6, kind: 'ocean' },
+    durationDays: 14, launchUtc: '2027-03-14T23:42:00Z', altitudeKm: 500,
+    resultsNote: 'Illustrative data. Mission, telemetry and camera feeds on this page are simulated.',
+    process: {
+      camera: 'Furnace, inside the cartridge', heating: 'Furnace heating', active: 'Solidifying', cooling: 'Cooling',
+      ready: 'Furnace at temperature', complete: 'Solidification complete', zoneTempC: 655, rateLabel: 'Growth', rate: 3.0, rateUnit: 'µm/s',
+    },
+    results: [
+      { name: 'Porosity', flight: 0.6, ground: 2.8, unit: '%', note: '4.7× lower in flight' },
+      { name: 'Mean grain size', flight: 290, ground: 410, unit: 'µm', note: '29% finer in flight' },
+      { name: 'Copper segregation index', flight: 0.12, ground: 0.31, unit: '', note: '61% lower in flight' },
+    ],
+    accent: null,
+  };
+  const CFG = window.MISSION || {};
+  const M = Object.assign({}, DEF, CFG);
+  M.launch = Object.assign({}, DEF.launch, CFG.launch || {});
+  M.landing = Object.assign({}, DEF.landing, CFG.landing || {});
+  M.process = Object.assign({}, DEF.process, CFG.process || {});
+  M.durationDays = clamp(Number(M.durationDays) || 14, 1, 400);
+  M.altitudeKm = clamp(Number(M.altitudeKm) || 500, 150, 2000);
+  M.title = 'Experiment ' + M.id;
+  M.subtitle = M.experiment + ' for ' + M.client;
+  M.resultsTitle = 'Results for sample ' + M.sampleId;
+  (function bindMission() {
+    const get = (o, path) => path.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+    document.querySelectorAll('[data-m]').forEach((el) => { const v = get(M, el.dataset.m); if (v != null) el.textContent = String(v); });
+    document.title = M.id + ' Mission';
+    if (M.accent) document.documentElement.style.setProperty('--flight', M.accent);
+    const list = document.getElementById('resultsList');
+    if (list && Array.isArray(M.results)) {
+      list.innerHTML = '';
+      M.results.forEach((r) => {
+        const max = Math.max(Math.abs(r.flight), Math.abs(r.ground)) || 1;
+        const fmt = (v) => String(v) + (r.unit ? (r.unit === '%' ? ' %' : ' ' + r.unit) : '');
+        const div = document.createElement('div');
+        div.className = 'metric';
+        div.innerHTML = '<p class="metric-name"><span class="mn"></span><span class="mnote"></span></p>' +
+          '<div class="mbar"><i class="mbar-flight"></i><b class="vf"></b></div>' +
+          '<div class="mbar"><i class="mbar-ground"></i><b class="vg"></b></div>';
+        div.querySelector('.mn').textContent = r.name;
+        div.querySelector('.mnote').textContent = r.note || '';
+        div.querySelector('.mbar-flight').style.setProperty('--w', ((Math.abs(r.flight) / max) * 100).toFixed(0) + '%');
+        div.querySelector('.mbar-ground').style.setProperty('--w', ((Math.abs(r.ground) / max) * 100).toFixed(0) + '%');
+        div.querySelector('.vf').textContent = fmt(r.flight);
+        div.querySelector('.vg').textContent = fmt(r.ground);
+        list.appendChild(div);
+      });
+    }
+  })();
+
   /* ------------------------------------------------------------ mission model */
   const P = { launch: 0.06, orbit: 0.15, deorbit: 0.77, entry: 0.78, chutes: 0.86, splash: 0.9, lab: 0.95 };
   const DAY = 86400;
-  const ORBIT_S = 14 * DAY;
+  const ORBIT_S = M.durationDays * DAY;
   const SPLASH_MET = ORBIT_S + 3060;
+  const ALT = M.altitudeKm;
+  const PERIOD_S = 2 * Math.PI * Math.sqrt(Math.pow(6371 + ALT, 3) / 398600.4418);
+  const ORBITS = Math.max(1, Math.floor(ORBIT_S / PERIOD_S));
+  const LAND_EVT = M.landing.kind === 'land' ? 'Touchdown' : 'Splashdown';
+  const LANDED = M.landing.kind === 'land' ? 'Landed' : 'Splashed down';
   const COUNT_S = 1800;
   const ascP = (s) => P.launch + (s / 530) * (P.orbit - P.launch);
   const PROC0 = P.orbit + 0.035;
   const PROC1 = P.deorbit - 0.035;
-  const LAUNCH_UTC = Date.UTC(2027, 2, 14, 23, 42, 0);
+  const LAUNCH_UTC = Date.parse(M.launchUtc) || Date.UTC(2027, 2, 14, 23, 42, 0);
 
   function met(p) {
     if (p < P.launch) return -COUNT_S * (1 - p / P.launch);
@@ -98,7 +159,7 @@
     if (m < 0) return 'T−' + hms(-m);
     if (p >= P.splash) {
       const s = m - SPLASH_MET;
-      return s < 6 * 3600 ? 'Splashdown +' + hms(s) : 'Splashdown +' + Math.floor(s / 3600) + ' h';
+      return s < 6 * 3600 ? LAND_EVT + ' +' + hms(s) : LAND_EVT + ' +' + Math.floor(s / 3600) + ' h';
     }
     if (m < DAY) return 'T+' + hms(m);
     return 'T+' + Math.floor(m / DAY) + ' d ' + hms(m % DAY).slice(0, 5);
@@ -110,9 +171,9 @@
   const PHASES = [
     [0, 'Countdown'], [P.launch, 'Liftoff'], [ascP(52), 'Max-Q'], [ascP(94), 'First stage burn'],
     [ascP(160), 'Main engine cutoff'], [ascP(165), 'Stage separation'], [ascP(170), 'Second stage burn'],
-    [ascP(500), 'Orbit insertion'], [P.orbit + 0.004, 'Furnace heating'], [PROC0, 'Solidifying'], [PROC1, 'Cooling'],
+    [ascP(500), 'Orbit insertion'], [P.orbit + 0.004, M.process.heating], [PROC0, M.process.active], [PROC1, M.process.cooling],
     [P.deorbit, 'Deorbit burn'], [P.entry, 'Reentry'], [P.entry + 0.032, 'Peak heating'], [P.entry + 0.056, 'Descent'],
-    [P.chutes, 'Parachutes'], [P.splash, 'Splashdown'], [P.splash + 0.012, 'Recovery'], [P.lab, 'Sample to lab'], [0.985, 'Results ready'],
+    [P.chutes, 'Parachutes'], [P.splash, LAND_EVT], [P.splash + 0.012, 'Recovery'], [P.lab, 'Sample to lab'], [0.985, 'Results ready'],
   ];
   function phaseName(p) {
     let n = PHASES[0][1];
@@ -120,9 +181,9 @@
     return n;
   }
   const EVENTS = [
-    [P.launch, 'Liftoff'], [ascP(165), 'Stage separation'], [P.orbit, 'Orbit insertion'], [PROC0, 'Furnace at temperature'],
-    [PROC1, 'Solidification complete'], [P.deorbit, 'Deorbit burn'], [P.entry, 'Reentry'], [P.chutes, 'Parachutes'],
-    [P.splash, 'Splashdown'], [P.lab, 'Sample at your lab'], [0.985, 'Results report'],
+    [P.launch, 'Liftoff'], [ascP(165), 'Stage separation'], [P.orbit, 'Orbit insertion'], [PROC0, M.process.ready],
+    [PROC1, M.process.complete], [P.deorbit, 'Deorbit burn'], [P.entry, 'Reentry'], [P.chutes, 'Parachutes'],
+    [P.splash, LAND_EVT], [P.lab, 'Sample at your lab'], [0.985, 'Results report'],
   ];
   function durText(s) {
     s = Math.max(0, s);
@@ -153,16 +214,16 @@
     if (s <= 160) return 68 * Math.pow(s / 160, 2.1);
     if (s <= 168) return 68 + (s - 160) * 1.1;
     const u = clamp((s - 168) / 352, 0, 1);
-    return 76.8 + (500 - 76.8) * (1 - Math.pow(1 - u, 2.2));
+    return 76.8 + (ALT - 76.8) * (1 - Math.pow(1 - u, 2.2));
   }
   const orbitAngle = (p) => range(p, P.orbit, P.entry) * Math.PI * 2 * 9;
   function altKm(p) {
     if (p < P.launch) return 0.003;
     if (p < P.orbit) return ascentAlt(met(p));
-    if (p < P.entry) return 500 + 7 * Math.sin(orbitAngle(p));
+    if (p < P.entry) return ALT + 7 * Math.sin(orbitAngle(p));
     if (p < P.chutes) {
       const r = range(p, P.entry, P.chutes);
-      return r < 0.35 ? 500 - 380 * sstep(r / 0.35) : 8 + 112 * Math.pow(1 - (r - 0.35) / 0.65, 1.6);
+      return r < 0.35 ? ALT - (ALT - 120) * sstep(r / 0.35) : 8 + 112 * Math.pow(1 - (r - 0.35) / 0.65, 1.6);
     }
     if (p < P.splash) return 8 * (1 - sstep(range(p, P.chutes, P.splash)));
     return 0;
@@ -244,7 +305,7 @@
     else if (aft) mag = lab ? 47.1 : 45.2;
     mag += 0.08 * j(1.3, 10);
     let rad = 0.09;
-    if (asc) rad = 0.09 + 16 * range(h, 40, 500);
+    if (asc) rad = 0.09 + 16 * range(h, 40, ALT);
     else if (orb) rad = 15.5 + 3 * j(0.5, 11) + 245 * saa(p);
     else if (ent) rad = lerp(16, 0.12, r);
     else if (aft) rad = lab ? 0.1 : 0.07;
@@ -287,13 +348,13 @@
     const k = range(p, PROC0, PROC1);
     const zone = lerp(0.14, 0.88, k);
     const front = p < PROC0 ? 0.1 : p < PROC1 ? zone - 0.035 : 0.9;
-    let temp = 22 + 633 * heat + (heat > 0.98 ? 0.4 * vnoise(t * 0.7 + 3) : 0);
+    let temp = 22 + (M.process.zoneTempC - 22) * heat + (heat > 0.98 ? 0.4 * vnoise(t * 0.7 + 3) : 0);
     if (p >= P.deorbit && p < P.lab) temp += 18 * (1 - range(p, P.deorbit, P.splash));
-    const growth = p >= PROC0 && p < PROC1 ? 3.0 + 0.06 * vnoise(t * 0.9 + 7) : 0;
+    const growth = p >= PROC0 && p < PROC1 ? M.process.rate * (1 + 0.02 * vnoise(t * 0.9 + 7)) : 0;
     let label = 'Standby';
     if (p >= P.launch && p < P.orbit) label = 'Launch loads';
     else if (p >= P.orbit && p < PROC0) label = 'Heating';
-    else if (p >= PROC0 && p < PROC1) label = 'Solidifying ' + Math.round(k * 100) + '%';
+    else if (p >= PROC0 && p < PROC1) label = M.process.active + ' ' + Math.round(k * 100) + '%';
     else if (p >= PROC1 && p < P.deorbit) label = 'Cooling';
     else if (p >= P.deorbit && p < P.splash) label = 'Sample secured';
     else if (p >= P.splash) label = 'Recovered';
@@ -353,9 +414,9 @@
   const FOCUS = {
     Countdown: ['stemp', 'cpres'], Liftoff: ['acc', 'vib'], 'Max-Q': ['q', 'vib'], 'First stage burn': ['acc', 'vel'],
     'Main engine cutoff': ['acc'], 'Stage separation': ['vib', 'acc'], 'Second stage burn': ['vel', 'alt'], 'Orbit insertion': ['vel', 'alt'],
-    'Furnace heating': ['stemp', 'acc'], Solidifying: ['acc', 'stemp', 'rad'], Cooling: ['stemp'], 'Deorbit burn': ['acc', 'vel'],
+    [M.process.heating]: ['stemp', 'acc'], [M.process.active]: ['acc', 'stemp', 'rad'], [M.process.cooling]: ['stemp'], 'Deorbit burn': ['acc', 'vel'],
     Reentry: ['vel', 'link'], 'Peak heating': ['heat', 'skin', 'acc'], Descent: ['vel', 'acc'], Parachutes: ['acc', 'vel'],
-    Splashdown: ['acc', 'vib'], Recovery: ['stemp'], 'Sample to lab': ['stemp', 'cpres'], 'Results ready': ['stemp'],
+    [LAND_EVT]: ['acc', 'vib'], Recovery: ['stemp'], 'Sample to lab': ['stemp', 'cpres'], 'Results ready': ['stemp'],
   };
   const HOT = { 'Peak heating': ['heat', 'skin'] };
 
@@ -408,15 +469,15 @@
     f.state = state;
     f.fig.classList.toggle('is-off', state !== 'live');
     f.live.dataset.state = state;
-    f.live.textContent = state === 'live' ? 'Live' : state === 'lost' ? 'No signal' : state === 'ended' ? 'Off' : 'Standby';
+    f.live.textContent = state === 'live' ? 'Simulated' : state === 'lost' ? 'No signal' : state === 'ended' ? 'Off' : 'Standby';
     if (offText) setText(f.off, offText);
   }
   function updateHud(p, now, tel, fur) {
     // feed states every frame (cheap, keeps overlays in sync with the renders)
     const lost = blackout(p);
     const ext = p >= P.launch && p < P.splash;
-    setFeed(ui.feeds[0], lost ? 'lost' : ext ? 'live' : p < P.launch ? 'standby' : 'ended', lost ? 'Signal lost, plasma blackout' : p < P.launch ? 'Feed starts at liftoff' : 'Feed ended at splashdown');
-    setFeed(ui.feeds[1], lost ? 'lost' : ext ? 'live' : p < P.launch ? 'standby' : 'ended', lost ? 'Signal lost, plasma blackout' : p < P.launch ? 'Feed starts at liftoff' : 'Feed ended at splashdown');
+    setFeed(ui.feeds[0], lost ? 'lost' : ext ? 'live' : p < P.launch ? 'standby' : 'ended', lost ? 'Signal lost, plasma blackout' : p < P.launch ? 'Feed starts at liftoff' : 'Feed ended at ' + LAND_EVT.toLowerCase());
+    setFeed(ui.feeds[1], lost ? 'lost' : ext ? 'live' : p < P.launch ? 'standby' : 'ended', lost ? 'Signal lost, plasma blackout' : p < P.launch ? 'Feed starts at liftoff' : 'Feed ended at ' + LAND_EVT.toLowerCase());
     setFeed(ui.feeds[2], lost ? 'lost' : 'live', 'Signal lost, plasma blackout');
     if (now - lastHud < 80) return;
     lastHud = now;
@@ -430,15 +491,15 @@
     setText(ui.phaseBig, ph);
     setText(ui.nextEvent, nextEvent(p));
     const expPct = Math.round(fur.k * 100);
-    setText(ui.expText, p < P.orbit ? 'Not started' : p < PROC0 ? 'Furnace heating' : p < PROC1 ? 'Solidifying, ' + expPct + '%' : p < 0.985 ? 'Complete, analysis pending' : 'Complete, results ready');
+    setText(ui.expText, p < P.orbit ? 'Not started' : p < PROC0 ? M.process.heating : p < PROC1 ? M.process.active + ', ' + expPct + '%' : p < 0.985 ? 'Complete, analysis pending' : 'Complete, results ready');
     ui.expBar.style.width = (p < PROC0 ? 0 : p < PROC1 ? expPct : 100) + '%';
     ui.expBarWrap.setAttribute('aria-valuenow', String(p < PROC0 ? 0 : p < PROC1 ? expPct : 100));
     let orbitText = 'On the pad';
     if (p >= P.launch && p < P.orbit) orbitText = 'Climbing, ' + tel.alt.toFixed(0) + ' km';
-    else if (p >= P.orbit && p < P.entry) orbitText = 'Orbit ' + (Math.floor(range(p, P.orbit, P.deorbit) * 212) + 1) + ' of 213, 500 km';
+    else if (p >= P.orbit && p < P.entry) orbitText = 'Orbit ' + (Math.floor(range(p, P.orbit, P.deorbit) * (ORBITS - 1)) + 1) + ' of ' + ORBITS + ', ' + Math.round(ALT) + ' km';
     else if (p >= P.entry && p < P.chutes) orbitText = 'Reentry, ' + tel.alt.toFixed(0) + ' km';
     else if (p >= P.chutes && p < P.splash) orbitText = 'Under parachutes';
-    else if (p >= P.splash) orbitText = 'Splashed down, 27.4° N 85.6° W';
+    else if (p >= P.splash) orbitText = LANDED + ', ' + latLonText(M.landing.lat, M.landing.lon);
     setText(ui.orbitText, orbitText);
     ui.reportBtn.disabled = p < 0.985;
     // feed overlays
@@ -449,7 +510,7 @@
     setText(ui.feeds[1].hudA, (tel.vel >= 1000 ? (tel.vel / 1000).toFixed(2) + ' km/s' : tel.vel.toFixed(0) + ' m/s'));
     setText(ui.feeds[1].hudB, p >= P.orbit && p < P.entry ? (tel.sunlit > 0.5 ? 'Daylight' : 'Night side') : '');
     setText(ui.feeds[2].hudA, 'Zone ' + fur.temp.toFixed(1) + ' °C');
-    setText(ui.feeds[2].hudB, fur.growth > 0 ? 'Growth ' + fur.growth.toFixed(2) + ' µm/s' : fur.label);
+    setText(ui.feeds[2].hudB, fur.growth > 0 ? M.process.rateLabel + ' ' + fur.growth.toFixed(2) + ' ' + M.process.rateUnit : fur.label);
     // telemetry rows
     const focus = FOCUS[ph] || [];
     const hot = HOT[ph] || [];
@@ -507,14 +568,15 @@
     $('trackPlan').setAttribute('d', d);
     $('trackFlown').setAttribute('d', d);
   })();
+  const EXP_MARK = 'Experiment, ' + Math.round(M.durationDays) + (Math.round(M.durationDays) === 1 ? ' day' : ' days');
   const MARKS = [
-    [P.launch, 'Liftoff', false], [ascP(160), 'MECO', true], [P.orbit, 'Orbit', false], [(P.orbit + P.deorbit) / 2, 'Experiment, 14 days', false],
-    [P.deorbit, 'Deorbit', true], [P.entry + 0.044, 'Peak heating', true], [P.chutes, 'Chutes', true], [P.splash, 'Splashdown', false], [1, 'Lab', true, 'end'],
+    [P.launch, 'Liftoff', false], [ascP(160), 'MECO', true], [P.orbit, 'Orbit', false], [(P.orbit + P.deorbit) / 2, EXP_MARK, false],
+    [P.deorbit, 'Deorbit', true], [P.entry + 0.044, 'Peak heating', true], [P.chutes, 'Chutes', true], [P.splash, LAND_EVT, false], [1, 'Lab', true, 'end'],
   ];
   const ticks = $('trackTicks');
   MARKS.forEach((m) => {
     const x = stripX(m[0]) * 1000;
-    if (m[1] !== 'Experiment, 14 days' && m[1] !== 'Lab') {
+    if (m[1] !== EXP_MARK && m[1] !== 'Lab') {
       const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       ln.setAttribute('x1', x); ln.setAttribute('x2', x); ln.setAttribute('y1', stripY(m[0]) + 3); ln.setAttribute('y2', 92);
       ticks.appendChild(ln);
@@ -671,8 +733,8 @@
     const ph = (lon + 180) * Math.PI / 180;
     return new T.Vector3(-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th));
   }
-  const L0 = latLon(28.5, -80.6);
-  const S0 = latLon(27.4, -85.6);
+  const L0 = latLon(M.launch.lat, M.launch.lon);
+  const S0 = latLon(M.landing.lat, M.landing.lon);
   const ROT_FACE = -Math.atan2(L0.x, L0.z);
   const rotFace = new T.Matrix4().makeRotationY(ROT_FACE);
   const unrot = new T.Matrix4().makeRotationY(-ROT_FACE);
@@ -680,6 +742,9 @@
   const Sw = S0.clone().applyMatrix4(rotFace).normalize();
   const EAST = new T.Vector3().crossVectors(UP, Lw).normalize();
   const NORTH = new T.Vector3().crossVectors(Lw, EAST).normalize();
+  const AZ = ((M.launch.azimuthDeg == null ? 90 : Number(M.launch.azimuthDeg)) * Math.PI) / 180;
+  const DIR = EAST.clone().multiplyScalar(Math.sin(AZ)).addScaledVector(NORTH, Math.cos(AZ)).normalize();
+  const PERP = new T.Vector3().crossVectors(Lw, DIR).normalize();
   const EAST_S = new T.Vector3().crossVectors(UP, Sw).normalize();
   const NORTH_S = new T.Vector3().crossVectors(Sw, EAST_S).normalize();
 
@@ -845,16 +910,16 @@
   /* trajectory */
   const RO = 1.085;
   const TH_INS = 0.45;
-  const TH_S = Math.atan2(Sw.dot(EAST), Sw.dot(Lw));
+  const TH_S = Math.atan2(Sw.dot(DIR), Sw.dot(Lw));
   const TH_END = TH_S - 0.78 + Math.PI * 2 * 7;
   const tmpA = new T.Vector3();
   const tmpB = new T.Vector3();
   function ascentPoint(s, out) {
     const r = 1.0 + (RO - 1.0) * (1 - Math.pow(1 - s, 2.4));
     const th = TH_INS * Math.pow(s, 1.35);
-    return out.copy(Lw).multiplyScalar(Math.cos(th)).addScaledVector(EAST, Math.sin(th)).multiplyScalar(r);
+    return out.copy(Lw).multiplyScalar(Math.cos(th)).addScaledVector(DIR, Math.sin(th)).multiplyScalar(r);
   }
-  function ringPoint(th, out) { return out.copy(Lw).multiplyScalar(Math.cos(th)).addScaledVector(EAST, Math.sin(th)).multiplyScalar(RO); }
+  function ringPoint(th, out) { return out.copy(Lw).multiplyScalar(Math.cos(th)).addScaledVector(DIR, Math.sin(th)).multiplyScalar(RO); }
   const D0 = ringPoint(TH_END, new T.Vector3()).normalize();
   function entryPoint(s, out) {
     slerpDir(D0, Sw, s, out);
@@ -892,7 +957,7 @@
   gScene.add(new T.DirectionalLight(0xfff6ea, 2.0));
 
   /* main camera path: quick look at the launch site, wide during the trip, regional view for the landing */
-  const WIDE_DIR = Lw.clone().multiplyScalar(0.8).addScaledVector(NORTH, 0.5).addScaledVector(EAST, -0.32).normalize();
+  const WIDE_DIR = Lw.clone().multiplyScalar(0.8).addScaledVector(PERP, 0.5).addScaledVector(DIR, -0.32).normalize();
   const WIDE_D = SMALL ? 5.6 : 5.0;
   const O = [0, 0, 0];
   const upTo = (v, k) => A(UP.clone().lerp(v, k).normalize());
@@ -900,8 +965,8 @@
     [0.0, A(Lw.clone().multiplyScalar(0.55).addScaledVector(UP, 0.32).normalize().multiplyScalar(4.4)), [0, 0.05, 0], [0, 1, 0]],
     [0.03, A(Lw.clone().multiplyScalar(2.3)), A(Lw.clone().multiplyScalar(0.6)), upTo(Lw, 0.25)],
     [0.055, A(Lw.clone().multiplyScalar(1.5).addScaledVector(NORTH, -0.12)), A(Lw.clone().multiplyScalar(0.98)), upTo(Lw, 0.5)],
-    [0.09, A(Lw.clone().addScaledVector(EAST, -0.15).addScaledVector(NORTH, -0.2).normalize().multiplyScalar(1.85)), A(Lw.clone().addScaledVector(EAST, 0.25).multiplyScalar(0.8)), upTo(Lw, 0.45)],
-    [0.13, A(Lw.clone().addScaledVector(NORTH, 0.3).addScaledVector(EAST, 0.05).normalize().multiplyScalar(3.2)), A(Lw.clone().addScaledVector(EAST, 0.4).multiplyScalar(0.35)), upTo(Lw, 0.15)],
+    [0.09, A(Lw.clone().addScaledVector(DIR, -0.15).addScaledVector(PERP, -0.2).normalize().multiplyScalar(1.85)), A(Lw.clone().addScaledVector(DIR, 0.25).multiplyScalar(0.8)), upTo(Lw, 0.45)],
+    [0.13, A(Lw.clone().addScaledVector(PERP, 0.3).addScaledVector(DIR, 0.05).normalize().multiplyScalar(3.2)), A(Lw.clone().addScaledVector(DIR, 0.4).multiplyScalar(0.35)), upTo(Lw, 0.15)],
   ];
   for (let i = 0; i <= 6; i++) {
     MAIN_KEYS.push([P.orbit + 0.02 + (i * (P.deorbit - P.orbit - 0.02)) / 6, A(WIDE_DIR.clone().applyAxisAngle(UP, i * 0.13).multiplyScalar(WIDE_D)), O, [0, 1, 0]]);
@@ -952,7 +1017,7 @@
     craftPos(Math.min(p + 0.0006, 1), tmpB);
     cRad.copy(cPos).normalize();
     cTan.copy(tmpB).sub(cPos);
-    if (cTan.lengthSq() < 1e-14) cTan.copy(EAST);
+    if (cTan.lengthSq() < 1e-14) cTan.copy(DIR);
     cTan.addScaledVector(cRad, -cTan.dot(cRad)).normalize();
     nadirCam.position.copy(cPos).addScaledVector(cRad, 0.0004);
     nadirCam.up.copy(cTan);
