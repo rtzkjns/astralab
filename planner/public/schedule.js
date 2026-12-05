@@ -1,4 +1,4 @@
-/* Orbit Assay: Rides schedule home (rides.html). Contract: planner/MARKET.md. */
+/* AstraLab: Rides schedule home (rides.html). Contract: planner/MARKET.md. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);

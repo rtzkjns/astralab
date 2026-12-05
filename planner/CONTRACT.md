@@ -1,4 +1,4 @@
-# Orbit Assay Planner: build contract
+# AstraLab Planner: build contract
 
 Everyone building this project works from this file. If you must deviate, keep the JSON shapes backward compatible and say so in your final report.
 

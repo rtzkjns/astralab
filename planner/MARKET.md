@@ -1,6 +1,6 @@
-# Orbit Assay marketplace: shared spec
+# AstraLab marketplace: shared spec
 
-Orbit Assay becomes a two-sided marketplace for space experiments. Labs book them, and the companies that fly and host experiments sell their capacity.
+AstraLab becomes a two-sided marketplace for space experiments. Labs book them, and the companies that fly and host experiments sell their capacity.
 
 - **Rides (the Uber half).** Real upcoming launches that can carry experiments. Each ride has slots in standard units with a price and a handover cutoff. When a lab does not know which ride it needs, it requests one: it describes the experiment, and the planning engine matches the best ride, lab and return.
 - **Stays (the Airbnb half).** The places an experiment lives while it runs: ISS modules and facilities (Destiny, Columbus, Kibo, gloveboxes, Cold Atom Lab, the exposed platforms), return-capsule free-flyers, suborbital capsules, sounding rockets, parabolic flights and drop towers. Each listing has a host, specs, house rules (safety limits), the rides that reach it, and a price.
@@ -39,11 +39,11 @@ Create or edit only the files you own. Mock files go in `public/mock/market/<own
 
 ## Design system (taken from the Spaceflight Now launch schedule)
 
-The reference screenshots are `/private/tmp/claude-501/s/966796298169/scratchpad/sfn/clean-0.png` and `clean-1.png`; look at them. Copy the layout, density, components and colour logic. Do not copy their logo, wordmark, photos, icons or text: the brand is Orbit Assay, and every value comes from our data.
+The reference screenshots are `/private/tmp/claude-501/s/966796298169/scratchpad/sfn/clean-0.png` and `clean-1.png`; look at them. Copy the layout, density, components and colour logic. Do not copy their logo, wordmark, photos, icons or text: the brand is AstraLab, and every value comes from our data.
 
 **Page structure, top to bottom:**
 1. Dark navy top bar (40 px): today's date in caps plus a live clock in the user's time zone on the left; links on the right (About, For providers, Sign in) as small caps.
-2. White header: the Orbit Assay wordmark on the left (the orbit SVG mark from `report.html` plus "ORBIT ASSAY" in the display font, large, navy), the nav underneath, and on the right a navy **next ride** card ("NEXT RIDE WITH OPEN SLOTS", date and time, mission, site, then big DAYS HRS MIN SEC digits) with a rounded search field below it.
+2. White header: the AstraLab wordmark on the left (the orbit SVG mark from `report.html` plus "ASTRALAB" in the display font, large, navy), the nav underneath, and on the right a navy **next ride** card ("NEXT RIDE WITH OPEN SLOTS", date and time, mission, site, then big DAYS HRS MIN SEC digits) with a rounded search field below it.
 3. A 2 px accent rule under the header.
 4. The thin demo banner.
 5. Page body on a light grey background: a main column (about 720 px) plus a right sidebar (about 300 px), max width about 1180 px.

@@ -375,7 +375,7 @@
       '<h4>Capacity and demand</h4><dl class="kv">' + kv.map((r) => '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl>' +
       (cap.next_ride ? '<h4>Next ride</h4>' + rideMini(cap.next_ride) : '') +
       '<h4>Evidence</h4>' + evidenceList(l) +
-      '<p class="note">Listed from public information. Not a partner of Orbit Assay.</p>' +
+      '<p class="note">Listed from public information. Not a partner of AstraLab.</p>' +
       '</div><div>' + draftBox(l) + actions(l, 'provider') + '</div></div>';
   }
 

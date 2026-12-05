@@ -1,4 +1,4 @@
-/* Orbit Assay options page: match.html[?plan=<id>[&option=<id>]].
+/* AstraLab options page: match.html[?plan=<id>[&option=<id>]].
    Without a plan it POSTs the saved form to /api/plan, polls every 700 ms, then reads
    /api/plan/:id and /api/plan/:id/matches. Options show as small tiles; a tile opens the big view. */
 (function () {
@@ -233,7 +233,7 @@
     S.opts = (result.options || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
     $('ask').innerHTML = askHTML(result); $('ask').hidden = false;
     const title = (result.input && result.input.experiment && result.input.experiment.title) || (result.spec && result.spec.title) || '';
-    document.title = 'Options for ' + title + ', Orbit Assay';
+    document.title = 'Options for ' + title + ', AstraLab';
     if (!S.opts.length) {
       $('status').innerHTML = '<div class="panel err"><p>No provider fits these requirements. Try a later results date, a higher budget, or no return.</p><p><a class="qlink" href="/">Change the request</a></p></div>';
       return;

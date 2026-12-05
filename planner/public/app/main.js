@@ -1,4 +1,4 @@
-/* Orbit Assay lab app (/app/): onboarding and invites, Home, Request, Trips, Account.
+/* AstraLab lab app (/app/): onboarding and invites, Home, Request, Trips, Account.
    Plain JS, no build. Every API string goes through esc(). State lives in localStorage. */
 (function () {
   'use strict';
@@ -171,7 +171,7 @@
     const p = S.profile || {};
     $('view').innerHTML =
       '<div class="onb"><div class="onb-top"><div class="onb-mark" aria-hidden="true"></div>' +
-      '<div class="kicker">Orbit Assay for labs</div><h1 class="h1">Your experiment,<br>in orbit.</h1>' +
+      '<div class="kicker">AstraLab for labs</div><h1 class="h1">Your experiment,<br>in orbit.</h1>' +
       '<p class="sub">Tell us who you are. Then describe the experiment and we match it to a real launch.</p></div>' +
       '<form class="onb-body" id="onb-form" novalidate>' +
       (err ? '<div class="err" style="margin-bottom:14px">' + esc(err) + '</div>' : '') +
@@ -285,7 +285,7 @@
   }
   async function renderHome() {
     const p = S.profile || {};
-    renderBar('Orbit Assay', p.lab ? p.lab + ' · ' + (p.institution || '') : '');
+    renderBar('AstraLab', p.lab ? p.lab + ' · ' + (p.institution || '') : '');
     const hour = new Date().getHours();
     const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
     const SUGG = ['Protein crystals, 2 weeks, return', 'Tissue chips at 37 °C', 'Two-phase flow, minutes', 'Alloy solidification'];
@@ -564,7 +564,7 @@
         '<b>' + (isIOS ? 'iPhone and iPad' : 'Add it to your home screen') + '</b><ol>' +
         (isIOS ? '<li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>.</li>'
           : '<li><b>iPhone:</b> in Safari tap Share, then <b>Add to Home Screen</b>.</li><li><b>Android:</b> in Chrome open the ⋮ menu, then <b>Install app</b>.</li><li><b>Desktop:</b> use the install icon in the address bar.</li>') +
-        '</ol>' + (deferredInstall ? '<button class="btn btn-navy btn-big" style="margin-top:12px" id="do-install">Install Orbit Assay</button>' : '')) + '</div>' +
+        '</ol>' + (deferredInstall ? '<button class="btn btn-navy btn-big" style="margin-top:12px" id="do-install">Install AstraLab</button>' : '')) + '</div>' +
       '<div class="sec"><span class="lbl">Privacy</span></div>' +
       '<p class="muted small" style="margin:0 0 14px;line-height:1.5">Your profile and trips are stored on this device. Invites come from Scout, which reads public, professional records only. Every message from us is drafted by AI and approved and sent by a person.</p>' +
       '<button class="btn btn-ghost btn-big" id="reset">Sign out and clear this device</button>');

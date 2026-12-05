@@ -1,4 +1,4 @@
-/* Orbit Assay Planner: trip render for one chosen flight option.
+/* AstraLab Planner: trip render for one chosen flight option.
    Story (time based, scrubbable): zoomed-out Earth -> zoom to the real launch site -> launch city and pad ->
    countdown and liftoff -> a minimal globe that pulls back to show the whole trajectory.
    Positions, inclination, altitude, window time and timeline come from the option (or the built-in demo).

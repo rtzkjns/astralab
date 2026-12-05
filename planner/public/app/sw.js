@@ -1,4 +1,4 @@
-/* Orbit Assay lab app service worker.
+/* AstraLab lab app service worker.
    The shell is cached at install so the app opens offline. Everything is network-first:
    API calls always try the network and fall back to the last response only when offline. */
 const CACHE = 'oa-app-v1';

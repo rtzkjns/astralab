@@ -1,6 +1,6 @@
 {
-  "name": "Orbit Assay for labs",
-  "short_name": "Orbit Assay",
+  "name": "AstraLab for labs",
+  "short_name": "AstraLab",
   "description": "Book a ride to orbit for your experiment: request, get matched, book and track your trip.",
   "id": "/app/",
   "start_url": "/app/",

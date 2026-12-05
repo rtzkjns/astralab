@@ -1,4 +1,4 @@
-/* Orbit Assay marketplace: global OA API (chrome, fetch, formatting, countdown).
+/* AstraLab marketplace: global OA API (chrome, fetch, formatting, countdown).
    Contract: planner/MARKET.md. No framework, no build step. */
 (function () {
   'use strict';
@@ -256,7 +256,7 @@
       '</div></div>' +
       '<header class="site-header"><div class="wrap">' +
         '<div class="header-left">' +
-          '<a class="brand" href="rides.html" aria-label="Orbit Assay, rides home">' + MARK() + '<span class="brand-word">Orbit Assay</span></a>' +
+          '<a class="brand" href="rides.html" aria-label="AstraLab, rides home">' + MARK() + '<span class="brand-word">AstraLab</span></a>' +
           '<nav class="site-nav" aria-label="Main">' + NAV.map((n) =>
             '<a href="' + n[1] + '"' + (n[0] === active ? ' class="is-active" aria-current="page"' : '') + '>' + esc(n[2]) + '</a>').join('') + '</nav>' +
         '</div>' +
@@ -274,7 +274,7 @@
   function footHTML() {
     const y = new Date().getFullYear();
     return '<footer class="site-footer" id="oa-about"><div class="wrap">' +
-      '<div><a class="brand" href="rides.html">' + MARK({ ring: '#c9d3e0', core: '#a4b8ff', moon: '#d6b47c' }) + '<span class="brand-word">Orbit Assay</span></a>' +
+      '<div><a class="brand" href="rides.html">' + MARK({ ring: '#c9d3e0', core: '#a4b8ff', moon: '#d6b47c' }) + '<span class="brand-word">AstraLab</span></a>' +
         '<p>A marketplace for space experiments. Labs book a ride to orbit and a place to run the experiment; providers list the capacity on their launches and facilities.</p>' +
         '<p>' + esc(DEMO_TEXT) + '</p></div>' +
       '<div><h4>Marketplace</h4><ul>' + NAV.map((n) => '<li><a href="' + n[1] + '">' + esc(n[2]) + '</a></li>').join('') +
@@ -285,7 +285,7 @@
         '<li><a href="https://www.swpc.noaa.gov/" rel="noopener" target="_blank">NOAA SWPC (space weather)</a></li>' +
         '<li><a href="https://celestrak.org/" rel="noopener" target="_blank">CelesTrak (ISS orbit)</a></li>' +
       '</ul></div>' +
-      '</div><div class="footer-base"><div class="wrap">Orbit Assay · c0mpiled-15 demo · ' + y + ' · Times shown in ' + esc(tzLabel()) + '</div></div></footer>';
+      '</div><div class="footer-base"><div class="wrap">AstraLab · c0mpiled-15 demo · ' + y + ' · Times shown in ' + esc(tzLabel()) + '</div></div></footer>';
   }
 
   function nextRideHTML(r) {

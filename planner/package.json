@@ -1,5 +1,5 @@
 {
-  "name": "orbit-assay",
+  "name": "astralab",
   "private": true,
-  "description": "Orbit Assay marketplace and planner. Zero dependencies; run with node server.js."
+  "description": "AstraLab marketplace and planner. Zero dependencies; run with node server.js."
 }

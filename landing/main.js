@@ -1,4 +1,4 @@
-/* Orbit Assay landing page: a scroll-driven mission story.
+/* AstraLab landing page: a scroll-driven mission story.
    Scroll progress p (0..1) drives two Three.js scenes (the globe and the ground),
    the captions, the telemetry panel and the mission strip.
    Every telemetry value here is simulated. */

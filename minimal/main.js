@@ -1,4 +1,4 @@
-/* Orbit Assay landing page: a scroll-driven mission story.
+/* AstraLab landing page: a scroll-driven mission story.
    Scroll progress p (0..1) drives two Three.js scenes (the globe and the ground),
    the captions, the telemetry panel and the mission strip.
    Every telemetry value here is simulated. */
@@ -935,7 +935,7 @@
       g.fillStyle = '#1d2129';
       g.font = '600 36px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
       g.textAlign = 'center';
-      g.fillText('ORBIT ASSAY   OA-07', w * 0.62, h * 0.47);
+      g.fillText('ASTRALAB   OA-07', w * 0.62, h * 0.47);
       if (scorched) {
         const sg = g.createLinearGradient(0, h, 0, 0);
         sg.addColorStop(0, 'rgba(32,22,15,0.92)');
@@ -1541,7 +1541,7 @@
     g.font = '600 122px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText('ORBIT ASSAY', 0, 0);
+    g.fillText('ASTRALAB', 0, 0);
     g.restore();
     for (let i = 0; i < 16; i++) { g.fillStyle = 'rgba(40,46,56,0.5)'; g.fillRect(rnd(0, w), rnd(h * 0.05, h * 0.5), rnd(8, 26), rnd(6, 16)); }
     const sg = g.createLinearGradient(0, h, 0, h * 0.5);

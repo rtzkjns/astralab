@@ -47,12 +47,12 @@ function outreachFor(p) {
   const body = [
     `Hello ${p.name} team,`,
     '',
-    `Orbit Assay is a marketplace for space experiments. Our Scout reads public grants and papers and currently holds ${p.demand.matching_labs} lab lead${p.demand.matching_labs === 1 ? '' : 's'} whose experiments fit ${what}, worth about ${money(p.demand.est_value_usd)} in estimated trips (estimates from our catalog constants, not quotes).`,
+    `AstraLab is a marketplace for space experiments. Our Scout reads public grants and papers and currently holds ${p.demand.matching_labs} lab lead${p.demand.matching_labs === 1 ? '' : 's'} whose experiments fit ${what}, worth about ${money(p.demand.est_value_usd)} in estimated trips (estimates from our catalog constants, not quotes).`,
     '',
     'We would like to list your capacity so these labs can request and book it, with you accepting or declining each request. Would a short call be useful?',
     '',
     'Best regards,',
-    '[Your name], Orbit Assay',
+    '[Your name], AstraLab',
   ].join('\n');
   return { subject: `${p.demand.matching_labs} labs that need ${p.type === 'launch' ? 'a ride' : TYPE_INFO[p.type].label + ' time'}`, body, label: 'AI draft', invite_url: '/host.html', generated_by: 'template' };
 }

@@ -1,4 +1,4 @@
-/* Orbit Assay mission view: the page a client watches after ordering an experiment.
+/* AstraLab mission view: the page a client watches after ordering an experiment.
    One WebGL renderer draws four views into the page: the globe, two onboard cameras and the furnace camera.
    The mission plays on its own; scrolling, dragging the strip or the arrow keys move through it.
    Every value here is simulated. */
@@ -72,7 +72,7 @@
 
   /* --------------------------------------------- mission config (mission.config.js) */
   const DEF = {
-    id: 'OA-0417', sampleId: 'OA-0417', craftId: 'OA-07', client: 'Helios Materials', provider: 'Kite Orbital',
+    id: 'AL-0417', sampleId: 'AL-0417', craftId: 'OA-07', client: 'Helios Materials', provider: 'Kite Orbital',
     experiment: 'Al–4.5Cu directional solidification', platform: 'Free-flyer, capsule return',
     launch: { name: 'Space Coast, Florida', lat: 28.5, lon: -80.6 },
     landing: { name: 'Gulf of Mexico', lat: 27.4, lon: -85.6, kind: 'ocean' },

@@ -1,4 +1,4 @@
-/* Orbit Assay marketplace: shared flow helpers (window.FLOW) plus the
+/* AstraLab marketplace: shared flow helpers (window.FLOW) plus the
    My bookings (bookings.html) and One trip (booking.html) pages.
    request.html and host.html load this file for the shared renderers.
    Contract: planner/MARKET.md. Every API string goes through OA.esc. */
@@ -201,7 +201,7 @@
     const back = encodeURIComponent('booking.html?id=' + b.id);
     const tripUrl = 'trip.html?plan=' + encodeURIComponent(b.plan_id || '') + '&option=' + encodeURIComponent(b.option_id || '') + '&back=' + back;
     const s = b.status;
-    document.title = ((b.experiment && b.experiment.title) || 'Trip') + ' · Orbit Assay';
+    document.title = ((b.experiment && b.experiment.title) || 'Trip') + ' · AstraLab';
     root.innerHTML =
       '<section class="card status-head st-' + esc(s) + '">' +
         '<div class="sh-top"><span class="caps">Booking ' + esc(b.id) + '</span>' + statusPill(b) + (b.illustrative !== false ? '<span class="badge b-est">Illustrative booking</span>' : '') + '</div>' +

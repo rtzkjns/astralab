@@ -1,6 +1,6 @@
-# Orbit Assay
+# AstraLab
 
-Orbit Assay matches labs that want to run an experiment in space with the providers that fly them.
+AstraLab matches labs that want to run an experiment in space with the providers that fly them.
 
 ## How it works
 

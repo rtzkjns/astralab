@@ -1,9 +1,9 @@
 /* Mission configuration for the client mission page.
    In a booking loop the page builder agent writes this file from out/mission.json and out/analysis.json.
-   Every field is optional; missing fields fall back to the OA-0417 defaults in main.js. */
+   Every field is optional; missing fields fall back to the AL-0417 defaults in main.js. */
 window.MISSION = {
-  id: 'OA-0417',
-  sampleId: 'OA-0417',
+  id: 'AL-0417',
+  sampleId: 'AL-0417',
   craftId: 'OA-07',
   client: 'Helios Materials',
   provider: 'Kite Orbital',

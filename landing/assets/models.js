@@ -1,9 +1,9 @@
-/* Copied unchanged from orbit-assay-planner/public/models.js (2026-12-05) so the landing page stays self-contained and opens from file://. */
-/* Orbit Assay trip render: procedural launch vehicles, spacecraft, launch pad and reflection
+/* Copied unchanged from astralab-planner/public/models.js (2026-12-05) so the landing page stays self-contained and opens from file://. */
+/* AstraLab trip render: procedural launch vehicles, spacecraft, launch pad and reflection
    environments, built with Three.js r149 (global THREE). Exposes window.OAModels.
    Every texture is drawn on a canvas at load time, so the page also works from file://.
    Models are in metres, long axis +y for rockets, flight axis +z for spacecraft.
-   Painted decals carry the Orbit Assay wordmark only. */
+   Painted decals carry the AstraLab wordmark only. */
 (function () {
   'use strict';
   const T = window.THREE;
@@ -52,7 +52,7 @@
       g.font = '600 ' + size + 'px ' + FONT;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(text || 'ORBIT ASSAY', 0, 0);
+      g.fillText(text || 'ASTRALAB', 0, 0);
       g.restore();
     };
     draw(x);
@@ -261,7 +261,7 @@
       w: 1024, h: 1024, seed: seedN, base: '#eef0f2', rough: 95,
       vlines: [0.0, 0.5, 0.999], seams: [0.93],
       bands: [{ v: 0.965, h: 22, color: 'rgba(28,32,40,0.9)' }],
-      decals: [{ text: 'ORBIT ASSAY', u: 0.5, v: 0.6, size: wordSize || 86, color: '#1c2028', vertical: true }],
+      decals: [{ text: 'ASTRALAB', u: 0.5, v: 0.6, size: wordSize || 86, color: '#1c2028', vertical: true }],
       hatches: [{ u: 0.36, v: 0.8, w: 60, h: 46 }], speckle: 2500,
     });
   }
@@ -277,7 +277,7 @@
       w: 1024, h: 2048, seed: 101, base: '#e8eaed', rough: 100, panels: 16,
       seams: Array.from({ length: 13 }, (_, k) => (k + 1) / 13.6),
       vlines: [0.125, 0.375, 0.625, 0.875],
-      decals: [{ text: 'ORBIT ASSAY', u: 0.0, v: 0.36, size: 120, color: '#1b1f27', vertical: true }],
+      decals: [{ text: 'ASTRALAB', u: 0.0, v: 0.36, size: 120, color: '#1b1f27', vertical: true }],
       hatches: [{ u: 0.2, v: 0.9, w: 70, h: 54 }, { u: 0.62, v: 0.12, w: 50, h: 40 }],
       soot: { from: 0.42, strength: 1, frost: 0.11 }, speckle: 6000,
     });
@@ -394,7 +394,7 @@
       seams: hh > 600 ? [0.06, 0.52, 0.94] : [0.5],
       decals: decal ? [decal] : [], soot: hh > 600 ? { from: 0.7, strength: 0.6 } : null, speckle: 1200,
     });
-    const s1 = new T.Mesh(new T.CylinderGeometry(R, R, S1, 64, 1, true), paintMat(blackSet(401, 1536, { text: 'ORBIT ASSAY', u: 0, v: 0.42, size: 54, color: '#e9ebee', vertical: true }), { clearcoat: 0.8, clearcoatRoughness: 0.2, bumpScale: 0.01 }));
+    const s1 = new T.Mesh(new T.CylinderGeometry(R, R, S1, 64, 1, true), paintMat(blackSet(401, 1536, { text: 'ASTRALAB', u: 0, v: 0.42, size: 54, color: '#e9ebee', vertical: true }), { clearcoat: 0.8, clearcoatRoughness: 0.2, bumpScale: 0.01 }));
     s1.position.y = S1 / 2;
     g.add(s1);
     const base = new T.Mesh(new T.CylinderGeometry(R * 1.02, R * 1.04, 0.5, 64, 1, true), M.dark);
@@ -419,7 +419,7 @@
     const fset = bodySet({
       w: 512, h: 512, seed: 403, base: '#141518', rough: 75, carbon: 6, vlines: [0, 0.5, 0.999],
       bands: [{ v: 0.96, h: 12, color: 'rgba(200,204,210,0.8)' }],
-      decals: [{ text: 'ORBIT ASSAY', u: 0.5, v: 0.55, size: 40, color: '#e9ebee', vertical: true }],
+      decals: [{ text: 'ASTRALAB', u: 0.5, v: 0.55, size: 40, color: '#e9ebee', vertical: true }],
     });
     const fair = fairing(R, R * 1.0, 1.0, 1.75, fset, 0.006);
     fair.traverse((o) => { if (o.material && o.material.clearcoat !== undefined) { o.material.clearcoat = 0.8; o.material.bumpScale = 0.008; } });
@@ -439,7 +439,7 @@
     const bSet = bodySet({
       w: 1024, h: 1536, seed: 501, base: '#e9ebee', rough: 100, panels: 12,
       seams: [0.12, 0.3, 0.48, 0.66, 0.84], vlines: [0.25, 0.75],
-      decals: [{ text: 'ORBIT ASSAY', u: 0, v: 0.5, size: 110, color: '#1b1f27', vertical: true }],
+      decals: [{ text: 'ASTRALAB', u: 0, v: 0.5, size: 110, color: '#1b1f27', vertical: true }],
       soot: { from: 0.55, strength: 0.75 }, speckle: 4000,
     });
     const body = new T.Mesh(new T.CylinderGeometry(R, R, B, 96, 1, true), paintMat(bSet));
@@ -491,7 +491,7 @@
     const g = new T.Group();
     const set = bodySet({
       w: 1024, h: 512, seed: 601, base: '#eceef0', rough: 85, vlines: [0.0833, 0.25, 0.4167, 0.5833, 0.75, 0.9167],
-      seams: [0.2, 0.86], decals: [{ text: 'ORBIT ASSAY', u: 0.0, v: 0.8, size: 30, color: '#1b1f27' }], speckle: 1500,
+      seams: [0.2, 0.86], decals: [{ text: 'ASTRALAB', u: 0.0, v: 0.8, size: 30, color: '#1b1f27' }], speckle: 1500,
     });
     const prof = [new T.Vector2(1.84, 0), new T.Vector2(1.84, 0.35), new T.Vector2(1.7, 1.2), new T.Vector2(1.45, 2.2), new T.Vector2(1.1, 2.9), new T.Vector2(0.55, 3.25), new T.Vector2(0.0005, 3.4)];
     g.add(new T.Mesh(new T.LatheGeometry(prof, 96), paintMat(set, { clearcoat: 0.6 })));
@@ -558,7 +558,7 @@
     const L3 = 3.8;
     const pset = bodySet({
       w: 512, h: 1024, seed: 703, base: '#f0f1f3', rough: 90, seams: [0.25, 0.5, 0.75],
-      decals: [{ text: 'ORBIT ASSAY', u: 0, v: 0.5, size: 64, color: '#1c2028', vertical: true }],
+      decals: [{ text: 'ASTRALAB', u: 0, v: 0.5, size: 64, color: '#1c2028', vertical: true }],
       hatches: [{ u: 0.4, v: 0.15, w: 40, h: 60 }], speckle: 1500,
     });
     const s3 = new T.Mesh(new T.CylinderGeometry(r2, r2, L3, 48, 1, true), paintMat(pset));
@@ -611,7 +611,7 @@
       if (A) {
         g.fillStyle = '#a4b8ff';
         g.fillRect(0, h * 0.68, w, 10);
-        wordmark(g, w, w * 0.0, h * 0.5, 34, '#1d2129', false, 'ORBIT ASSAY');
+        wordmark(g, w, w * 0.0, h * 0.5, 34, '#1d2129', false, 'ASTRALAB');
       }
       if (scorched) {
         const sg = g.createLinearGradient(0, h, 0, 0);

@@ -1,4 +1,4 @@
-/* Orbit Assay marketplace: Request a ride (request.html).
+/* AstraLab marketplace: Request a ride (request.html).
    Describe the experiment, POST /api/plan, poll the engine steps, then show ranked
    matches from /api/plan/:id/matches and book one via POST /api/bookings. */
 (function () {

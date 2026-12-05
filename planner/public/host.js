@@ -1,4 +1,4 @@
-/* Orbit Assay marketplace: For providers (host.html).
+/* AstraLab marketplace: For providers (host.html).
    GET /api/host?provider=, KPIs, manifest with fill per unit type, incoming requests
    with Accept / Decline via POST /api/bookings/:id/action. */
 (function () {

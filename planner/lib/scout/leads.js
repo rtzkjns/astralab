@@ -223,14 +223,14 @@ function draftOutreach(lead, stay) {
     '',
     `I came across your ${evidenceRef(e)}. It looks like the work needs ${lead.needs.microgravity} of microgravity${ret ? ' with the samples back in your lab' : ''}.`,
     '',
-    `Orbit Assay is a marketplace for space experiments. Our planner matched your work to ${where}. The estimated total, with ride, stay${ret && lead.fit.est_parts.return_usd ? ', return' : ''} and our 12% fee, is about ${money(lead.fit.est_total_usd)}. That is an estimate from our catalog constants, not a quote.`,
+    `AstraLab is a marketplace for space experiments. Our planner matched your work to ${where}. The estimated total, with ride, stay${ret && lead.fit.est_parts.return_usd ? ', return' : ''} and our 12% fee, is about ${money(lead.fit.est_total_usd)}. That is an estimate from our catalog constants, not a quote.`,
     '',
     `If it helps, this link opens a request prefilled from your published work, which you can edit or discard: ${lead.outreach_invite}`,
     '',
     'If this is not relevant, no reply is needed and we will not follow up.',
     '',
     'Best regards,',
-    '[Your name], Orbit Assay',
+    '[Your name], AstraLab',
   ].join('\n');
   return { subject: clean(subject, 200), body, label: 'AI draft', invite_url: lead.outreach_invite, generated_by: 'template' };
 }
@@ -317,7 +317,7 @@ function planRequestFor(lead) {
   return {
     experiment: {
       title: clean(lead.summary, 200),
-      context: clean(`${lead.name} (${lead.institution}). Based on the ${e.source} ${e.type} "${e.title}". Needs ${lead.needs.microgravity} of microgravity${lead.needs.return_required ? ' with sample return' : ''}. Prefilled by Orbit Assay Scout from public research; please confirm or edit.`, 4000),
+      context: clean(`${lead.name} (${lead.institution}). Based on the ${e.source} ${e.type} "${e.title}". Needs ${lead.needs.microgravity} of microgravity${lead.needs.return_required ? ' with sample return' : ''}. Prefilled by AstraLab Scout from public research; please confirm or edit.`, 4000),
       process: PROCESS[lead.experiment_class], measurement: `Compare flight samples with ground controls from the ${CLASS_LABEL[lead.experiment_class]} work`,
     },
     materials: { description: MATERIAL[lead.experiment_class], hazard: 'encapsulated' },

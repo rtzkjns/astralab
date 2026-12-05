@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT, config } = require('../../env');
 
-const UA = 'orbit-assay-scout (hackathon demo)';
+const UA = 'astralab-scout (hackathon demo)';
 const DIR = path.join(require('../../env').DATA_DIR, 'scout');
 const SAMPLE_DIR = path.join(ROOT, 'samples');
 const TTL_MS = 12 * 3600e3;

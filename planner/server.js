@@ -1,5 +1,5 @@
 'use strict';
-// Orbit Assay Planner: zero-dependency Node 24 server (static public/ + JSON API).
+// AstraLab Planner: zero-dependency Node 24 server (static public/ + JSON API).
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -129,7 +129,7 @@ if (require.main === module) {
   const cfg = config();
   const server = createServer();
   server.listen(cfg.port, () => {
-    console.log(`Orbit Assay Planner on http://localhost:${cfg.port}  (AI: ${cfg.hasKey ? cfg.model : 'off, template fallback'}; data: ${cfg.offline ? 'offline samples' : 'live with sample fallback'})`);
+    console.log(`AstraLab Planner on http://localhost:${cfg.port}  (AI: ${cfg.hasKey ? cfg.model : 'off, template fallback'}; data: ${cfg.offline ? 'offline samples' : 'live with sample fallback'})`);
   });
 }
 

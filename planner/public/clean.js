@@ -1,4 +1,4 @@
-/* Orbit Assay client flow, shared chrome and the request form (index.html). match.js runs the options page. */
+/* AstraLab client flow, shared chrome and the request form (index.html). match.js runs the options page. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -16,7 +16,7 @@
       if (href) return '<a href="' + esc(href) + '">' + label + '</a>';
       return '<span class="off">' + label + '</span>';
     };
-    if (hd) hd.innerHTML = '<div class="hd-in"><a class="mark" href="/">' + MARK + '<span>Orbit Assay</span></a>' +
+    if (hd) hd.innerHTML = '<div class="hd-in"><a class="mark" href="/">' + MARK + '<span>AstraLab</span></a>' +
       '<nav class="steps" aria-label="Steps">' + pill(1, 'Request', '/') + pill(2, 'Options', links.options) + pill(3, 'Trip', links.trip) + '</nav><span class="spacer"></span></div>';
     const ft = $('ft');
     if (ft) ft.innerHTML = '<div class="ft-in">Launches from Launch Library 2, weather from Open-Meteo, space weather from NOAA. Prices and slot layouts are estimates.</div>';

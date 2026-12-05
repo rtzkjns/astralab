@@ -1,4 +1,4 @@
-/* Orbit Assay mission planner: form, progress polling and results. Plain JS, no build step. */
+/* AstraLab mission planner: form, progress polling and results. Plain JS, no build step. */
 (() => {
   'use strict';
 

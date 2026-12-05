@@ -33,7 +33,7 @@ The scout backend saves one real response of each to `samples/` for offline mode
 - **Providers:**
   - launch providers from the marketplace rides (Launch Library 2 cache; never call it again);
   - a curated host catalog: ISS implementation partners, return-capsule companies, suborbital, parabolic, sounding-rocket and drop-tower operators. Use names and public website URLs only, no claims of partnership.
-- **Caching and limits:** cache each source on disk under `data/cache/scout/` for 12 h. Timeout 15 s, User-Agent `orbit-assay-scout (hackathon demo)`, at most 3 requests in parallel per source. With `OA_OFFLINE=1` use the samples.
+- **Caching and limits:** cache each source on disk under `data/cache/scout/` for 12 h. Timeout 15 s, User-Agent `astralab-scout (hackathon demo)`, at most 3 requests in parallel per source. With `OA_OFFLINE=1` use the samples.
 
 ## Lead model
 

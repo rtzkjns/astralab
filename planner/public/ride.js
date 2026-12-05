@@ -1,4 +1,4 @@
-/* Orbit Assay: one ride (ride.html?id=). Contract: planner/MARKET.md, GET /api/rides/:id. */
+/* AstraLab: one ride (ride.html?id=). Contract: planner/MARKET.md, GET /api/rides/:id. */
 (function () {
   'use strict';
   const esc = OA.esc;
@@ -210,7 +210,7 @@
     const r = norm(d && d.ride);
     (d && d.similar || []).forEach(norm);
     if (!r) { main.innerHTML = errorHTML('No ride with that id.'); side.innerHTML = ''; return; }
-    document.title = (r.mission || 'Ride') + ' · Orbit Assay';
+    document.title = (r.mission || 'Ride') + ' · AstraLab';
     main.innerHTML = BACK + headHTML(r) +
       '<section class="rd-sec"><h2 class="section-title">Experiment slots</h2>' +
         (r.bookable ? '<p class="rd-lead">' + esc(r.slots_left) + ' unit' + (r.slots_left === 1 ? '' : 's') + ' left on this launch. Book one, then hand your sample over before the cutoff.</p>' : '') +

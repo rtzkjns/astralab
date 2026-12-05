@@ -5,7 +5,7 @@ const path = require('node:path');
 const cache = require('./cache');
 const { config, ROOT } = require('./env');
 
-const UA = 'orbit-assay-planner (hackathon demo)';
+const UA = 'astralab-planner (hackathon demo)';
 const SAMPLE_DIR = path.join(ROOT, 'samples');
 const SAMPLE_TIME = '2026-12-05T05:52:00.000Z'; // samples saved 2026-12-05 14:52 JST
 

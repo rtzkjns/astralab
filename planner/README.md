@@ -1,4 +1,4 @@
-# Orbit Assay Planner
+# AstraLab Planner
 
 A lab describes an experiment on a request form (context, materials, what it needs). The server gathers real environment data, computes candidate flights deterministically (launch site, window, platform, orbit, launch weather, space weather, orbital environment, loads, durability, cost, 14 requirement checks) and an OpenAI model turns the free text into a structured spec and explains the ranked options. The model never produces the numbers. The lab sees the options with a match score, opens one for its slot, route, timeline and conditions vs its requirements, then watches a 3D render of the trip (`trip.html`).
 

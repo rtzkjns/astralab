@@ -10,7 +10,7 @@ Values marked *estimate* come from public descriptions of platforms, not from a 
 
 ## Fetching, caching and fallbacks
 
-Every request has a 12 s timeout and the User-Agent `orbit-assay-planner (hackathon demo)`. Each fetch leaves a source record `{id, name, url, fetched_at, sample, note}` in the plan.
+Every request has a 12 s timeout and the User-Agent `astralab-planner (hackathon demo)`. Each fetch leaves a source record `{id, name, url, fetched_at, sample, note}` in the plan.
 
 The order is: fresh disk cache, then a live fetch (one retry after 1.5 s on HTTP 429 or 502-504), then the last cached live copy (flagged in the note), then the saved sample in `samples/` (flagged `sample: true` and repeated in `warnings[]`). With `OA_OFFLINE=1` the samples are used directly. Samples were saved on 2026-12-05 at 14:52 JST. The weather samples were recorded for Cape Canaveral, so offline runs use them as a stand-in for every site, and the note says so.
 
@@ -325,7 +325,7 @@ Scout is reverse marketing: it reads public research and launch data, finds labs
 | Rides | `lib/market/rides.js` `loadRides()` (the shared Launch Library 2 cache) | the next real ride per platform and the launch providers |
 | Host catalog | curated in `lib/scout/providers.js` | names and public website URLs only (ISS implementation partners, return-capsule, suborbital, parabolic, sounding-rocket and drop-tower operators); none is a partner |
 
-**Caching and limits:** each request is cached on disk under `data/cache/scout/` for 12 h (trimmed to the fields above). Timeout 15 s, User-Agent `orbit-assay-scout (hackathon demo)`, at most 2 OpenAlex requests in parallel, one polite retry on HTTP 429 or 502-504, then a 10-minute back-off that serves the last cached copy or the saved sample. OpenAlex gets a `mailto` only if `OA_SCOUT_MAILTO` holds a generic team address. With `OA_OFFLINE=1`, or when a fetch fails without a cached copy, Scout uses `samples/scout_openalex.json`, `samples/scout_nih.json` and `samples/scout_nsf.json` (real responses saved 2026-12-05 17:08 JST, trimmed) and flags the source as a sample.
+**Caching and limits:** each request is cached on disk under `data/cache/scout/` for 12 h (trimmed to the fields above). Timeout 15 s, User-Agent `astralab-scout (hackathon demo)`, at most 2 OpenAlex requests in parallel, one polite retry on HTTP 429 or 502-504, then a 10-minute back-off that serves the last cached copy or the saved sample. OpenAlex gets a `mailto` only if `OA_SCOUT_MAILTO` holds a generic team address. With `OA_OFFLINE=1`, or when a fetch fails without a cached copy, Scout uses `samples/scout_openalex.json`, `samples/scout_nih.json` and `samples/scout_nsf.json` (real responses saved 2026-12-05 17:08 JST, trimmed) and flags the source as a sample.
 
 **Contact details are never kept:** the NSF API returns PI and program officer emails and phone numbers even when not requested; Scout drops those fields before caching, and every title and abstract is scrubbed of anything that looks like an email address. Leads hold only the published name, institution and the titles, dates, amounts and links of papers and grants.
 

@@ -231,7 +231,7 @@
     main.innerHTML = '<a class="stay-back" href="labs.html">‹ Labs in orbit</a><div class="error" role="alert"><b>' + esc(title) + '</b>' + esc(msg) +
       ' <a href="labs.html">Browse all labs</a>.</div>';
     side.innerHTML = '';
-    document.title = 'Lab not found · Orbit Assay';
+    document.title = 'Lab not found · AstraLab';
   }
 
   async function load() {
@@ -246,7 +246,7 @@
       selected = pick ? pick.id : null;
       const n = Number(OA.qs('units'));
       if (n >= 1 && n <= 6) units = Math.floor(n);
-      document.title = lab.name + ' · Labs in orbit · Orbit Assay';
+      document.title = lab.name + ' · Labs in orbit · AstraLab';
       main.innerHTML = '<a class="stay-back" href="labs.html">‹ Labs in orbit</a>' + heroHTML() + specsHTML() + aboutHTML() + facilitiesHTML() + rulesHTML() + ridesHTML() + flownHTML();
       renderSide();
     } catch (e) {
