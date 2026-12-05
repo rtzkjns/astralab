@@ -67,4 +67,4 @@ Check visual changes with headless Chrome screenshots, never a visible browser w
 
 ## Deploys
 
-Each static page is its own Vercel project: `orbit-assay-landing`, `orbit-assay-minimal`, `orbit-assay-mission`. Deploy from the folder with `npx vercel@latest deploy --prod --yes`; the folder needs its local `.vercel` link, which git ignores.
+Each static page is its own Vercel project: `astralab-landing`, `astralab-minimal`, `astralab-mission` (the app in `planner/` is the Vercel project `astralab`, live at https://astralab-app.vercel.app). Deploy from the folder with `npx vercel@latest deploy --prod --yes`; the folder needs its local `.vercel` link, which git ignores.

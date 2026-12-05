@@ -2,6 +2,8 @@
 
 AstraLab matches labs that want to run an experiment in space with the providers that fly them.
 
+Live: https://astralab-app.vercel.app
+
 ## How it works
 
 1. **Request.** `/` is a form: who you are, what you are testing, the sample (mass, volume, microgravity time, temperature range, whether it must come back), dates and budget. A voice input button is planned and does nothing yet.
@@ -46,6 +48,6 @@ Rules for every coding agent are in `AGENTS.md`.
 - The marketplace pages in `planner/public/`: `rides.html` (schedule of real launches with experiment slots), `labs.html` and `lab.html` (places an experiment runs), `request.html`, `bookings.html` and `booking.html`, and `host.html` for providers
 - `scout.html`: finds labs that already need a flight in OpenAlex, NIH RePORTER and NSF records, matches each to a ride and drafts outreach that a person approves
 - `report.html?plan=<id>`: the full fit report for one plan
-- `landing/` (https://orbit-assay-landing.vercel.app), `minimal/` (https://orbit-assay-minimal.vercel.app) and `mission/` (https://orbit-assay-mission.vercel.app): static pages; telemetry on them is simulated
+- `landing/` (https://astralab-landing.vercel.app), `minimal/` (https://astralab-minimal.vercel.app) and `mission/` (https://astralab-mission.vercel.app): static pages; telemetry on them is simulated
 
 Made at c0mpiled-15, Tokyo, 5 December 2026, for the YC request "Startups in a World of Abundant Space Access".
